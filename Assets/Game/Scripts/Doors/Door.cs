@@ -8,6 +8,7 @@ namespace Game.Scripts.Doors
         [SerializeField] private Collider _leafCollider;
         [SerializeField] private float _openAngle = 90f;
         [SerializeField, Min(0.01f)] private float _duration = 0.6f;
+        [SerializeField] private bool _isLocked;
 
         private float _progress;
 
@@ -33,6 +34,11 @@ namespace Game.Scripts.Doors
 
         public void Toggle()
         {
+            if (_isLocked)
+            {
+                return;
+            }
+
             IsOpen = !IsOpen;
             SetMoving(true);
         }
