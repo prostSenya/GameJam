@@ -30,6 +30,21 @@ namespace Game.Scripts.Audio
             Object.Destroy(source.gameObject, GetDestroyDelay(source));
         }
 
+        public void PlayOneShotAt(AudioAsset asset, Vector3 position, float maxDistance)
+        {
+            if (asset.Category != AudioCategories.SFX)
+                throw new InvalidOperationException();
+
+            AudioSource source = CreateSource(asset);
+            source.transform.position = position;
+            source.spatialBlend = 1f;
+            source.rolloffMode = AudioRolloffMode.Linear;
+            source.maxDistance = maxDistance;
+            source.Play();
+
+            Object.Destroy(source.gameObject, GetDestroyDelay(source));
+        }
+
         public void PlayMusic(AudioAsset asset)
         {
             if (asset.Category != AudioCategories.Music)

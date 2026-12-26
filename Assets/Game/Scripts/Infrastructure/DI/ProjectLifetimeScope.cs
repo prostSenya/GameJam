@@ -5,6 +5,8 @@ using Game.Scripts.Infrastructure.SceneManagement;
 using Game.Scripts.Infrastructure.StateMachine;
 using Game.Scripts.Infrastructure.StateMachine.States;
 using Game.Scripts.Infrastructure.StaticData;
+using Game.Scripts.Story;
+using Game.Scripts.UI;
 using UnityEngine;
 using VContainer;
 using VContainer.Unity;
@@ -15,6 +17,7 @@ namespace Game.Scripts.Infrastructure.DI
     public class ProjectLifetimeScope : LifetimeScope
     {
         [SerializeField] private LoadingCurtain _loadingCurtain;
+        [SerializeField] private GameHud _gameHud;
 
         protected override void Configure(IContainerBuilder builder)
         {
@@ -31,7 +34,9 @@ namespace Game.Scripts.Infrastructure.DI
             builder.Register<ISaveLoadService, SaveLoadService>(Lifetime.Singleton);
             builder.Register<ISceneLoader, SceneLoader>(Lifetime.Singleton);
             builder.Register<IAudioService, AudioService>(Lifetime.Singleton);
+            builder.Register<StoryProgress>(Lifetime.Singleton);
             builder.RegisterComponent<ILoadingCurtain>(_loadingCurtain);
+            builder.RegisterComponent<IGameHud>(_gameHud);
         }
 
         private static void RegisterStateMachine(IContainerBuilder builder)

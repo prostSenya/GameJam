@@ -123,6 +123,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2158983751901537209}
   - component: {fileID: 1897397523683455803}
+  - component: {fileID: 6741396445027385139}
   m_Layer: 0
   m_Name: Door
   m_TagString: Untagged
@@ -163,6 +164,21 @@ MonoBehaviour:
   _leafCollider: {fileID: 651751281914983217}
   _openAngle: 90
   _duration: 0.6
+  _isLocked: 0
+--- !u!114 &6741396445027385139
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3839052690049911286}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f34e3b4e56aad04c8e4b99360d8c0fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.Highlighting.Highlight
+  _renderers:
+  - {fileID: 5743107004639397772}
 --- !u!1 &7295412107547389947
 GameObject:
   m_ObjectHideFlags: 0
@@ -175,6 +191,7 @@ GameObject:
   - component: {fileID: 2169661756236420624}
   - component: {fileID: 5743107004639397772}
   - component: {fileID: 651751281914983217}
+  - component: {fileID: 8044648614461368021}
   m_Layer: 0
   m_Name: Leaf
   m_TagString: Untagged
@@ -275,3 +292,23 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.892, y: 2.04, z: 0.046}
   m_Center: {x: -0.446, y: 1.02, z: -0.023}
+--- !u!114 &8044648614461368021
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7295412107547389947}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e3fdca004f2d45fe8abbed571a8abd5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshModifier
+  m_SerializedVersion: 0
+  m_OverrideArea: 0
+  m_Area: 0
+  m_OverrideGenerateLinks: 0
+  m_GenerateLinks: 0
+  m_IgnoreFromBuild: 1
+  m_ApplyToChildren: 1
+  m_AffectedAgents: ffffffff

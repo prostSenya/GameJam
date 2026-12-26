@@ -14,6 +14,9 @@ GameObject:
   - component: {fileID: 7325825466157775566}
   - component: {fileID: 6742251370801717785}
   - component: {fileID: 7378627459597303516}
+  - component: {fileID: 7235081234604119860}
+  - component: {fileID: 6794644128956251582}
+  - component: {fileID: 4582661869240269157}
   m_Layer: 0
   m_Name: Mom
   m_TagString: Untagged
@@ -123,6 +126,84 @@ MonoBehaviour:
   _controller: {fileID: 3889416279388762787}
   _animator: {fileID: 5764604662392132001}
   _dampTime: 0.1
+--- !u!114 &7235081234604119860
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3168662659014017458}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf0d3da4d70f16440a26addb9bc84a17, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.Player.PlayerCamera
+  _camera: {fileID: 7776280276298785565}
+  _moveDuration: 0.9
+--- !u!114 &6794644128956251582
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3168662659014017458}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39943307ef02ae64c85999fc252c7527, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.Player.PlayerCharacter
+  _movement: {fileID: 4507806161817480672}
+  _look: {fileID: 7325825466157775566}
+  _interactor: {fileID: 6742251370801717785}
+  _playerCamera: {fileID: 7235081234604119860}
+  _visibleBody: {fileID: 6910393517816624685}
+  _carryPoint: {fileID: 1075858802447279887}
+--- !u!114 &4582661869240269157
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3168662659014017458}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67069e3dff942d14699f2de9f8304fcd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.Player.InteractionHighlighter
+  _interactor: {fileID: 6742251370801717785}
+  _nearbyRadius: 2.5
+  _searchInterval: 0.1
+--- !u!1 &6092288144651509656
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1075858802447279887}
+  m_Layer: 0
+  m_Name: CarryPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1075858802447279887
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6092288144651509656}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: -0.27, z: 0.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4402117774548603163}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7230798205478572673
 GameObject:
   m_ObjectHideFlags: 0
@@ -279,7 +360,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 1.31, z: 0.1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1075858802447279887}
   m_Father: {fileID: 4154686492937989733}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!20 &7776280276298785565

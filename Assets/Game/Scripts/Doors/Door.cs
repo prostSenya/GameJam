@@ -1,9 +1,13 @@
+using Game.Scripts.Interaction;
 using UnityEngine;
 
 namespace Game.Scripts.Doors
 {
-    public class Door : MonoBehaviour
+    public class Door : MonoBehaviour, IInteractable
     {
+        private const string OpenPrompt = "Открыть дверь";
+        private const string ClosePrompt = "Закрыть дверь";
+
         [SerializeField] private Transform _leaf;
         [SerializeField] private Collider _leafCollider;
         [SerializeField] private float _openAngle = 90f;
@@ -13,6 +17,8 @@ namespace Game.Scripts.Doors
         private float _progress;
 
         public bool IsOpen { get; private set; }
+        public bool CanInteract => !_isLocked;
+        public string Prompt => IsOpen ? ClosePrompt : OpenPrompt;
 
         private void Awake()
         {
@@ -32,7 +38,33 @@ namespace Game.Scripts.Doors
             }
         }
 
-        public void Toggle()
+        public void Interact()
+        {
+            Toggle();
+        }
+
+        public void Open()
+        {
+            if (!IsOpen)
+            {
+                Toggle();
+            }
+        }
+
+        public void Close()
+        {
+            if (IsOpen)
+            {
+                Toggle();
+            }
+        }
+
+        public void SetLocked(bool isLocked)
+        {
+            _isLocked = isLocked;
+        }
+
+        private void Toggle()
         {
             if (_isLocked)
             {

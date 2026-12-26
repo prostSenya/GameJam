@@ -1,10 +1,11 @@
 using System;
+using Game.Scripts.HideAndSeek;
 
 namespace Game.Scripts.Infrastructure.SaveLoad
 {
-    // Пока пустой: что сохранять, решается вместе с механиками, которым это нужно.
     [Serializable]
     public class PlayerProgress
     {
+        public HidingPlace DaughterFoundAt;
     }
 }
