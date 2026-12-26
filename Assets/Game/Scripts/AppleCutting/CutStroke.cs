@@ -11,10 +11,11 @@ namespace Game.Scripts.AppleCutting
         private readonly float _startZone;
         private readonly float _tolerance;
 
-        // Знак конца, к которому идёт нож. Ноль — разрез ещё не начат.
+        // Знак конца, к которому идёт нож, и самая дальняя точка на пути к нему.
         private float _direction;
+        private float _reached;
 
-        public bool IsStarted => _direction != 0f;
+        public CutStrokeState State { get; private set; }
 
         /// <param name="halfLength">Половина длины линии.</param>
         /// <param name="startZone">На каком расстоянии от конца линии можно начать разрез.</param>
@@ -26,35 +27,53 @@ namespace Game.Scripts.AppleCutting
             _tolerance = tolerance;
         }
 
-        /// <returns>true, если нож дошёл до другого конца линии.</returns>
-        public bool Move(Vector2 point)
+        /// <summary>Нажатый нож сдвинулся. Неудачное движение можно начать заново с любого конца линии.</summary>
+        public void Move(Vector2 point)
         {
             if (Mathf.Abs(point.x) > _tolerance)
             {
-                Cancel();
+                State = CutStrokeState.Wrong;
+                return;
+            }
+
+            if (State != CutStrokeState.Cutting && !TryStart(point.y))
+            {
+                State = CutStrokeState.Wrong;
+                return;
+            }
+
+            _reached = Mathf.Max(_reached, point.y * _direction);
+
+            if (_reached >= _halfLength)
+            {
+                State = CutStrokeState.Completed;
+            }
+        }
+
+        /// <summary>Нож поднят раньше конца линии.</summary>
+        public void Release()
+        {
+            State = CutStrokeState.Idle;
+        }
+
+        public bool IsPassed(float position)
+        {
+            return State == CutStrokeState.Completed
+                   || State == CutStrokeState.Cutting && position * _direction <= _reached;
+        }
+
+        private bool TryStart(float position)
+        {
+            if (Mathf.Abs(position) < _halfLength - _startZone)
+            {
                 return false;
             }
 
-            if (!IsStarted)
-            {
-                TryStart(point.y);
-                return false;
-            }
+            _direction = -Mathf.Sign(position);
+            _reached = position * _direction;
+            State = CutStrokeState.Cutting;
 
-            return point.y * _direction >= _halfLength;
-        }
-
-        public void Cancel()
-        {
-            _direction = 0f;
-        }
-
-        private void TryStart(float position)
-        {
-            if (Mathf.Abs(position) >= _halfLength - _startZone)
-            {
-                _direction = -Mathf.Sign(position);
-            }
+            return true;
         }
     }
 }

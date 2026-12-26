@@ -17,7 +17,7 @@ namespace Game.Scripts.Player
         private void OnEnable()
         {
             _lookAction.action.Enable();
-            SetCursorVisible(false);
+            SetCursor(PlayerCursor.Locked);
         }
 
         private void Update()
@@ -38,13 +38,18 @@ namespace Game.Scripts.Player
         private void OnDisable()
         {
             _lookAction.action.Disable();
-            SetCursorVisible(true);
+            SetCursor(PlayerCursor.Pointer);
         }
 
-        public void SetCursorVisible(bool isVisible)
+        public void SetCursor(PlayerCursor cursor)
         {
-            Cursor.lockState = isVisible ? CursorLockMode.None : CursorLockMode.Locked;
-            Cursor.visible = isVisible;
+            Cursor.lockState = cursor switch
+            {
+                PlayerCursor.Locked => CursorLockMode.Locked,
+                PlayerCursor.HiddenPointer => CursorLockMode.Confined,
+                _ => CursorLockMode.None,
+            };
+            Cursor.visible = cursor == PlayerCursor.Pointer;
         }
     }
 }

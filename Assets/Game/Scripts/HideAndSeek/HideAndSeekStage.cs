@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Game.Scripts.Doors;
 using Game.Scripts.Story;
 using UnityEngine;
 
@@ -9,10 +10,18 @@ namespace Game.Scripts.HideAndSeek
     {
         [SerializeField, Tooltip("Поиск начинается, когда мама входит в эту зону.")] private PlayerZone _startZone;
         [SerializeField] private HidingSpot[] _spots = new HidingSpot[0];
-        [SerializeField, Tooltip("Сюда дочка убегает играть после находки.")] private Transform _playPoint;
+        [SerializeField, Tooltip("Здесь прячется дочка. Остальные укрытия пустые.")] private HidingSpot _daughterSpot;
+
+        [Header("Туалет, куда дочка убегает после находки")]
+        [SerializeField] private Transform _bathroomPoint;
+        [SerializeField] private Door _bathroomDoor;
+        [SerializeField, Tooltip("Пока мама внутри, дочка не запирает дверь.")] private PlayerZone _bathroomZone;
 
         public PlayerZone StartZone => _startZone;
         public IReadOnlyList<HidingSpot> Spots => _spots;
-        public Transform PlayPoint => _playPoint;
+        public HidingSpot DaughterSpot => _daughterSpot;
+        public Transform BathroomPoint => _bathroomPoint;
+        public Door BathroomDoor => _bathroomDoor;
+        public PlayerZone BathroomZone => _bathroomZone;
     }
 }

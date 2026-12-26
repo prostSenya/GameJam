@@ -9,7 +9,6 @@ using Game.Scripts.Player;
 using Game.Scripts.Story;
 using Game.Scripts.UI;
 using UnityEngine;
-using Random = UnityEngine.Random;
 
 namespace Game.Scripts.HideAndSeek
 {
@@ -41,9 +40,9 @@ namespace Game.Scripts.HideAndSeek
         public async UniTask PlayAsync(CancellationToken cancellationToken)
         {
             HideAndSeekConfig config = _staticData.HideAndSeek;
-            HidingSpot daughterSpot = _stage.Spots[Random.Range(0, _stage.Spots.Count)];
+            HidingSpot daughterSpot = _stage.DaughterSpot;
 
-            _daughter.Place(daughterSpot.DaughterPoint, daughterSpot.DaughterPose);
+            _daughter.Place(daughterSpot.DaughterPoint);
 
             await _stage.StartZone.WaitForPlayerAsync(cancellationToken);
             await _dialogueService.PlayAsync(config.StartDialogue, cancellationToken);
@@ -62,7 +61,10 @@ namespace Game.Scripts.HideAndSeek
             using var laughing = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
             LaughAsync(daughterSpot, laughing.Token).Forget();
 
-            SetSearchActive(true);
+            foreach (HidingSpot spot in _stage.Spots)
+            {
+                spot.StartSearch();
+            }
 
             HidingSpot checkedSpot;
 
@@ -83,7 +85,10 @@ namespace Game.Scripts.HideAndSeek
             }
             while (checkedSpot != daughterSpot);
 
-            SetSearchActive(false);
+            foreach (HidingSpot spot in _stage.Spots)
+            {
+                spot.EndSearch();
+            }
         }
 
         private async UniTask<HidingSpot> WaitForCheckAsync(CancellationToken cancellationToken)
@@ -133,29 +138,25 @@ namespace Game.Scripts.HideAndSeek
         {
             PlayerCharacter player = _playerProvider.Player;
 
-            _daughter.SetPose(DaughterPose.Standing);
+            _daughter.RiseToAsync(spot.FoundPosition, cancellationToken).Forget();
             _daughter.TurnToAsync(player.Position - spot.DaughterPoint.position, cancellationToken).Forget();
             await _dialogueService.PlayAsync(config.FoundDialogue, cancellationToken);
 
-            RunToPlayAsync(spot.GetExitPosition(player.Position), cancellationToken).Forget();
+            HideInBathroomAsync(spot.GetExitPosition(player.Position), cancellationToken).Forget();
         }
 
         // Следующий эпизод не ждёт, пока дочка добежит, и может позвать её раньше.
-        private async UniTaskVoid RunToPlayAsync(Vector3 exitPosition, CancellationToken cancellationToken)
+        private async UniTaskVoid HideInBathroomAsync(Vector3 exitPosition, CancellationToken cancellationToken)
         {
             await _daughter.TurnToAsync(exitPosition - _daughter.transform.position, cancellationToken);
             await _daughter.StepToAsync(exitPosition, cancellationToken);
-            await _daughter.RunToAsync(_stage.PlayPoint.position, cancellationToken);
+            await _daughter.RunToAsync(_stage.BathroomPoint.position, cancellationToken);
 
-            _daughter.Place(_stage.PlayPoint, DaughterPose.Crouching);
-        }
+            // Иначе мама окажется заперта вместе с дочкой.
+            await UniTask.WaitUntil(() => !_stage.BathroomZone.IsPlayerInside, cancellationToken: cancellationToken);
 
-        private void SetSearchActive(bool isActive)
-        {
-            foreach (HidingSpot spot in _stage.Spots)
-            {
-                spot.SetSearchActive(isActive);
-            }
+            _stage.BathroomDoor.Close();
+            _stage.BathroomDoor.SetLocked(true);
         }
     }
 }

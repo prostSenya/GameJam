@@ -51,11 +51,11 @@ namespace Game.Scripts.Daughters
             StopMovement();
         }
 
-        public void Place(Transform point, DaughterPose pose)
+        public void Place(Transform point)
         {
             StopMovement();
             transform.SetPositionAndRotation(point.position, point.rotation);
-            SetPose(pose);
+            SetPose(DaughterPose.Standing);
         }
 
         public void SetPose(DaughterPose pose)
@@ -106,6 +106,15 @@ namespace Game.Scripts.Daughters
             StopMovement();
         }
 
+        /// <summary>Выпрямляется в укрытии, где пряталась пригнувшись.</summary>
+        public UniTask RiseToAsync(Vector3 position, CancellationToken cancellationToken)
+        {
+            Vector3 start = transform.position;
+
+            return SmoothTransition.RunAsync(_turnDuration,
+                progress => transform.position = Vector3.Lerp(start, position, progress), cancellationToken);
+        }
+
         public UniTask TurnToAsync(Vector3 direction, CancellationToken cancellationToken)
         {
             direction.y = 0f;
@@ -147,6 +156,8 @@ namespace Game.Scripts.Daughters
             if (Physics.Raycast(origin, _agent.desiredVelocity, out RaycastHit hit, _doorCheckDistance)
                 && hit.collider.GetComponentInParent<Door>() is { } door)
             {
+                // Дочка могла запереться изнутри.
+                door.SetLocked(false);
                 door.Open();
             }
         }

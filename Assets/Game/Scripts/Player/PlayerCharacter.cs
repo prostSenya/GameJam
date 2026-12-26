@@ -30,9 +30,9 @@ namespace Game.Scripts.Player
             _visibleBody.enabled = !isCloseUp;
         }
 
-        public void SetCursorVisible(bool isVisible)
+        public void SetCursor(PlayerCursor cursor)
         {
-            _look.SetCursorVisible(isVisible);
+            _look.SetCursor(cursor);
         }
     }
 }

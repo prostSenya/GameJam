@@ -51,6 +51,19 @@ namespace Game.Scripts.Doors
             }
         }
 
+        public void Close()
+        {
+            if (IsOpen)
+            {
+                Toggle();
+            }
+        }
+
+        public void SetLocked(bool isLocked)
+        {
+            _isLocked = isLocked;
+        }
+
         private void Toggle()
         {
             if (_isLocked)

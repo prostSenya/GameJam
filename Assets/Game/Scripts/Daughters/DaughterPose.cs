@@ -4,7 +4,6 @@ namespace Game.Scripts.Daughters
     public enum DaughterPose
     {
         Standing = 0,
-        Crouching = 1,
-        Sitting = 2,
+        Sitting = 1,
     }
 }

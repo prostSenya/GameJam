@@ -9,13 +9,13 @@ namespace Game.Scripts.Story
     [RequireComponent(typeof(Collider))]
     public class PlayerZone : MonoBehaviour
     {
-        private bool _isPlayerInside;
+        public bool IsPlayerInside { get; private set; }
 
         private void OnTriggerEnter(Collider other)
         {
             if (other.TryGetComponent(out PlayerCharacter _))
             {
-                _isPlayerInside = true;
+                IsPlayerInside = true;
             }
         }
 
@@ -23,13 +23,13 @@ namespace Game.Scripts.Story
         {
             if (other.TryGetComponent(out PlayerCharacter _))
             {
-                _isPlayerInside = false;
+                IsPlayerInside = false;
             }
         }
 
         public UniTask WaitForPlayerAsync(CancellationToken cancellationToken)
         {
-            return UniTask.WaitUntil(() => _isPlayerInside, cancellationToken: cancellationToken);
+            return UniTask.WaitUntil(() => IsPlayerInside, cancellationToken: cancellationToken);
         }
     }
 }

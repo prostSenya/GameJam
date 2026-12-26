@@ -20,7 +20,7 @@ namespace Game.Scripts.AppleCutting
         [Header("Яблоко")]
         [SerializeField] private Transform _apple;
         [SerializeField, Tooltip("Слева направо.")] private Transform[] _slices = new Transform[0];
-        [SerializeField, Tooltip("Слева направо, на одну меньше, чем долек.")] private GameObject[] _cutLines = new GameObject[0];
+        [SerializeField, Tooltip("Слева направо, на одну меньше, чем долек.")] private CutLine[] _cutLines = new CutLine[0];
         [SerializeField, Min(0f)] private float _sliceGap = 0.02f;
         [SerializeField, Min(0.01f)] private float _separationDuration = 0.2f;
 
@@ -41,17 +41,15 @@ namespace Game.Scripts.AppleCutting
         [SerializeField, Min(0f)] private float _flightHeight = 0.15f;
 
         public Transform View => _view;
-        public Transform Apple => _apple;
         public Transform Bowl => _bowl;
 
         private void Awake()
         {
             _knife.gameObject.SetActive(false);
-            _apple.gameObject.SetActive(false);
 
-            foreach (GameObject line in _cutLines)
+            foreach (CutLine line in _cutLines)
             {
-                line.SetActive(false);
+                line.gameObject.SetActive(false);
             }
         }
 
@@ -67,24 +65,16 @@ namespace Game.Scripts.AppleCutting
             _cutAction.action.Disable();
         }
 
-        /// <summary>Перекладывает яблоко из рук дочки на доску.</summary>
-        public UniTask TakeAppleAsync(CancellationToken cancellationToken)
-        {
-            _apple.SetParent(transform, true);
-
-            return FlyAsync(_apple, Vector3.zero, Quaternion.identity, cancellationToken);
-        }
-
         public async UniTask CutAsync(Camera view, CancellationToken cancellationToken)
         {
             _knife.gameObject.SetActive(true);
 
             for (int i = 0; i < _cutLines.Length; i++)
             {
-                _cutLines[i].SetActive(true);
-                await WaitForCutAsync(view, _cutLines[i].transform.localPosition.x, cancellationToken);
-                _cutLines[i].SetActive(false);
+                _cutLines[i].gameObject.SetActive(true);
+                await WaitForCutAsync(view, _cutLines[i], cancellationToken);
                 await SeparateAsync(i, cancellationToken);
+                _cutLines[i].gameObject.SetActive(false);
             }
 
             _knife.gameObject.SetActive(false);
@@ -105,12 +95,14 @@ namespace Game.Scripts.AppleCutting
             await UniTask.WhenAll(flights);
         }
 
-        private async UniTask WaitForCutAsync(Camera view, float lineX, CancellationToken cancellationToken)
+        private async UniTask WaitForCutAsync(Camera view, CutLine line, CancellationToken cancellationToken)
         {
             var stroke = new CutStroke(_lineHalfLength, _startZone, _tolerance);
-            bool isCut = false;
+            float lineX = line.transform.localPosition.x;
 
-            while (!isCut)
+            line.Show(stroke);
+
+            while (stroke.State != CutStrokeState.Completed)
             {
                 await UniTask.NextFrame(cancellationToken);
 
@@ -121,12 +113,14 @@ namespace Game.Scripts.AppleCutting
 
                 if (isPressed)
                 {
-                    isCut = stroke.Move(new Vector2(pointer.x - lineX, pointer.z));
+                    stroke.Move(new Vector2(pointer.x - lineX, pointer.z));
                 }
                 else
                 {
-                    stroke.Cancel();
+                    stroke.Release();
                 }
+
+                line.Show(stroke);
             }
         }
 

@@ -35,7 +35,7 @@ namespace Game.Scripts.AppleCutting
         {
             AppleConfig config = _staticData.Apple;
 
-            await BringAppleAsync(config, cancellationToken);
+            await CallDaughterAsync(config, cancellationToken);
             await CutAppleAsync(config, cancellationToken);
             await GiveBowlAsync(config, cancellationToken);
             await SitOnSofaAsync(config, cancellationToken);
@@ -47,26 +47,21 @@ namespace Game.Scripts.AppleCutting
             item.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
         }
 
-        private async UniTask BringAppleAsync(AppleConfig config, CancellationToken cancellationToken)
+        private async UniTask CallDaughterAsync(AppleConfig config, CancellationToken cancellationToken)
         {
             _hud.ShowTask(config.CookTask);
-            await _stage.CookZone.WaitForPlayerAsync(cancellationToken);
 
-            Transform apple = _stage.Board.Apple;
-
-            PutInto(apple, _daughter.HandPoint);
-            apple.gameObject.SetActive(true);
-            _daughter.SetCarrying(true);
+            // Включённый коллайдер столешницы закрывал бы дольки от мыши.
+            _stage.Worktop.gameObject.SetActive(true);
+            await _stage.Worktop.WaitAsync(config.CookPrompt, cancellationToken);
+            _stage.Worktop.gameObject.SetActive(false);
 
             Vector3 daughterPoint = Points.GetFarthest(_stage.DaughterPoints, _playerProvider.Player.Position);
 
             await _daughter.RunToAsync(daughterPoint, cancellationToken);
+            await _stage.CookZone.WaitForPlayerAsync(cancellationToken);
             await FaceMomAsync(cancellationToken);
-
-            _hud.ShowTask(config.TakeAppleTask);
-            await _daughter.Interaction.WaitAsync(config.TakeApplePrompt, cancellationToken);
-            await FaceMomAsync(cancellationToken);
-            await _dialogueService.PlayAsync(config.TakeAppleDialogue, cancellationToken);
+            await _dialogueService.PlayAsync(config.ArriveDialogue, cancellationToken);
         }
 
         private async UniTask CutAppleAsync(AppleConfig config, CancellationToken cancellationToken)
@@ -76,18 +71,17 @@ namespace Game.Scripts.AppleCutting
 
             player.SetControlEnabled(false);
             player.SetCloseUp(true);
-            _daughter.SetCarrying(false);
-            await UniTask.WhenAll(
-                board.TakeAppleAsync(cancellationToken),
-                player.Camera.MoveToAsync(board.View, cancellationToken));
+            await player.Camera.MoveToAsync(board.View, cancellationToken);
 
-            player.SetCursorVisible(true);
+            // Вместо курсора за мышью следует нож.
+            player.SetCursor(PlayerCursor.HiddenPointer);
             _hud.ShowTask(config.CutTask);
             await board.CutAsync(player.Camera.Camera, cancellationToken);
 
+            player.SetCursor(PlayerCursor.Pointer);
             _hud.ShowTask(config.FillBowlTask);
             await board.FillBowlAsync(player.Camera.Camera, cancellationToken);
-            player.SetCursorVisible(false);
+            player.SetCursor(PlayerCursor.Locked);
 
             await player.Camera.ReturnAsync(cancellationToken);
             PutInto(board.Bowl, player.CarryPoint);
@@ -105,6 +99,7 @@ namespace Game.Scripts.AppleCutting
             _daughter.SetCarrying(true);
 
             await FaceMomAsync(cancellationToken);
+            await UniTask.Delay(TimeSpan.FromSeconds(config.BowlPause), cancellationToken: cancellationToken);
             await _dialogueService.PlayAsync(config.GiveBowlDialogue, cancellationToken);
         }
 
