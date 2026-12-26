@@ -48,7 +48,7 @@ private void Play() => _audioService.PlayOneShot(_asset);
 builder.Register<IAudioService, AudioService>(Lifetime.Singleton);
 ```
 
-Сейчас в проекте нет ни одного `LifetimeScope`, и сервис нигде не зарегистрирован. Когда регистрация появится, замени этот абзац ссылкой на неё.
+Он уже зарегистрирован в [ProjectLifetimeScope](../Infrastructure/DI/ProjectLifetimeScope.cs). В `LifetimeScope` сцен повторно его не регистрируй.
 
 ## Чего сервис не умеет
 

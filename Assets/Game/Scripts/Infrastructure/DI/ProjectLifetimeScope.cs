@@ -1,0 +1,47 @@
+using Game.Scripts.Audio;
+using Game.Scripts.Infrastructure.AssetManagement;
+using Game.Scripts.Infrastructure.SaveLoad;
+using Game.Scripts.Infrastructure.SceneManagement;
+using Game.Scripts.Infrastructure.StateMachine;
+using Game.Scripts.Infrastructure.StateMachine.States;
+using Game.Scripts.Infrastructure.StaticData;
+using UnityEngine;
+using VContainer;
+using VContainer.Unity;
+
+namespace Game.Scripts.Infrastructure.DI
+{
+    // Живёт всю игру. Префаб указан в VContainerSettings, поэтому создаётся при запуске любой сцены.
+    public class ProjectLifetimeScope : LifetimeScope
+    {
+        [SerializeField] private LoadingCurtain _loadingCurtain;
+
+        protected override void Configure(IContainerBuilder builder)
+        {
+            RegisterServices(builder);
+            RegisterStateMachine(builder);
+
+            builder.RegisterEntryPoint<GameBootstrapper>();
+        }
+
+        private void RegisterServices(IContainerBuilder builder)
+        {
+            builder.Register<IAssetProvider, ResourcesAssetProvider>(Lifetime.Singleton);
+            builder.Register<IStaticDataService, StaticDataService>(Lifetime.Singleton);
+            builder.Register<ISaveLoadService, SaveLoadService>(Lifetime.Singleton);
+            builder.Register<ISceneLoader, SceneLoader>(Lifetime.Singleton);
+            builder.Register<IAudioService, AudioService>(Lifetime.Singleton);
+            builder.RegisterComponent<ILoadingCurtain>(_loadingCurtain);
+        }
+
+        private static void RegisterStateMachine(IContainerBuilder builder)
+        {
+            builder.Register<IStateFactory, StateFactory>(Lifetime.Singleton);
+            builder.Register<IGameStateMachine, GameStateMachine>(Lifetime.Singleton);
+
+            builder.Register<BootstrapState>(Lifetime.Singleton);
+            builder.Register<LoadSceneState>(Lifetime.Singleton);
+            builder.Register<GameplayState>(Lifetime.Singleton);
+        }
+    }
+}
