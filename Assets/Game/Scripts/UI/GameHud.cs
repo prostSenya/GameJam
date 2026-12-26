@@ -11,8 +11,11 @@ namespace Game.Scripts.UI
         [SerializeField] private GameObject _prompt;
         [SerializeField] private TMP_Text _promptText;
         [SerializeField] private GameObject _task;
+        [SerializeField] private GameObject _taskHeading;
+        [SerializeField] private TMP_Text _taskTitleText;
         [SerializeField] private TMP_Text _taskText;
         [SerializeField] private GameObject _subtitle;
+        [SerializeField] private GameObject _speakerHeading;
         [SerializeField] private TMP_Text _speakerText;
         [SerializeField] private TMP_Text _subtitleText;
 
@@ -32,8 +35,10 @@ namespace Game.Scripts.UI
             SetVisible(_prompt, false);
         }
 
-        public void ShowTask(string text)
+        public void ShowTask(string text, string title = null)
         {
+            _taskTitleText.text = title;
+            SetVisible(_taskHeading, !string.IsNullOrWhiteSpace(title));
             _taskText.text = text;
             SetVisible(_task, true);
         }
@@ -46,6 +51,7 @@ namespace Game.Scripts.UI
         public void ShowSubtitle(string speaker, string text)
         {
             _speakerText.text = speaker;
+            SetVisible(_speakerHeading, !string.IsNullOrWhiteSpace(speaker));
             _subtitleText.text = text;
             SetVisible(_subtitle, true);
         }

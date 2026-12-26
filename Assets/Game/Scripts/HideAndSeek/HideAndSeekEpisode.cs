@@ -47,7 +47,7 @@ namespace Game.Scripts.HideAndSeek
             await _stage.StartZone.WaitForPlayerAsync(cancellationToken);
             await _dialogueService.PlayAsync(config.StartDialogue, cancellationToken);
 
-            _hud.ShowTask(config.FindTask);
+            _hud.ShowTask(config.FindTask, config.FindTaskTitle);
             await SearchAsync(daughterSpot, cancellationToken);
             _hud.HideTask();
 
