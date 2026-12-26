@@ -1,0 +1,129 @@
+using System;
+using System.Threading;
+using Cysharp.Threading.Tasks;
+using Game.Scripts.Common;
+using Game.Scripts.Daughters;
+using Game.Scripts.Dialogues;
+using Game.Scripts.Infrastructure.StaticData;
+using Game.Scripts.Player;
+using Game.Scripts.UI;
+using UnityEngine;
+
+namespace Game.Scripts.AppleCutting
+{
+    public class AppleEpisode
+    {
+        private readonly AppleStage _stage;
+        private readonly Daughter _daughter;
+        private readonly IStaticDataService _staticData;
+        private readonly IDialogueService _dialogueService;
+        private readonly IPlayerProvider _playerProvider;
+        private readonly IGameHud _hud;
+
+        public AppleEpisode(AppleStage stage, Daughter daughter, IStaticDataService staticData,
+            IDialogueService dialogueService, IPlayerProvider playerProvider, IGameHud hud)
+        {
+            _stage = stage != null ? stage : throw new ArgumentNullException(nameof(stage));
+            _daughter = daughter != null ? daughter : throw new ArgumentNullException(nameof(daughter));
+            _staticData = staticData ?? throw new ArgumentNullException(nameof(staticData));
+            _dialogueService = dialogueService ?? throw new ArgumentNullException(nameof(dialogueService));
+            _playerProvider = playerProvider ?? throw new ArgumentNullException(nameof(playerProvider));
+            _hud = hud ?? throw new ArgumentNullException(nameof(hud));
+        }
+
+        public async UniTask PlayAsync(CancellationToken cancellationToken)
+        {
+            AppleConfig config = _staticData.Apple;
+
+            await BringAppleAsync(config, cancellationToken);
+            await CutAppleAsync(config, cancellationToken);
+            await GiveBowlAsync(config, cancellationToken);
+            await SitOnSofaAsync(config, cancellationToken);
+        }
+
+        private static void PutInto(Transform item, Transform parent)
+        {
+            item.SetParent(parent, false);
+            item.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
+        }
+
+        private async UniTask BringAppleAsync(AppleConfig config, CancellationToken cancellationToken)
+        {
+            _hud.ShowTask(config.CookTask);
+            await _stage.CookZone.WaitForPlayerAsync(cancellationToken);
+
+            Transform apple = _stage.Board.Apple;
+
+            PutInto(apple, _daughter.HandPoint);
+            apple.gameObject.SetActive(true);
+            _daughter.SetCarrying(true);
+
+            Vector3 daughterPoint = Points.GetFarthest(_stage.DaughterPoints, _playerProvider.Player.Position);
+
+            await _daughter.RunToAsync(daughterPoint, cancellationToken);
+            await FaceMomAsync(cancellationToken);
+
+            _hud.ShowTask(config.TakeAppleTask);
+            await _daughter.Interaction.WaitAsync(config.TakeApplePrompt, cancellationToken);
+            await FaceMomAsync(cancellationToken);
+            await _dialogueService.PlayAsync(config.TakeAppleDialogue, cancellationToken);
+        }
+
+        private async UniTask CutAppleAsync(AppleConfig config, CancellationToken cancellationToken)
+        {
+            PlayerCharacter player = _playerProvider.Player;
+            AppleBoard board = _stage.Board;
+
+            player.SetControlEnabled(false);
+            player.SetCloseUp(true);
+            _daughter.SetCarrying(false);
+            await UniTask.WhenAll(
+                board.TakeAppleAsync(cancellationToken),
+                player.Camera.MoveToAsync(board.View, cancellationToken));
+
+            player.SetCursorVisible(true);
+            _hud.ShowTask(config.CutTask);
+            await board.CutAsync(player.Camera.Camera, cancellationToken);
+
+            _hud.ShowTask(config.FillBowlTask);
+            await board.FillBowlAsync(player.Camera.Camera, cancellationToken);
+            player.SetCursorVisible(false);
+
+            await player.Camera.ReturnAsync(cancellationToken);
+            PutInto(board.Bowl, player.CarryPoint);
+            player.SetCloseUp(false);
+            player.SetControlEnabled(true);
+        }
+
+        private async UniTask GiveBowlAsync(AppleConfig config, CancellationToken cancellationToken)
+        {
+            _hud.ShowTask(config.GiveBowlTask);
+            await _daughter.Interaction.WaitAsync(config.GiveBowlPrompt, cancellationToken);
+            _hud.HideTask();
+
+            PutInto(_stage.Board.Bowl, _daughter.HandPoint);
+            _daughter.SetCarrying(true);
+
+            await FaceMomAsync(cancellationToken);
+            await _dialogueService.PlayAsync(config.GiveBowlDialogue, cancellationToken);
+        }
+
+        private async UniTask SitOnSofaAsync(AppleConfig config, CancellationToken cancellationToken)
+        {
+            await UniTask.WhenAll(
+                _dialogueService.PlayAsync(config.LeaveDialogue, cancellationToken),
+                _daughter.RunToAsync(_stage.SofaApproach.position, cancellationToken));
+
+            await _daughter.TurnToAsync(_stage.SofaSeat.forward, cancellationToken);
+            _daughter.SetCarrying(false);
+            PutInto(_stage.Board.Bowl, _stage.SofaBowlPoint);
+            _daughter.SetPose(DaughterPose.Sitting);
+            await _daughter.StepToAsync(_stage.SofaSeat.position, cancellationToken);
+        }
+
+        private UniTask FaceMomAsync(CancellationToken cancellationToken)
+        {
+            return _daughter.TurnToAsync(_playerProvider.Player.Position - _daughter.transform.position, cancellationToken);
+        }
+    }
+}

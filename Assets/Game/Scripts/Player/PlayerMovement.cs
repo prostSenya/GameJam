@@ -41,6 +41,12 @@ namespace Game.Scripts.Player
         private void OnDisable()
         {
             _moveAction.action.Disable();
+
+            // Скорость контроллера хранится до следующего Move, иначе мама шагала бы на месте.
+            if (gameObject.activeInHierarchy)
+            {
+                _controller.Move(Vector3.zero);
+            }
         }
     }
 }

@@ -6,10 +6,12 @@ using VContainer.Unity;
 
 namespace Game.Scripts.Player
 {
-    public class PlayerFactory : IPlayerFactory
+    public class PlayerFactory : IPlayerFactory, IPlayerProvider
     {
         private readonly IObjectResolver _resolver;
         private readonly IStaticDataService _staticData;
+
+        public PlayerCharacter Player { get; private set; }
 
         public PlayerFactory(IObjectResolver resolver, IStaticDataService staticData)
         {
@@ -17,9 +19,11 @@ namespace Game.Scripts.Player
             _staticData = staticData ?? throw new ArgumentNullException(nameof(staticData));
         }
 
-        public GameObject Create(Vector3 position, Quaternion rotation)
+        public PlayerCharacter Create(Vector3 position, Quaternion rotation)
         {
-            return _resolver.Instantiate(_staticData.Player.Prefab, position, rotation);
+            Player = _resolver.Instantiate(_staticData.Player.Prefab, position, rotation);
+
+            return Player;
         }
     }
 }

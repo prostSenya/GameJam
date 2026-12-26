@@ -12,15 +12,21 @@ namespace Game.Scripts.Player
 
         private float _pitch;
 
+        public bool IsBlocked { get; set; }
+
         private void OnEnable()
         {
             _lookAction.action.Enable();
-            Cursor.lockState = CursorLockMode.Locked;
-            Cursor.visible = false;
+            SetCursorVisible(false);
         }
 
         private void Update()
         {
+            if (IsBlocked)
+            {
+                return;
+            }
+
             // Дельта мыши уже накоплена за кадр, поэтому на deltaTime не умножается.
             Vector2 delta = _lookAction.action.ReadValue<Vector2>() * _sensitivity;
 
@@ -32,8 +38,13 @@ namespace Game.Scripts.Player
         private void OnDisable()
         {
             _lookAction.action.Disable();
-            Cursor.lockState = CursorLockMode.None;
-            Cursor.visible = true;
+            SetCursorVisible(true);
+        }
+
+        public void SetCursorVisible(bool isVisible)
+        {
+            Cursor.lockState = isVisible ? CursorLockMode.None : CursorLockMode.Locked;
+            Cursor.visible = isVisible;
         }
     }
 }

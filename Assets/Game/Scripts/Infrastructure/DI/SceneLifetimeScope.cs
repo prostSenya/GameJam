@@ -1,3 +1,4 @@
+using Game.Scripts.Dialogues;
 using Game.Scripts.Player;
 using UnityEngine;
 using VContainer;
@@ -21,7 +22,8 @@ namespace Game.Scripts.Infrastructure.DI
         private void RegisterPlayer(IContainerBuilder builder)
         {
             builder.RegisterComponent(_playerSpawnPoint);
-            builder.Register<IPlayerFactory, PlayerFactory>(Lifetime.Singleton);
+            builder.Register<PlayerFactory>(Lifetime.Singleton).AsImplementedInterfaces();
+            builder.Register<IDialogueService, DialogueService>(Lifetime.Singleton);
             builder.RegisterEntryPoint<PlayerInitializer>();
         }
     }
