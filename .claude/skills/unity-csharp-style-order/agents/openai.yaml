@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unity C# Style Order"
+  short_description: "Unity C# naming, formatting, member order, and lifecycle order"
+  default_prompt: "Use $unity-csharp-style-order to format, reorder, or review this Unity C# code layout."

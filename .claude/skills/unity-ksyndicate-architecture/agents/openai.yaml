@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unity K-Syndicate Architecture"
+  short_description: "K-Syndicate Unity architecture guidance"
+  default_prompt: "Use $unity-ksyndicate-architecture to align this Unity feature or review with the K-Syndicate architecture boundaries, lifecycle, and quality gates."

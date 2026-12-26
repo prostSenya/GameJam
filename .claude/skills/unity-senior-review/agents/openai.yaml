@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unity Senior Review"
+  short_description: "Strict senior Unity review and mentoring workflow"
+  default_prompt: "Use $unity-senior-review to review or design this Unity task with strict senior-level quality gates."
