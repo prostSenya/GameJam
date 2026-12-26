@@ -1,0 +1,247 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.SceneManagement;
+
+namespace Game.Scripts.Lighting.Editor
+{
+    public static class HomeLightingBaker
+    {
+        private const string MenuRoot = "Game/Свет дома/";
+        private const string OutputRoot = "Assets/Game/Lighting/Home";
+
+        private static readonly Queue<LightingStage> Queue = new Queue<LightingStage>();
+
+        private static Vector4[] _layout;
+
+        public static bool IsBaking => Queue.Count > 0;
+
+        [MenuItem(MenuRoot + "Запечь все этапы")]
+        public static void BakeAll()
+        {
+            if (IsBaking || Lightmapping.isRunning)
+            {
+                Debug.LogWarning("Свет уже запекается.");
+                return;
+            }
+
+            _layout = null;
+
+            foreach (LightingStage stage in Enum.GetValues(typeof(LightingStage)))
+            {
+                Queue.Enqueue(stage);
+            }
+
+            Lightmapping.bakeCompleted += OnBakeCompleted;
+            Lightmapping.bakeCancelled += OnBakeCancelled;
+            StartBake();
+        }
+
+        [MenuItem(MenuRoot + "Показать день")]
+        public static void ShowDay()
+        {
+            FindLighting().Apply(LightingStage.Day);
+        }
+
+        [MenuItem(MenuRoot + "Показать сумерки")]
+        public static void ShowDusk()
+        {
+            FindLighting().Apply(LightingStage.Dusk);
+        }
+
+        [MenuItem(MenuRoot + "Показать финал")]
+        public static void ShowFinale()
+        {
+            FindLighting().Apply(LightingStage.Finale);
+        }
+
+        // delayCall не срабатывает, пока окно Unity в фоне, поэтому следующий этап ждёт обычного обновления.
+        private static void StartNextBake()
+        {
+            if (Lightmapping.isRunning)
+            {
+                return;
+            }
+
+            EditorApplication.update -= StartNextBake;
+            StartBake();
+        }
+
+        private static void StartBake()
+        {
+            HomeLighting lighting = FindLighting();
+            LightingStage stage = Queue.Peek();
+
+            lighting.ApplyEnvironment(stage);
+            lighting.GetSetup(stage).BakeLights.SetActive(true);
+
+            if (!Lightmapping.BakeAsync())
+            {
+                Debug.LogError($"Не удалось начать запекание этапа {stage}.");
+                Finish();
+            }
+        }
+
+        private static void OnBakeCompleted()
+        {
+            LightingStage stage = Queue.Peek();
+            HomeLighting lighting = FindLighting();
+            HomeLighting.StageSetup setup = lighting.GetSetup(stage);
+
+            setup.BakeLights.SetActive(false);
+
+            if (!IsLayoutSame())
+            {
+                Debug.LogError("Раскладка карт освещения отличается между этапами. Запекание остановлено.");
+                Finish();
+                return;
+            }
+
+            setup.Config.SetBakedData(CopyLightmaps(stage), ReadProbes());
+            AssetDatabase.SaveAssetIfDirty(setup.Config);
+            Debug.Log($"Свет этапа {stage} запечён.");
+            Queue.Dequeue();
+
+            if (Queue.Count > 0)
+            {
+                EditorApplication.update += StartNextBake;
+                return;
+            }
+
+            Finish();
+        }
+
+        private static void OnBakeCancelled()
+        {
+            Debug.LogWarning("Запекание света дома отменено.");
+            Finish();
+        }
+
+        private static void Finish()
+        {
+            Queue.Clear();
+            EditorApplication.update -= StartNextBake;
+            Lightmapping.bakeCompleted -= OnBakeCompleted;
+            Lightmapping.bakeCancelled -= OnBakeCancelled;
+
+            HomeLighting lighting = FindLighting();
+
+            foreach (LightingStage stage in Enum.GetValues(typeof(LightingStage)))
+            {
+                lighting.GetSetup(stage).BakeLights.SetActive(false);
+            }
+
+            lighting.Apply(lighting.StartStage);
+            EditorSceneManager.MarkSceneDirty(lighting.gameObject.scene);
+        }
+
+        // Карты можно подменять, только если каждый предмет занимает на них одно и то же место.
+        private static bool IsLayoutSame()
+        {
+            var layout = new List<Vector4>();
+
+            foreach (MeshRenderer renderer in FindLighting().gameObject.scene.GetRootGameObjects().GetRenderers())
+            {
+                if (renderer.lightmapIndex >= 0 && renderer.lightmapIndex < LightmapSettings.lightmaps.Length)
+                {
+                    layout.Add(renderer.lightmapScaleOffset + Vector4.one * (renderer.lightmapIndex * 10f));
+                }
+            }
+
+            if (_layout == null)
+            {
+                _layout = layout.ToArray();
+                return true;
+            }
+
+            if (_layout.Length != layout.Count)
+            {
+                return false;
+            }
+
+            for (int i = 0; i < _layout.Length; i++)
+            {
+                if ((_layout[i] - layout[i]).sqrMagnitude > 1e-8f)
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        private static IEnumerable<MeshRenderer> GetRenderers(this GameObject[] roots)
+        {
+            foreach (GameObject root in roots)
+            {
+                foreach (MeshRenderer renderer in root.GetComponentsInChildren<MeshRenderer>(true))
+                {
+                    yield return renderer;
+                }
+            }
+        }
+
+        private static Texture2D[] CopyLightmaps(LightingStage stage)
+        {
+            string folder = $"{OutputRoot}/{stage}";
+            Directory.CreateDirectory(folder);
+            AssetDatabase.Refresh();
+
+            LightmapData[] source = LightmapSettings.lightmaps;
+            var copies = new Texture2D[source.Length];
+
+            for (int i = 0; i < source.Length; i++)
+            {
+                string sourcePath = AssetDatabase.GetAssetPath(source[i].lightmapColor);
+                string targetPath = $"{folder}/Lightmap_{stage}_{i}{Path.GetExtension(sourcePath)}";
+
+                AssetDatabase.DeleteAsset(targetPath);
+                AssetDatabase.CopyAsset(sourcePath, targetPath);
+                copies[i] = AssetDatabase.LoadAssetAtPath<Texture2D>(targetPath);
+            }
+
+            return copies;
+        }
+
+        private static float[] ReadProbes()
+        {
+            LightProbes lightProbes = LightmapSettings.lightProbes;
+
+            if (lightProbes == null)
+            {
+                return new float[0];
+            }
+
+            var coefficients = new List<float>();
+
+            foreach (SphericalHarmonicsL2 probe in lightProbes.bakedProbes)
+            {
+                for (int channel = 0; channel < 3; channel++)
+                {
+                    for (int coefficient = 0; coefficient < 9; coefficient++)
+                    {
+                        coefficients.Add(probe[channel, coefficient]);
+                    }
+                }
+            }
+
+            return coefficients.ToArray();
+        }
+
+        private static HomeLighting FindLighting()
+        {
+            HomeLighting lighting = UnityEngine.Object.FindFirstObjectByType<HomeLighting>();
+
+            if (lighting == null)
+            {
+                throw new InvalidOperationException($"В сцене {SceneManager.GetActiveScene().name} нет HomeLighting.");
+            }
+
+            return lighting;
+        }
+    }
+}
