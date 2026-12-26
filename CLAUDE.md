@@ -8,10 +8,10 @@
 
 
 ## ВЫПОЛНЕНИЕ ЗАДАЧ
-Правила выполнения задач указаны в [AGENT_TASKS/CLAUDE.md](AGENT_TASKS/CLAUDE.md).
+Правила выполнения задач указаны в [AGENTS_TASKS/CLAUDE.md](AGENTS_TASKS/CLAUDE.md).
 
 ## GDD (ГДД)
-Полная информация о проекте находится в [AGENT_DATA/CLAUDE.md](AGENT_DATA/CLAUDE.md).
+Полная информация о проекте находится в [AGENTS_DATA/CLAUDE.md](AGENTS_DATA/CLAUDE.md).
 
 
 ## СУБАГЕНТЫ
