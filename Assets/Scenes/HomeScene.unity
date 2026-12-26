@@ -898,6 +898,7 @@ MonoBehaviour:
   - {fileID: 373315768}
   - {fileID: 2114243466}
   - {fileID: 1352604372}
+  _slicesHighlight: {fileID: 1216761622}
   _cutLines:
   - {fileID: 395066295}
   - {fileID: 360152572}
@@ -5894,6 +5895,11 @@ Transform:
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 7310243787130503344, guid: 90f2d3d91960d495292ff187e0a8ae3e, type: 3}
   m_PrefabInstance: {fileID: 439249158}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &443223789 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 1302507038205338000, guid: 6fe04b7c5f7c33340a9387e8dd60178f, type: 3}
+  m_PrefabInstance: {fileID: 238211864}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &461930247
 PrefabInstance:
@@ -14159,6 +14165,7 @@ GameObject:
   - component: {fileID: 1167110337}
   - component: {fileID: 1167110338}
   - component: {fileID: 1167110339}
+  - component: {fileID: 1167110340}
   m_Layer: 0
   m_Name: SM_LPI_Storage_Wardrobe_01.001 (1)
   m_TagString: Untagged
@@ -14301,6 +14308,22 @@ MonoBehaviour:
   _exitPoints:
   - {fileID: 1742150143}
   - {fileID: 291696084}
+--- !u!114 &1167110340
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1167110332}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f34e3b4e56aad04c8e4b99360d8c0fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.Highlighting.Highlight
+  _renderers:
+  - {fileID: 1167110335}
+  - {fileID: 768751943}
+  - {fileID: 735593882}
 --- !u!1 &1173889895
 GameObject:
   m_ObjectHideFlags: 0
@@ -14691,6 +14714,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1216761621}
+  - component: {fileID: 1216761622}
   m_Layer: 0
   m_Name: Apple
   m_TagString: Untagged
@@ -14717,6 +14741,23 @@ Transform:
   - {fileID: 1352604372}
   m_Father: {fileID: 77064794}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1216761622
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1216761620}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f34e3b4e56aad04c8e4b99360d8c0fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.Highlighting.Highlight
+  _renderers:
+  - {fileID: 1625790556}
+  - {fileID: 373315770}
+  - {fileID: 2114243468}
+  - {fileID: 1352604374}
 --- !u!1001 &1222459306
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -17245,6 +17286,7 @@ GameObject:
   - component: {fileID: 1402410789}
   - component: {fileID: 1402410791}
   - component: {fileID: 1402410790}
+  - component: {fileID: 1402410792}
   m_Layer: 0
   m_Name: Worktop
   m_TagString: Untagged
@@ -17300,6 +17342,25 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.74, y: 1.1, z: 1.4}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &1402410792
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1402410788}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f34e3b4e56aad04c8e4b99360d8c0fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.Highlighting.Highlight
+  _renderers:
+  - {fileID: 1625790556}
+  - {fileID: 373315770}
+  - {fileID: 2114243468}
+  - {fileID: 1352604374}
+  - {fileID: 443223789}
+  - {fileID: 1966863152}
 --- !u!1 &1405233525
 GameObject:
   m_ObjectHideFlags: 0
@@ -23699,6 +23760,11 @@ PrefabInstance:
 --- !u!4 &1966863151 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5114436949308029030, guid: 51015a80704519343983fd13bc58eed0, type: 3}
+  m_PrefabInstance: {fileID: 1966863150}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &1966863152 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 6246789080898388745, guid: 51015a80704519343983fd13bc58eed0, type: 3}
   m_PrefabInstance: {fileID: 1966863150}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1971180594
@@ -30219,6 +30285,7 @@ GameObject:
   - component: {fileID: 8891676743281309906}
   - component: {fileID: 8891676743281309908}
   - component: {fileID: 8891676743281309907}
+  - component: {fileID: 8891676743281309909}
   m_Layer: 0
   m_Name: SM_LPI_Kids_Wardrobe_01.001
   m_TagString: Untagged
@@ -34456,6 +34523,7 @@ GameObject:
   - component: {fileID: 7316273703772102290}
   - component: {fileID: 7316273703772102291}
   - component: {fileID: 7316273703772102292}
+  - component: {fileID: 7316273703772102293}
   m_Layer: 0
   m_Name: SM_LPI_Seat_Sofa_02.001
   m_TagString: Untagged
@@ -35477,6 +35545,7 @@ GameObject:
   - component: {fileID: 4015686683577253868}
   - component: {fileID: 8142054087786247625}
   - component: {fileID: 8142054087786247626}
+  - component: {fileID: 8142054087786247627}
   m_Layer: 0
   m_Name: SM_LPI_Text_Curtain_01.001
   m_TagString: Untagged
@@ -37330,6 +37399,7 @@ GameObject:
   - component: {fileID: 6849680168414783053}
   - component: {fileID: 6849680168414783054}
   - component: {fileID: 6849680168414783055}
+  - component: {fileID: 6849680168414783056}
   m_Layer: 0
   m_Name: SM_LPI_Storage_Wardrobe_01.001
   m_TagString: Untagged
@@ -37394,6 +37464,22 @@ MonoBehaviour:
   _exitPoints:
   - {fileID: 941898726}
   - {fileID: 1914031593}
+--- !u!114 &6849680168414783056
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6849680168414783052}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f34e3b4e56aad04c8e4b99360d8c0fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.Highlighting.Highlight
+  _renderers:
+  - {fileID: 2047176255375485631}
+  - {fileID: 834384987}
+  - {fileID: 1839029905}
 --- !u!23 &6851782895282055575
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -38543,6 +38629,20 @@ MonoBehaviour:
   _foundPoint: {fileID: 268838079}
   _exitPoints:
   - {fileID: 675320587}
+--- !u!114 &7316273703772102293
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4957028239287653376}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f34e3b4e56aad04c8e4b99360d8c0fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.Highlighting.Highlight
+  _renderers:
+  - {fileID: 7316273703772102289}
 --- !u!33 &7325813001630248348
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -40452,6 +40552,20 @@ MonoBehaviour:
   _exitPoints:
   - {fileID: 865346755}
   - {fileID: 685329049}
+--- !u!114 &8142054087786247627
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5541280376350847984}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f34e3b4e56aad04c8e4b99360d8c0fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.Highlighting.Highlight
+  _renderers:
+  - {fileID: 1485770406}
 --- !u!4 &8156035748304328428
 Transform:
   m_ObjectHideFlags: 0
@@ -41813,6 +41927,22 @@ MonoBehaviour:
   _rightDoor: {fileID: 1428205219}
   _openAngle: 110
   _duration: 0.7
+--- !u!114 &8891676743281309909
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2091788377791576729}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f34e3b4e56aad04c8e4b99360d8c0fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.Highlighting.Highlight
+  _renderers:
+  - {fileID: 327548160848093452}
+  - {fileID: 2043981777}
+  - {fileID: 1428205220}
 --- !u!4 &8898167744583091912
 Transform:
   m_ObjectHideFlags: 0

@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 7394828812191686603}
   - component: {fileID: 4919339624664134346}
   - component: {fileID: 1888719554189131640}
+  - component: {fileID: 9109083041867689102}
   m_Layer: 0
   m_Name: Daughter
   m_TagString: Untagged
@@ -137,6 +138,21 @@ MonoBehaviour:
   m_IgnoreFromBuild: 1
   m_ApplyToChildren: 1
   m_AffectedAgents: ffffffff
+--- !u!114 &9109083041867689102
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5191693963593507528}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f34e3b4e56aad04c8e4b99360d8c0fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.Highlighting.Highlight
+  _renderers:
+  - {fileID: 5029991555877453310}
+  - {fileID: 3261070624964406584}
 --- !u!1 &6297597357960899688
 GameObject:
   m_ObjectHideFlags: 0
@@ -393,6 +409,11 @@ PrefabInstance:
       addedObject: {fileID: 8843342907448390929}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 732b467a675b1ef4bb2594801638c8b5, type: 3}
+--- !u!137 &3261070624964406584 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 3397435313625660398, guid: 732b467a675b1ef4bb2594801638c8b5, type: 3}
+  m_PrefabInstance: {fileID: 173312849348695766}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &3804520614973579140 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3939493304744675666, guid: 732b467a675b1ef4bb2594801638c8b5, type: 3}

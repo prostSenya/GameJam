@@ -1,6 +1,7 @@
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using Game.Scripts.Common;
+using Game.Scripts.Highlighting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -20,6 +21,7 @@ namespace Game.Scripts.AppleCutting
         [Header("Яблоко")]
         [SerializeField] private Transform _apple;
         [SerializeField, Tooltip("Слева направо.")] private Transform[] _slices = new Transform[0];
+        [SerializeField, Tooltip("Подсвечивает дольки, пока по ним нужно кликнуть.")] private Highlight _slicesHighlight;
         [SerializeField, Tooltip("Слева направо, на одну меньше, чем долек.")] private CutLine[] _cutLines = new CutLine[0];
         [SerializeField, Min(0f)] private float _sliceGap = 0.02f;
         [SerializeField, Min(0.01f)] private float _separationDuration = 0.2f;
@@ -82,7 +84,9 @@ namespace Game.Scripts.AppleCutting
 
         public async UniTask FillBowlAsync(Camera view, CancellationToken cancellationToken)
         {
+            _slicesHighlight.SetState(HighlightState.Aimed);
             await WaitForSliceClickAsync(view, cancellationToken);
+            _slicesHighlight.SetState(HighlightState.None);
 
             var flights = new UniTask[_slices.Length];
 

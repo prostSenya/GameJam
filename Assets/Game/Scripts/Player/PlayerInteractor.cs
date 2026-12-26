@@ -17,6 +17,9 @@ namespace Game.Scripts.Player
         private IGameHud _hud;
         private string _shownPrompt;
 
+        /// <summary>Доступный предмет под прицелом или null.</summary>
+        public IInteractable Target { get; private set; }
+
         [Inject]
         public void Construct(IGameHud hud)
         {
@@ -31,13 +34,13 @@ namespace Game.Scripts.Player
 
         private void Update()
         {
-            IInteractable target = FindTarget();
-            UpdatePrompt(target?.Prompt);
+            Target = FindTarget();
+            UpdatePrompt(Target?.Prompt);
 
             // В ассете на Interact стоит Hold, а действие должно выполняться сразу по нажатию.
-            if (target != null && _interactAction.action.WasPressedThisFrame())
+            if (Target != null && _interactAction.action.WasPressedThisFrame())
             {
-                target.Interact();
+                Target.Interact();
             }
         }
 
@@ -46,6 +49,7 @@ namespace Game.Scripts.Player
             _interactAction.action.Disable();
             _hud.SetCrosshairVisible(false);
             UpdatePrompt(null);
+            Target = null;
         }
 
         private IInteractable FindTarget()
