@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a46a99d53751bb4199a6e69b0eb1e14, type: 3}
+  m_Name: EveningConfig
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.Evening.EveningConfig
+  _fadeOutDuration: 1.2
+  _caption: "\u041D\u0435\u0441\u043A\u043E\u043B\u044C\u043A\u043E \u0447\u0430\u0441\u043E\u0432
+    \u0441\u043F\u0443\u0441\u0442\u044F"
+  _captionDuration: 3.5
+  _fadeInDuration: 2
+  _trashChapterTitle: "\u041C\u0443\u0441\u043E\u0440"
+  _trashTask: "\u0412\u044B\u043D\u0435\u0441\u0442\u0438 \u043C\u0443\u0441\u043E\u0440"
+  _takeTrashPrompt: "\u0412\u0437\u044F\u0442\u044C \u043C\u0443\u0441\u043E\u0440"
+  _takeTrashDuration: 0.6
+  _trashDialogue: {fileID: 11400000, guid: a91f674c6f7e23846bc4d27476f1986c, type: 2}

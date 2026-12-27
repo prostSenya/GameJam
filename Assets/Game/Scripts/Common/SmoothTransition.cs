@@ -10,7 +10,9 @@ namespace Game.Scripts.Common
         /// <summary>
         /// Каждый кадр передаёт в <paramref name="apply"/> сглаженное значение от 0 до 1. Последнее значение всегда 1.
         /// </summary>
-        public static async UniTask RunAsync(float duration, Action<float> apply, CancellationToken cancellationToken)
+        /// <param name="isUnscaled">Идёт и при остановленном времени.</param>
+        public static async UniTask RunAsync(float duration, Action<float> apply, CancellationToken cancellationToken,
+            bool isUnscaled = false)
         {
             float elapsed = 0f;
 
@@ -18,7 +20,7 @@ namespace Game.Scripts.Common
             {
                 await UniTask.NextFrame(cancellationToken);
 
-                elapsed += Time.deltaTime;
+                elapsed += isUnscaled ? Time.unscaledDeltaTime : Time.deltaTime;
                 apply(Mathf.SmoothStep(0f, 1f, elapsed / duration));
             }
 

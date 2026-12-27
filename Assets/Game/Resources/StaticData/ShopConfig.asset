@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c802de1810bc234e93d1d250eeb78f8, type: 3}
+  m_Name: ShopConfig
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.Shop.ShopConfig
+  _chapterTitle: "\u041C\u0430\u0433\u0430\u0437\u0438\u043D \u0432\u0434\u0432\u043E\u0451\u043C"
+  _goToShopTask: "\u0421\u0445\u043E\u0434\u0438\u0442\u044C \u0437\u0430 \u0437\u0430\u043A\u0430\u0437\u043E\u043C"
+  _enterPrompt: "\u0412\u043E\u0439\u0442\u0438 \u0432 \u043C\u0430\u0433\u0430\u0437\u0438\u043D"
+  _takeOrderTask: "\u0417\u0430\u0431\u0440\u0430\u0442\u044C \u0437\u0430\u043A\u0430\u0437"
+  _takeOrderPrompt: "\u0417\u0430\u0431\u0440\u0430\u0442\u044C \u0437\u0430\u043A\u0430\u0437"
+  _takeOrderDuration: 0.6
+  _rabbitDialogue: {fileID: 11400000, guid: efea01452e2eea34dbb6e4d288a65850, type: 2}

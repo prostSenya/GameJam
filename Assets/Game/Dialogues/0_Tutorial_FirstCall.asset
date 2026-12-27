@@ -16,4 +16,4 @@ MonoBehaviour:
   _lines:
   - _speaker: 1
     _text: "\u041C\u0430-\u0430-\u0430\u043C!"
-    _voice: {fileID: 0}
+    _voice: {fileID: 11400000, guid: 02c76b8446faed64f91c42467a22cc67, type: 2}

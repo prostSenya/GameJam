@@ -12,6 +12,7 @@ namespace Game.Scripts.UI
         private readonly IGameHud _hud;
         private readonly List<InputAction> _disabledActions = new();
 
+        private float _timeScale;
         private CursorLockMode _cursorLock;
         private bool _isCursorVisible;
         private bool _isPointerVisible;
@@ -31,6 +32,7 @@ namespace Game.Scripts.UI
             }
 
             IsPaused = true;
+            _timeScale = Time.timeScale;
             Time.timeScale = 0f;
             AudioListener.pause = true;
             DisableActions(allowedAction);
@@ -45,7 +47,7 @@ namespace Game.Scripts.UI
             }
 
             IsPaused = false;
-            Time.timeScale = 1f;
+            Time.timeScale = _timeScale;
             AudioListener.pause = false;
 
             foreach (InputAction action in _disabledActions)

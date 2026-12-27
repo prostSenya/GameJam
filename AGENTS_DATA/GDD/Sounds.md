@@ -17,6 +17,7 @@
 | Завывающий ветер | Все три: [вой в дымоходе](https://bigsoundbank.com/whistling-of-the-wind-2-s0155.html), [свист через окно](https://bigsoundbank.com/whistling-of-the-wind-1-s0147.html), [метель](https://assets.mixkit.co/active_storage/sfx/1153/1153-preview.mp3) | CC0, CC0, Mixkit | `Wind/Wind_Chimney_Loop`, `Wind/Wind_Window_Loop`, `Mixkit/Wind_Blizzard_Loop` |
 | Дверь | [Opening and closing light door](https://bigsoundbank.com/opening-and-closing-light-door-s0377.html) | CC0 | `Door/Door_Open_1`–`3`, `Door/Door_Close_1`–`3` |
 | Шкаф | [Cupboard](https://bigsoundbank.com/cupboard-s0046.html) | CC0 | `Wardrobe/Wardrobe_Open_1`–`2`, `Wardrobe/Wardrobe_Close_1`–`2` |
+| Автомат с игрушками | `Claw_Machine_Free`, ithappy | Unity Asset Store | `ClawMachine/`, записи в `ithappy/Claw_Machine_Free/SFX` |
 
 Все записи, у которых указан файл, подключены к игре.
 
@@ -28,7 +29,7 @@
 
 ## Голос мамы
 
-Записи [вступления](Dialogues.md#0-вступление) и эпизодов [«Прятки»](Dialogues.md#1-прятки), [«Яблоко»](Dialogues.md#2-яблоко) и [«Блины»](Dialogues.md#3-блины) лежат в `Voice/Mom`.
+Записи [вступления](Dialogues.md#0-вступление) и эпизодов [«Прятки»](Dialogues.md#1-прятки), [«Яблоко»](Dialogues.md#2-яблоко), [«Блины»](Dialogues.md#3-блины) и [«Магазин вдвоём»](Dialogues.md#4-магазин-вдвоём) лежат в `Voice/Mom`.
 
 | Реплика | Файл |
 |---|---|
@@ -50,3 +51,31 @@
 | Рано ещё. Пусть подрумянится. | `03_02_Mom_TooSoon` |
 | Пора уже. | `03_03_Mom_TimeToFlip` |
 | Ой, сейчас сгорит! | `03_04_Mom_AboutToBurn` |
+| Ух, поймала. Ты как? | `04_01_Mom_CaughtYou` |
+| Попробую. Подсказывай, тебе лучше видно. | `04_02_Mom_GiveItATry` |
+| И правда мягкие. Понесёшь? | `04_03_Mom_SoftEars` |
+
+## Голос дочки
+
+Записи тех же эпизодов лежат в `Voice/Daughter`.
+
+| Реплика | Файл |
+|---|---|
+| Ма-а-ам! | `Daughter_01_DoorCall` |
+| Мам, открой! Я тебе кое-что покажу! | `Daughter_02_OpenDoor` |
+| Мам, ты меня видишь? | `Daughter_03_CanYouSeeMe` |
+| Ой… Я про них забыла! | `Daughter_04_A_Socks` |
+| БУ! | `Daughter_05_B_Boo` |
+| Мам, а давай теперь по-настоящему в прятки! | `Daughter_06_PlayHideAndSeek` |
+| Тогда закрывай глаза! И не подглядывай! | `Daughter_07_NoPeeking` |
+| Ты меня по носкам узнала? | `Daughter_08_Socks` |
+| Мам, пойдём яблоки резать! Я первая на кухню! | `Daughter_09_RaceToKitchen` |
+| Мам, а блинчики будут мои любимые? С яблоком и шоколадом? | `Daughter_10_FavoritePancakes` |
+| Можно с собой к мультикам? | `Daughter_11_Cartoons` |
+| Мам, ну миску-то я не съем! | `Daughter_12_Bowl` |
+| А я с закрытыми глазами съем! | `Daughter_13_EyesClosed` |
+| У меня одна нога сама поехала! | `Daughter_14_Slipped` |
+| Мам, смотри, розовый заяц! Достанешь? | `Daughter_15_PinkRabbit` |
+| Мам, потрогай уши! | `Daughter_16_Ears` |
+| Сама! До самого дома. | `Daughter_17_AllTheWayHome` |
+| Смешок: после испуга мамы, у укрытия, в ответ на «Подыграть» и при находке | `Daughter_Giggle` |

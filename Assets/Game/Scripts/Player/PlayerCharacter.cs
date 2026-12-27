@@ -1,3 +1,5 @@
+using System.Threading;
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 
 namespace Game.Scripts.Player
@@ -34,6 +36,12 @@ namespace Game.Scripts.Player
         public void SetLookEnabled(bool isEnabled)
         {
             _look.IsBlocked = !isEnabled;
+        }
+
+        /// <summary>Плавно поворачивает взгляд к точке. Обзор мышью на это время отключает вызывающий.</summary>
+        public UniTask LookAtAsync(Vector3 point, float duration, CancellationToken cancellationToken)
+        {
+            return _look.LookAtAsync(point, duration, cancellationToken);
         }
 
         /// <summary>Подсказки объекта доступны при любом направлении взгляда. Null возвращает обычный прицел.</summary>

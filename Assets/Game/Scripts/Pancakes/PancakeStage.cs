@@ -17,6 +17,9 @@ namespace Game.Scripts.Pancakes
         [SerializeField, Tooltip("Здесь висит звёздочка задачи «Пожарить три блина».")] private Transform _stoveMarkerPoint;
         [SerializeField] private FryingPan _pan;
 
+        [Header("Записка")]
+        [SerializeField, Tooltip("Лежит на обеденном столе.")] private KitchenNote _note;
+
         [Header("Входная дверь")]
         [SerializeField, Tooltip("Точка на полу перед диваном. Отсюда дочка бежит к двери.")] private Transform _sofaApproach;
         [SerializeField, Tooltip("Здесь дочка ждёт маму. Смотрит туда же, куда точка.")] private Transform _daughterPoint;
@@ -29,6 +32,7 @@ namespace Game.Scripts.Pancakes
         public InteractionPoint Stove => _stove;
         public Transform StoveMarkerPoint => _stoveMarkerPoint;
         public FryingPan Pan => _pan;
+        public KitchenNote Note => _note;
         public Transform SofaApproach => _sofaApproach;
         public Transform DaughterPoint => _daughterPoint;
         public Transform EntranceMarkerPoint => _entranceMarkerPoint;

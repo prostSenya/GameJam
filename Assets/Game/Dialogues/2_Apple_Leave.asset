@@ -17,4 +17,4 @@ MonoBehaviour:
   - _speaker: 1
     _text: "\u041C\u0430\u043C, \u043D\u0443 \u043C\u0438\u0441\u043A\u0443-\u0442\u043E
       \u044F \u043D\u0435 \u0441\u044A\u0435\u043C!"
-    _voice: {fileID: 0}
+    _voice: {fileID: 11400000, guid: 9fb1f5a56d8982841b45a96fe08ace16, type: 2}

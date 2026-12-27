@@ -2,6 +2,7 @@ using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using Game.Scripts.AppleCutting;
+using Game.Scripts.Evening;
 using Game.Scripts.HideAndSeek;
 using Game.Scripts.Pancakes;
 using Game.Scripts.Tutorial;
@@ -17,15 +18,22 @@ namespace Game.Scripts.Story
         private readonly HideAndSeekEpisode _hideAndSeek;
         private readonly AppleEpisode _apple;
         private readonly PancakeEpisode _pancakes;
+        private readonly HomeExitEpisode _exit;
+        private readonly EveningEpisode _evening;
+        private readonly StoryProgress _progress;
         private readonly IScreenFade _screenFade;
 
         public HomeStory(TutorialEpisode tutorial, HideAndSeekEpisode hideAndSeek, AppleEpisode apple,
-            PancakeEpisode pancakes, IScreenFade screenFade)
+            PancakeEpisode pancakes, HomeExitEpisode exit, EveningEpisode evening, StoryProgress progress,
+            IScreenFade screenFade)
         {
             _tutorial = tutorial ?? throw new ArgumentNullException(nameof(tutorial));
             _hideAndSeek = hideAndSeek ?? throw new ArgumentNullException(nameof(hideAndSeek));
             _apple = apple ?? throw new ArgumentNullException(nameof(apple));
             _pancakes = pancakes ?? throw new ArgumentNullException(nameof(pancakes));
+            _exit = exit ?? throw new ArgumentNullException(nameof(exit));
+            _evening = evening ?? throw new ArgumentNullException(nameof(evening));
+            _progress = progress ?? throw new ArgumentNullException(nameof(progress));
             _screenFade = screenFade ?? throw new ArgumentNullException(nameof(screenFade));
         }
 
@@ -33,10 +41,14 @@ namespace Game.Scripts.Story
         {
             try
             {
-                await _tutorial.PlayAsync(cancellation);
-                await _hideAndSeek.PlayAsync(cancellation);
-                await _apple.PlayAsync(cancellation);
-                await _pancakes.PlayAsync(cancellation);
+                if (_progress.IsRabbitWon)
+                {
+                    await PlayEveningAsync(cancellation);
+                }
+                else
+                {
+                    await PlayDayAsync(cancellation);
+                }
             }
             catch (OperationCanceledException) when (cancellation.IsCancellationRequested)
             {
@@ -44,6 +56,27 @@ namespace Game.Scripts.Story
                 // Интерфейс живёт дольше сцены, поэтому чёрный экран нужно снять.
                 _screenFade.SetBlack(false);
             }
+        }
+
+        private async UniTask PlayDayAsync(CancellationToken cancellationToken)
+        {
+            await _tutorial.PlayAsync(cancellationToken);
+            await _hideAndSeek.PlayAsync(cancellationToken);
+            await _apple.PlayAsync(cancellationToken);
+            await _pancakes.PlayAsync(cancellationToken);
+            await _exit.PlayAsync(cancellationToken);
+        }
+
+        private async UniTask PlayEveningAsync(CancellationToken cancellationToken)
+        {
+            await _evening.StartAsync(cancellationToken);
+            await _pancakes.CookAgainAsync(cancellationToken);
+            await _evening.TakeTrashAsync(cancellationToken);
+
+            // Экран остаётся чёрным: улица в сумерках ещё не сделана, она продолжит историю отсюда.
+            await UniTask.WhenAll(
+                _evening.TalkAboutTrashAsync(cancellationToken),
+                _exit.LeaveAsync(cancellationToken));
         }
     }
 }

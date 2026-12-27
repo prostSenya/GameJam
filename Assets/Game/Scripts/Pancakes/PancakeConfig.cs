@@ -30,6 +30,7 @@ namespace Game.Scripts.Pancakes
         [Header("Задачи")]
         [SerializeField] private string _mixTask;
         [SerializeField] private string _fryTask;
+        [SerializeField] private string _noteTask;
         [SerializeField] private string _orderTask;
 
         [Header("Пояснения")]
@@ -41,6 +42,8 @@ namespace Game.Scripts.Pancakes
         [Header("Подсказки")]
         [SerializeField] private string _mixPrompt;
         [SerializeField] private string _fryPrompt;
+        [SerializeField] private string _readNotePrompt;
+        [SerializeField] private string _putNotePrompt;
 
         public string ChapterTitle => _chapterTitle;
         public int StirTurns => _stirTurns;
@@ -56,6 +59,7 @@ namespace Game.Scripts.Pancakes
         public DialogueAsset SmokingHint => _smokingHint;
         public string MixTask => _mixTask;
         public string FryTask => _fryTask;
+        public string NoteTask => _noteTask;
         public string OrderTask => _orderTask;
         public string IngredientsExplanation => _ingredientsExplanation;
         public string StirExplanation => _stirExplanation;
@@ -63,6 +67,8 @@ namespace Game.Scripts.Pancakes
         public string FlipExplanation => _flipExplanation;
         public string MixPrompt => _mixPrompt;
         public string FryPrompt => _fryPrompt;
+        public string ReadNotePrompt => _readNotePrompt;
+        public string PutNotePrompt => _putNotePrompt;
 
         public FryingStage GetStage(float time)
         {

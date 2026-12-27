@@ -23,6 +23,7 @@ namespace Game.Scripts.Infrastructure.DI
         [SerializeField] private ScreenCaption _screenCaption;
         [SerializeField] private ExplanationOverlay _explanationOverlay;
         [SerializeField] private ChoiceMenu _choiceMenu;
+        [SerializeField] private QuickTimeEvent _quickTimeEvent;
         [SerializeField] private SettingsScreen _settingsScreen;
 
         protected override void Configure(IContainerBuilder builder)
@@ -50,6 +51,7 @@ namespace Game.Scripts.Infrastructure.DI
             builder.RegisterComponent<IExplanationOverlay>(_explanationOverlay);
             builder.RegisterComponent<IChoiceMenu>(_choiceMenu);
             builder.Register<IGamePause, GamePause>(Lifetime.Singleton);
+            builder.RegisterComponent<IQuickTimeEvent>(_quickTimeEvent);
             builder.RegisterComponent(_settingsScreen);
         }
 

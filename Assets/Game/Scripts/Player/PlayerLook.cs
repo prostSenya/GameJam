@@ -1,4 +1,6 @@
 using System;
+using System.Threading;
+using Cysharp.Threading.Tasks;
 using Game.Scripts.Common;
 using Game.Scripts.UI;
 using UnityEngine;
@@ -56,6 +58,23 @@ namespace Game.Scripts.Player
         {
             _pitch = 0f;
             _camera.localRotation = Quaternion.identity;
+        }
+
+        public UniTask LookAtAsync(Vector3 point, float duration, CancellationToken cancellationToken)
+        {
+            Vector3 direction = point - _camera.position;
+            Vector3 flatDirection = Vector3.ProjectOnPlane(direction, Vector3.up);
+            Quaternion startRotation = transform.rotation;
+            Quaternion targetRotation = Quaternion.LookRotation(flatDirection);
+            float startPitch = _pitch;
+            float targetPitch = Mathf.Clamp(-Mathf.Atan2(direction.y, flatDirection.magnitude) * Mathf.Rad2Deg, -_maxPitch, _maxPitch);
+
+            return SmoothTransition.RunAsync(duration, progress =>
+            {
+                transform.rotation = Quaternion.Slerp(startRotation, targetRotation, progress);
+                _pitch = Mathf.Lerp(startPitch, targetPitch, progress);
+                _camera.localRotation = Quaternion.Euler(_pitch, 0f, 0f);
+            }, cancellationToken);
         }
 
         public void SetCursor(PlayerCursor cursor)

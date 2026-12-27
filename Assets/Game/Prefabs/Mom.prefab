@@ -189,6 +189,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.Player.PlayerHands
   _carryPoint: {fileID: 1075858802447279887}
   _itemCamera: {fileID: 5408212699404820156}
+  _viewCamera: {fileID: 7776280276298785565}
 --- !u!1 &5359103987369540421
 GameObject:
   m_ObjectHideFlags: 0

@@ -13,6 +13,9 @@ namespace Game.Scripts.Story
         /// <summary>Игрок услышал смешок в ответ на «Подыграть». Тогда в финале уловку можно повторить.</summary>
         public bool IsTrickAnswered { get; set; }
 
+        /// <summary>Мама уже выиграла зайца. Дома начинается вечер, а не вступление.</summary>
+        public bool IsRabbitWon { get; set; }
+
         public StoryProgress(ISaveLoadService saveLoadService)
         {
             if (saveLoadService == null)
@@ -27,12 +30,14 @@ namespace Game.Scripts.Story
         {
             DaughterFoundAt = progress.DaughterFoundAt;
             IsTrickAnswered = progress.IsTrickAnswered;
+            IsRabbitWon = progress.IsRabbitWon;
         }
 
         public void WriteProgress(PlayerProgress progress)
         {
             progress.DaughterFoundAt = DaughterFoundAt;
             progress.IsTrickAnswered = IsTrickAnswered;
+            progress.IsRabbitWon = IsRabbitWon;
         }
     }
 }

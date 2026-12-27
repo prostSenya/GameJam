@@ -33,6 +33,13 @@ namespace Game.Scripts.Lighting.Editor
             Bake(new[] { LightingStage.Day }, ReadLayout());
         }
 
+        // День запекается последним: его карты и отражения остаются у сцены.
+        [MenuItem(MenuRoot + "Запечь сумерки и день")]
+        public static void BakeDuskAndDay()
+        {
+            Bake(new[] { LightingStage.Dusk, LightingStage.Day }, ReadLayout());
+        }
+
         [MenuItem(MenuRoot + "Показать день")]
         public static void ShowDay()
         {
