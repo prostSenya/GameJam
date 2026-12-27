@@ -17,6 +17,7 @@ namespace Game.Scripts.Doors
         private float _progress;
 
         public bool IsOpen { get; private set; }
+        public bool IsMoving => enabled;
         public bool CanInteract => !_isLocked;
         public string Prompt => IsOpen ? ClosePrompt : OpenPrompt;
 
@@ -57,6 +58,15 @@ namespace Game.Scripts.Doors
             {
                 Toggle();
             }
+        }
+
+        /// <summary>Закрывает без анимации, пока игрок этого не видит.</summary>
+        public void CloseImmediately()
+        {
+            IsOpen = false;
+            _progress = 0f;
+            _leaf.localRotation = Quaternion.identity;
+            SetMoving(false);
         }
 
         public void SetLocked(bool isLocked)

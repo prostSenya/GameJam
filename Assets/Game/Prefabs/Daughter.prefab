@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4844820202925624718
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5031501436366082289}
+  m_Layer: 0
+  m_Name: MarkerPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5031501436366082289
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4844820202925624718}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1.38, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7218709032785840457}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5191693963593507528
 GameObject:
   m_ObjectHideFlags: 0
@@ -38,6 +69,7 @@ Transform:
   - {fileID: 3804520614973579140}
   - {fileID: 3525197465814975919}
   - {fileID: 8211439305851360455}
+  - {fileID: 5031501436366082289}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!195 &6371459119621591080
@@ -114,6 +146,7 @@ MonoBehaviour:
   _collider: {fileID: 4702068046975565913}
   _interaction: {fileID: 7394828812191686603}
   _handPoint: {fileID: 3525197465814975919}
+  _markerPoint: {fileID: 5031501436366082289}
   _speedDampTime: 0.1
   _turnDuration: 0.25
   _doorCheckDistance: 1.2
@@ -317,6 +350,10 @@ PrefabInstance:
       propertyPath: m_ProbeAnchor
       value: 
       objectReference: {fileID: 8211439305851360455}
+    - target: {fileID: 3397435313625660398, guid: 732b467a675b1ef4bb2594801638c8b5, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: d1861d71ac159054a8fa17f029061eef, type: 2}
     - target: {fileID: 3939493304744675666, guid: 732b467a675b1ef4bb2594801638c8b5, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.6

@@ -16,6 +16,16 @@ namespace Game.Scripts.Player
 
         public Camera Camera => _camera;
 
+        /// <summary>Попадает ли точка в кадр. Препятствия не учитываются.</summary>
+        public bool IsInFrame(Vector3 point)
+        {
+            Vector3 viewportPoint = _camera.WorldToViewportPoint(point);
+
+            return viewportPoint.z > 0f
+                && viewportPoint.x is > 0f and < 1f
+                && viewportPoint.y is > 0f and < 1f;
+        }
+
         public UniTask MoveToAsync(Transform view, CancellationToken cancellationToken)
         {
             Transform cameraTransform = _camera.transform;

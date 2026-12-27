@@ -3,6 +3,8 @@ using System.Threading;
 using Cysharp.Threading.Tasks;
 using Game.Scripts.AppleCutting;
 using Game.Scripts.HideAndSeek;
+using Game.Scripts.Tutorial;
+using Game.Scripts.UI;
 using VContainer.Unity;
 
 namespace Game.Scripts.Story
@@ -10,25 +12,33 @@ namespace Game.Scripts.Story
     // Порядок эпизодов в доме. Останавливается вместе со сценой.
     public class HomeStory : IAsyncStartable
     {
+        private readonly TutorialEpisode _tutorial;
         private readonly HideAndSeekEpisode _hideAndSeek;
         private readonly AppleEpisode _apple;
+        private readonly IScreenFade _screenFade;
 
-        public HomeStory(HideAndSeekEpisode hideAndSeek, AppleEpisode apple)
+        public HomeStory(TutorialEpisode tutorial, HideAndSeekEpisode hideAndSeek, AppleEpisode apple,
+            IScreenFade screenFade)
         {
+            _tutorial = tutorial ?? throw new ArgumentNullException(nameof(tutorial));
             _hideAndSeek = hideAndSeek ?? throw new ArgumentNullException(nameof(hideAndSeek));
             _apple = apple ?? throw new ArgumentNullException(nameof(apple));
+            _screenFade = screenFade ?? throw new ArgumentNullException(nameof(screenFade));
         }
 
         public async UniTask StartAsync(CancellationToken cancellation)
         {
             try
             {
+                await _tutorial.PlayAsync(cancellation);
                 await _hideAndSeek.PlayAsync(cancellation);
                 await _apple.PlayAsync(cancellation);
             }
             catch (OperationCanceledException) when (cancellation.IsCancellationRequested)
             {
                 // Сцена выгружена посреди эпизода. VContainer записал бы это в консоль как ошибку.
+                // Интерфейс живёт дольше сцены, поэтому чёрный экран нужно снять.
+                _screenFade.SetBlack(false);
             }
         }
     }

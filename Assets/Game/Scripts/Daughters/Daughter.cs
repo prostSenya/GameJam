@@ -16,12 +16,15 @@ namespace Game.Scripts.Daughters
         private static readonly int SpeedParameter = Animator.StringToHash("Speed");
         private static readonly int PoseParameter = Animator.StringToHash("Pose");
         private static readonly int CarryingParameter = Animator.StringToHash("Carrying");
+        private static readonly int CoveringEyesParameter = Animator.StringToHash("CoveringEyes");
+        private static readonly int LookingDownParameter = Animator.StringToHash("LookingDown");
 
         [SerializeField] private NavMeshAgent _agent;
         [SerializeField] private Animator _animator;
         [SerializeField] private Collider _collider;
         [SerializeField] private InteractionPoint _interaction;
         [SerializeField, Tooltip("Здесь висит предмет, который дочка держит в руках.")] private Transform _handPoint;
+        [SerializeField, Tooltip("Здесь висит звёздочка, когда дочка — цель задачи.")] private Transform _markerPoint;
         [SerializeField, Min(0.01f)] private float _speedDampTime = 0.1f;
         [SerializeField, Min(0.01f)] private float _turnDuration = 0.25f;
 
@@ -34,6 +37,7 @@ namespace Game.Scripts.Daughters
 
         public InteractionPoint Interaction => _interaction;
         public Transform HandPoint => _handPoint;
+        public Transform MarkerPoint => _markerPoint;
 
         private void Awake()
         {
@@ -66,6 +70,16 @@ namespace Game.Scripts.Daughters
         public void SetCarrying(bool isCarrying)
         {
             _animator.SetBool(CarryingParameter, isCarrying);
+        }
+
+        public void SetCoveringEyes(bool isCovering)
+        {
+            _animator.SetBool(CoveringEyesParameter, isCovering);
+        }
+
+        public void SetLookingDown(bool isLookingDown)
+        {
+            _animator.SetBool(LookingDownParameter, isLookingDown);
         }
 
         /// <summary>Бежит по навигации и открывает двери на пути. Новое движение отменяет предыдущее.</summary>
@@ -156,8 +170,6 @@ namespace Game.Scripts.Daughters
             if (Physics.Raycast(origin, _agent.desiredVelocity, out RaycastHit hit, _doorCheckDistance)
                 && hit.collider.GetComponentInParent<Door>() is { } door)
             {
-                // Дочка могла запереться изнутри.
-                door.SetLocked(false);
                 door.Open();
             }
         }

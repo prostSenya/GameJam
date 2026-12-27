@@ -37,12 +37,17 @@ namespace Game.Scripts.Audio
 
             AudioSource source = CreateSource(asset);
             source.transform.position = position;
-            source.spatialBlend = 1f;
-            source.rolloffMode = AudioRolloffMode.Linear;
-            source.maxDistance = maxDistance;
-            source.Play();
+            PlayInScene(source, maxDistance);
+        }
 
-            Object.Destroy(source.gameObject, GetDestroyDelay(source));
+        public void PlayOneShotOn(AudioAsset asset, Transform emitter, float maxDistance)
+        {
+            if (asset.Category != AudioCategories.SFX)
+                throw new InvalidOperationException();
+
+            AudioSource source = CreateSource(asset);
+            source.transform.SetParent(emitter, false);
+            PlayInScene(source, maxDistance);
         }
 
         public void PlayMusic(AudioAsset asset)
@@ -76,6 +81,16 @@ namespace Game.Scripts.Audio
             _currentMusicAsset = null;
         }
 
+        private void PlayInScene(AudioSource source, float maxDistance)
+        {
+            source.spatialBlend = 1f;
+            source.rolloffMode = AudioRolloffMode.Linear;
+            source.maxDistance = maxDistance;
+            source.Play();
+
+            Object.Destroy(source.gameObject, GetDestroyDelay(source));
+        }
+
         private AudioSource CreateSource(AudioAsset asset)
         {
             AudioClip clip = asset.GetRandomClip();
@@ -98,4 +113,4 @@ namespace Game.Scripts.Audio
             return source.clip.length / source.pitch + DestroyDelayPadding;
         }
     }
-}
+}

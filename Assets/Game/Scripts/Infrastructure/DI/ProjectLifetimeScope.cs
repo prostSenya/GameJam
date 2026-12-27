@@ -1,4 +1,5 @@
 using Game.Scripts.Audio;
+using Game.Scripts.Choices;
 using Game.Scripts.Infrastructure.AssetManagement;
 using Game.Scripts.Infrastructure.SaveLoad;
 using Game.Scripts.Infrastructure.SceneManagement;
@@ -18,6 +19,10 @@ namespace Game.Scripts.Infrastructure.DI
     {
         [SerializeField] private LoadingCurtain _loadingCurtain;
         [SerializeField] private GameHud _gameHud;
+        [SerializeField] private ScreenFade _screenFade;
+        [SerializeField] private ScreenCaption _screenCaption;
+        [SerializeField] private ExplanationOverlay _explanationOverlay;
+        [SerializeField] private ChoiceMenu _choiceMenu;
 
         protected override void Configure(IContainerBuilder builder)
         {
@@ -37,6 +42,10 @@ namespace Game.Scripts.Infrastructure.DI
             builder.Register<StoryProgress>(Lifetime.Singleton);
             builder.RegisterComponent<ILoadingCurtain>(_loadingCurtain);
             builder.RegisterComponent<IGameHud>(_gameHud);
+            builder.RegisterComponent<IScreenFade>(_screenFade);
+            builder.RegisterComponent<IScreenCaption>(_screenCaption);
+            builder.RegisterComponent<IExplanationOverlay>(_explanationOverlay);
+            builder.RegisterComponent<IChoiceMenu>(_choiceMenu);
         }
 
         private static void RegisterStateMachine(IContainerBuilder builder)

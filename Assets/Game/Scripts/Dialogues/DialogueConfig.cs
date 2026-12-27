@@ -10,8 +10,10 @@ namespace Game.Scripts.Dialogues
         [SerializeField, Min(0f), Tooltip("Время показа реплики без озвучки, секунд на символ.")] private float _secondsPerCharacter = 0.065f;
         [SerializeField, Min(0f)] private float _minLineDuration = 1.6f;
         [SerializeField, Min(0f)] private float _pauseBetweenLines = 0.25f;
+        [SerializeField, Min(0f), Tooltip("Дальше этого расстояния не слышно голоса, который звучит из точки сцены, метры.")] private float _voiceDistance = 15f;
 
         public float PauseBetweenLines => _pauseBetweenLines;
+        public float VoiceDistance => _voiceDistance;
 
         public string GetSpeakerName(DialogueSpeaker speaker)
         {

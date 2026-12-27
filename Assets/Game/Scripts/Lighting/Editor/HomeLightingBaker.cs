@@ -23,22 +23,14 @@ namespace Game.Scripts.Lighting.Editor
         [MenuItem(MenuRoot + "Запечь все этапы")]
         public static void BakeAll()
         {
-            if (IsBaking || Lightmapping.isRunning)
-            {
-                Debug.LogWarning("Свет уже запекается.");
-                return;
-            }
+            Bake((LightingStage[])Enum.GetValues(typeof(LightingStage)), null);
+        }
 
-            _layout = null;
-
-            foreach (LightingStage stage in Enum.GetValues(typeof(LightingStage)))
-            {
-                Queue.Enqueue(stage);
-            }
-
-            Lightmapping.bakeCompleted += OnBakeCompleted;
-            Lightmapping.bakeCancelled += OnBakeCancelled;
-            StartBake();
+        // Остальные этапы остаются прежними, поэтому раскладка карт не должна измениться.
+        [MenuItem(MenuRoot + "Запечь только день")]
+        public static void BakeDay()
+        {
+            Bake(new[] { LightingStage.Day }, ReadLayout());
         }
 
         [MenuItem(MenuRoot + "Показать день")]
@@ -57,6 +49,26 @@ namespace Game.Scripts.Lighting.Editor
         public static void ShowFinale()
         {
             FindLighting().Apply(LightingStage.Finale);
+        }
+
+        private static void Bake(LightingStage[] stages, Vector4[] layout)
+        {
+            if (IsBaking || Lightmapping.isRunning)
+            {
+                Debug.LogWarning("Свет уже запекается.");
+                return;
+            }
+
+            _layout = layout;
+
+            foreach (LightingStage stage in stages)
+            {
+                Queue.Enqueue(stage);
+            }
+
+            Lightmapping.bakeCompleted += OnBakeCompleted;
+            Lightmapping.bakeCancelled += OnBakeCancelled;
+            StartBake();
         }
 
         // delayCall не срабатывает, пока окно Unity в фоне, поэтому следующий этап ждёт обычного обновления.
@@ -142,23 +154,15 @@ namespace Game.Scripts.Lighting.Editor
         // Карты можно подменять, только если каждый предмет занимает на них одно и то же место.
         private static bool IsLayoutSame()
         {
-            var layout = new List<Vector4>();
-
-            foreach (MeshRenderer renderer in FindLighting().gameObject.scene.GetRootGameObjects().GetRenderers())
-            {
-                if (renderer.lightmapIndex >= 0 && renderer.lightmapIndex < LightmapSettings.lightmaps.Length)
-                {
-                    layout.Add(renderer.lightmapScaleOffset + Vector4.one * (renderer.lightmapIndex * 10f));
-                }
-            }
+            Vector4[] layout = ReadLayout();
 
             if (_layout == null)
             {
-                _layout = layout.ToArray();
+                _layout = layout;
                 return true;
             }
 
-            if (_layout.Length != layout.Count)
+            if (_layout.Length != layout.Length)
             {
                 return false;
             }
@@ -172,6 +176,21 @@ namespace Game.Scripts.Lighting.Editor
             }
 
             return true;
+        }
+
+        private static Vector4[] ReadLayout()
+        {
+            var layout = new List<Vector4>();
+
+            foreach (MeshRenderer renderer in FindLighting().gameObject.scene.GetRootGameObjects().GetRenderers())
+            {
+                if (renderer.lightmapIndex >= 0 && renderer.lightmapIndex < LightmapSettings.lightmaps.Length)
+                {
+                    layout.Add(renderer.lightmapScaleOffset + Vector4.one * (renderer.lightmapIndex * 10f));
+                }
+            }
+
+            return layout.ToArray();
         }
 
         private static IEnumerable<MeshRenderer> GetRenderers(this GameObject[] roots)

@@ -2,6 +2,7 @@ using Game.Scripts.AppleCutting;
 using Game.Scripts.Daughters;
 using Game.Scripts.HideAndSeek;
 using Game.Scripts.Story;
+using Game.Scripts.Tutorial;
 using UnityEngine;
 using VContainer;
 using VContainer.Unity;
@@ -11,6 +12,7 @@ namespace Game.Scripts.Infrastructure.DI
     public class HomeLifetimeScope : SceneLifetimeScope
     {
         [SerializeField] private Daughter _daughter;
+        [SerializeField] private TutorialStage _tutorialStage;
         [SerializeField] private HideAndSeekStage _hideAndSeekStage;
         [SerializeField] private AppleStage _appleStage;
 
@@ -20,8 +22,10 @@ namespace Game.Scripts.Infrastructure.DI
             base.Configure(builder);
 
             builder.RegisterComponent(_daughter);
+            builder.RegisterComponent(_tutorialStage);
             builder.RegisterComponent(_hideAndSeekStage);
             builder.RegisterComponent(_appleStage);
+            builder.Register<TutorialEpisode>(Lifetime.Singleton);
             builder.Register<HideAndSeekEpisode>(Lifetime.Singleton);
             builder.Register<AppleEpisode>(Lifetime.Singleton);
             builder.RegisterEntryPoint<HomeStory>();

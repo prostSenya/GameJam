@@ -13,6 +13,8 @@ namespace Game.Scripts.Player
         [SerializeField, Tooltip("Здесь висит предмет, который мама несёт в руках.")] private Transform _carryPoint;
 
         public Vector3 Position => transform.position;
+        public bool IsWalking => _movement.IsWalking;
+        public float ReachDistance => _interactor.MaxDistance;
         public PlayerCamera Camera => _playerCamera;
         public Transform CarryPoint => _carryPoint;
 
@@ -21,6 +23,30 @@ namespace Game.Scripts.Player
         {
             _movement.enabled = isEnabled;
             _interactor.enabled = isEnabled;
+        }
+
+        /// <summary>Только ходьба. Подсказки и взаимодействие не меняются.</summary>
+        public void SetMovementEnabled(bool isEnabled)
+        {
+            _movement.enabled = isEnabled;
+        }
+
+        public void SetLookEnabled(bool isEnabled)
+        {
+            _look.IsBlocked = !isEnabled;
+        }
+
+        /// <summary>Подсказки объекта доступны при любом направлении взгляда. Null возвращает обычный прицел.</summary>
+        public void SetFocus(Component focus)
+        {
+            _interactor.SetFocus(focus);
+        }
+
+        /// <summary>Мгновенно переставляет маму. Взгляд направлен прямо перед ней.</summary>
+        public void Teleport(Transform point)
+        {
+            _movement.Teleport(point.position, point.rotation);
+            _look.LookStraight();
         }
 
         /// <summary>На крупном плане обзора нет, тело не мешает камере.</summary>

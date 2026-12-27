@@ -6,6 +6,10 @@ namespace Game.Scripts.Audio
     {
         void PlayOneShot(AudioAsset asset);
         void PlayOneShotAt(AudioAsset asset, Vector3 position, float maxDistance);
+
+        /// <summary>Звук движется вместе с emitter.</summary>
+        void PlayOneShotOn(AudioAsset asset, Transform emitter, float maxDistance);
+
         void PlayMusic(AudioAsset asset);
     }
-}
+}
