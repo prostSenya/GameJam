@@ -9,7 +9,7 @@ using UnityEngine;
 namespace Game.Scripts.HideAndSeek
 {
     // Проверить укрытие можно один раз и только пока идёт поиск. Потом шкаф просто открывается и закрывается.
-    public class HidingSpot : MonoBehaviour, IInteractable
+    public class HidingSpot : MonoBehaviour, IInteractable, IThinkable
     {
         [SerializeField] private HidingPlace _place;
         [SerializeField] private string _prompt;
@@ -23,11 +23,13 @@ namespace Game.Scripts.HideAndSeek
         private bool _isChecked;
 
         public event Action<HidingSpot> Checked;
+        public event Action<HidingSpot> Considered;
 
         public HidingPlace Place => _place;
         public Transform DaughterPoint => _daughterPoint;
         public Vector3 FoundPosition => _foundPoint != null ? _foundPoint.position : _daughterPoint.position;
         public bool CanInteract => _isChecked ? _reveal.CanToggle : _isSearchActive;
+        public bool CanThink => _isSearchActive && !_isChecked;
         public string Prompt => _isChecked ? _reveal.TogglePrompt : _prompt;
 
         public void StartSearch()
@@ -49,12 +51,18 @@ namespace Game.Scripts.HideAndSeek
                 return;
             }
 
-            _isChecked = true;
             Checked?.Invoke(this);
+        }
+
+        public void Think()
+        {
+            Considered?.Invoke(this);
         }
 
         public UniTask RevealAsync(PlayerCharacter player, CancellationToken cancellationToken)
         {
+            _isChecked = true;
+
             return _reveal.PlayAsync(player, cancellationToken);
         }
 

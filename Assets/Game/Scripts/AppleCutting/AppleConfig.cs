@@ -6,6 +6,8 @@ namespace Game.Scripts.AppleCutting
     [CreateAssetMenu(fileName = "AppleConfig", menuName = "Game/Static Data/Apple Config", order = 4)]
     public class AppleConfig : ScriptableObject
     {
+        [SerializeField, Tooltip("Титульник главы в левом верхнем углу.")] private string _chapterTitle;
+
         [Header("Диалоги")]
         [SerializeField] private DialogueAsset _arriveDialogue;
         [SerializeField] private DialogueAsset _giveBowlDialogue;
@@ -23,6 +25,7 @@ namespace Game.Scripts.AppleCutting
         [SerializeField] private string _cookPrompt;
         [SerializeField] private string _giveBowlPrompt;
 
+        public string ChapterTitle => _chapterTitle;
         public DialogueAsset ArriveDialogue => _arriveDialogue;
         public DialogueAsset GiveBowlDialogue => _giveBowlDialogue;
         public DialogueAsset LeaveDialogue => _leaveDialogue;

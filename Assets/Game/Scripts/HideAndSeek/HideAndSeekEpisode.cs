@@ -2,6 +2,7 @@ using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using Game.Scripts.Audio;
+using Game.Scripts.Choices;
 using Game.Scripts.Daughters;
 using Game.Scripts.Dialogues;
 using Game.Scripts.Infrastructure.StaticData;
@@ -12,28 +13,33 @@ using UnityEngine;
 
 namespace Game.Scripts.HideAndSeek
 {
+    // Начинается на чёрном экране: мама уже закрыла глаза.
     public class HideAndSeekEpisode
     {
         private readonly HideAndSeekStage _stage;
         private readonly Daughter _daughter;
         private readonly IStaticDataService _staticData;
         private readonly IDialogueService _dialogueService;
+        private readonly IThinkingService _thinkingService;
         private readonly IAudioService _audioService;
         private readonly IPlayerProvider _playerProvider;
         private readonly IGameHud _hud;
+        private readonly IScreenFade _screenFade;
         private readonly StoryProgress _storyProgress;
 
         public HideAndSeekEpisode(HideAndSeekStage stage, Daughter daughter, IStaticDataService staticData,
-            IDialogueService dialogueService, IAudioService audioService, IPlayerProvider playerProvider, IGameHud hud,
-            StoryProgress storyProgress)
+            IDialogueService dialogueService, IThinkingService thinkingService, IAudioService audioService,
+            IPlayerProvider playerProvider, IGameHud hud, IScreenFade screenFade, StoryProgress storyProgress)
         {
             _stage = stage != null ? stage : throw new ArgumentNullException(nameof(stage));
             _daughter = daughter != null ? daughter : throw new ArgumentNullException(nameof(daughter));
             _staticData = staticData ?? throw new ArgumentNullException(nameof(staticData));
             _dialogueService = dialogueService ?? throw new ArgumentNullException(nameof(dialogueService));
+            _thinkingService = thinkingService ?? throw new ArgumentNullException(nameof(thinkingService));
             _audioService = audioService ?? throw new ArgumentNullException(nameof(audioService));
             _playerProvider = playerProvider ?? throw new ArgumentNullException(nameof(playerProvider));
             _hud = hud ?? throw new ArgumentNullException(nameof(hud));
+            _screenFade = screenFade ?? throw new ArgumentNullException(nameof(screenFade));
             _storyProgress = storyProgress ?? throw new ArgumentNullException(nameof(storyProgress));
         }
 
@@ -42,13 +48,11 @@ namespace Game.Scripts.HideAndSeek
             HideAndSeekConfig config = _staticData.HideAndSeek;
             HidingSpot daughterSpot = _stage.DaughterSpot;
 
-            _daughter.Place(daughterSpot.DaughterPoint);
-
+            await CountAsync(daughterSpot, config, cancellationToken);
             await _stage.StartZone.WaitForPlayerAsync(cancellationToken);
-            await _dialogueService.PlayAsync(config.StartDialogue, cancellationToken);
 
-            _hud.ShowTask(config.FindTask, config.FindTaskTitle);
-            await SearchAsync(daughterSpot, cancellationToken);
+            _hud.ShowTask(config.FindTask);
+            await SearchAsync(daughterSpot, config, cancellationToken);
             _hud.HideTask();
 
             _storyProgress.DaughterFoundAt = daughterSpot.Place;
@@ -56,10 +60,39 @@ namespace Game.Scripts.HideAndSeek
             await MeetAsync(daughterSpot, config, cancellationToken);
         }
 
-        private async UniTask SearchAsync(HidingSpot daughterSpot, CancellationToken cancellationToken)
+        // Дочка прячется, пока экран чёрный.
+        private async UniTask CountAsync(HidingSpot daughterSpot, HideAndSeekConfig config, CancellationToken cancellationToken)
         {
+            PlayerCharacter player = _playerProvider.Player;
+
+            _screenFade.SetBlack(true);
+            player.SetControlEnabled(false);
+            player.SetLookEnabled(false);
+            _daughter.Place(daughterSpot.DaughterPoint);
+            _stage.BedroomDoor.CloseImmediately();
+            _stage.BedroomDoor.SetLocked(false);
+            player.Teleport(_stage.CountPoint);
+
+            await UniTask.WhenAll(
+                _dialogueService.PlayAsync(config.CountDialogue, cancellationToken),
+                _stage.RunSteps.PlayAsync(_audioService, config.RunSteps, cancellationToken));
+
+            _hud.ShowChapter(config.ChapterTitle);
+            await UniTask.WhenAll(
+                _dialogueService.PlayAsync(config.StartDialogue, cancellationToken),
+                _screenFade.FadeInAsync(config.OpenEyesDuration, cancellationToken));
+
+            player.SetLookEnabled(true);
+            player.SetControlEnabled(true);
+        }
+
+        private async UniTask SearchAsync(HidingSpot daughterSpot, HideAndSeekConfig config, CancellationToken cancellationToken)
+        {
+            PlayerCharacter player = _playerProvider.Player;
+            var laughter = new DaughterLaughter(_audioService, config, player, daughterSpot.DaughterPoint.position);
             using var laughing = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-            LaughAsync(daughterSpot, laughing.Token).Forget();
+
+            laughter.RunAsync(laughing.Token).Forget();
 
             foreach (HidingSpot spot in _stage.Spots)
             {
@@ -70,14 +103,13 @@ namespace Game.Scripts.HideAndSeek
 
             do
             {
-                checkedSpot = await WaitForCheckAsync(cancellationToken);
+                checkedSpot = await ChooseSpotAsync(daughterSpot, laughter, config, cancellationToken);
 
                 if (checkedSpot == daughterSpot)
                 {
                     laughing.Cancel();
+                    laughter.PlayFound();
                 }
-
-                PlayerCharacter player = _playerProvider.Player;
 
                 player.SetControlEnabled(false);
                 await checkedSpot.RevealAsync(player, cancellationToken);
@@ -89,48 +121,71 @@ namespace Game.Scripts.HideAndSeek
             {
                 spot.EndSearch();
             }
+
+            _storyProgress.IsTrickAnswered = laughter.IsTrickAnswered;
         }
 
-        private async UniTask<HidingSpot> WaitForCheckAsync(CancellationToken cancellationToken)
+        // Ждёт, пока игрок решит заглянуть в укрытие. Подыграть можно сколько угодно раз.
+        private async UniTask<HidingSpot> ChooseSpotAsync(HidingSpot daughterSpot, DaughterLaughter laughter,
+            HideAndSeekConfig config, CancellationToken cancellationToken)
         {
-            var check = new UniTaskCompletionSource<HidingSpot>();
+            while (true)
+            {
+                (HidingSpot spot, bool isThinking) = await WaitForSpotAsync(cancellationToken);
+
+                if (!isThinking)
+                {
+                    return spot;
+                }
+
+                ChoiceOption choice = await _thinkingService.ThinkAsync(config.ThinkDialogue, config.LookChoice,
+                    config.PlayAlongChoice, cancellationToken);
+
+                if (choice == ChoiceOption.First)
+                {
+                    return spot;
+                }
+
+                await _dialogueService.PlayAsync(config.PlayAlongDialogue, cancellationToken);
+
+                if (spot == daughterSpot)
+                {
+                    laughter.StartTrick();
+                }
+            }
+        }
+
+        private async UniTask<(HidingSpot Spot, bool IsThinking)> WaitForSpotAsync(CancellationToken cancellationToken)
+        {
+            var action = new UniTaskCompletionSource<(HidingSpot, bool)>();
 
             void OnChecked(HidingSpot spot)
             {
-                check.TrySetResult(spot);
+                action.TrySetResult((spot, false));
+            }
+
+            void OnConsidered(HidingSpot spot)
+            {
+                action.TrySetResult((spot, true));
             }
 
             foreach (HidingSpot spot in _stage.Spots)
             {
                 spot.Checked += OnChecked;
+                spot.Considered += OnConsidered;
             }
 
             try
             {
-                return await check.Task.AttachExternalCancellation(cancellationToken);
+                return await action.Task.AttachExternalCancellation(cancellationToken);
             }
             finally
             {
                 foreach (HidingSpot spot in _stage.Spots)
                 {
                     spot.Checked -= OnChecked;
+                    spot.Considered -= OnConsidered;
                 }
-            }
-        }
-
-        private async UniTaskVoid LaughAsync(HidingSpot spot, CancellationToken cancellationToken)
-        {
-            HideAndSeekConfig config = _staticData.HideAndSeek;
-
-            if (config.Laugh == null)
-            {
-                return;
-            }
-
-            while (true)
-            {
-                _audioService.PlayOneShotAt(config.Laugh, spot.DaughterPoint.position, config.LaughDistance);
-                await UniTask.Delay(TimeSpan.FromSeconds(config.LaughInterval), cancellationToken: cancellationToken);
             }
         }
 

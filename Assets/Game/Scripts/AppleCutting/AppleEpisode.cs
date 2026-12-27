@@ -35,6 +35,8 @@ namespace Game.Scripts.AppleCutting
         {
             AppleConfig config = _staticData.Apple;
 
+            _hud.ShowChapter(config.ChapterTitle);
+
             await CallDaughterAsync(config, cancellationToken);
             await CutAppleAsync(config, cancellationToken);
             await GiveBowlAsync(config, cancellationToken);
@@ -78,7 +80,7 @@ namespace Game.Scripts.AppleCutting
             _hud.ShowTask(config.CutTask);
             await board.CutAsync(player.Camera.Camera, cancellationToken);
 
-            player.SetCursor(PlayerCursor.Pointer);
+            player.SetCursor(PlayerCursor.Dot);
             _hud.ShowTask(config.FillBowlTask);
             await board.FillBowlAsync(player.Camera.Camera, cancellationToken);
             player.SetCursor(PlayerCursor.Locked);

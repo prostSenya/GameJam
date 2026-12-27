@@ -317,6 +317,10 @@ PrefabInstance:
       propertyPath: m_ProbeAnchor
       value: 
       objectReference: {fileID: 8211439305851360455}
+    - target: {fileID: 3397435313625660398, guid: 732b467a675b1ef4bb2594801638c8b5, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: d1861d71ac159054a8fa17f029061eef, type: 2}
     - target: {fileID: 3939493304744675666, guid: 732b467a675b1ef4bb2594801638c8b5, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.6

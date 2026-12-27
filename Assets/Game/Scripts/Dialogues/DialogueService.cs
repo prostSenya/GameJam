@@ -5,6 +5,7 @@ using Game.Scripts.Audio;
 using Game.Scripts.Infrastructure.StaticData;
 using Game.Scripts.Player;
 using Game.Scripts.UI;
+using UnityEngine;
 
 namespace Game.Scripts.Dialogues
 {
@@ -26,7 +27,17 @@ namespace Game.Scripts.Dialogues
             _playerProvider = playerProvider ?? throw new ArgumentNullException(nameof(playerProvider));
         }
 
-        public async UniTask PlayAsync(DialogueAsset dialogue, CancellationToken cancellationToken)
+        public UniTask PlayAsync(DialogueAsset dialogue, CancellationToken cancellationToken)
+        {
+            return PlayAsync(dialogue, null, cancellationToken);
+        }
+
+        public UniTask PlayFromAsync(DialogueAsset dialogue, Vector3 voicePosition, CancellationToken cancellationToken)
+        {
+            return PlayAsync(dialogue, voicePosition, cancellationToken);
+        }
+
+        private async UniTask PlayAsync(DialogueAsset dialogue, Vector3? voicePosition, CancellationToken cancellationToken)
         {
             if (_isPlaying)
             {
@@ -40,7 +51,7 @@ namespace Game.Scripts.Dialogues
             {
                 foreach (DialogueLine line in dialogue.Lines)
                 {
-                    await PlayLineAsync(line, cancellationToken);
+                    await PlayLineAsync(line, voicePosition, cancellationToken);
                 }
             }
             finally
@@ -51,7 +62,7 @@ namespace Game.Scripts.Dialogues
             }
         }
 
-        private async UniTask PlayLineAsync(DialogueLine line, CancellationToken cancellationToken)
+        private async UniTask PlayLineAsync(DialogueLine line, Vector3? voicePosition, CancellationToken cancellationToken)
         {
             DialogueConfig config = _staticData.Dialogue;
 
@@ -59,12 +70,24 @@ namespace Game.Scripts.Dialogues
 
             if (line.Voice != null)
             {
-                _audioService.PlayOneShot(line.Voice);
+                PlayVoice(line.Voice, voicePosition);
             }
 
             await UniTask.Delay(TimeSpan.FromSeconds(config.GetDuration(line)), cancellationToken: cancellationToken);
             _hud.HideSubtitle();
             await UniTask.Delay(TimeSpan.FromSeconds(config.PauseBetweenLines), cancellationToken: cancellationToken);
+        }
+
+        private void PlayVoice(AudioAsset voice, Vector3? position)
+        {
+            if (position.HasValue)
+            {
+                _audioService.PlayOneShotAt(voice, position.Value, _staticData.Dialogue.VoiceDistance);
+            }
+            else
+            {
+                _audioService.PlayOneShot(voice);
+            }
         }
 
         private void SetControl(DialogueAsset dialogue, bool isEnabled)

@@ -16,6 +16,8 @@ namespace Game.Scripts.Daughters
         private static readonly int SpeedParameter = Animator.StringToHash("Speed");
         private static readonly int PoseParameter = Animator.StringToHash("Pose");
         private static readonly int CarryingParameter = Animator.StringToHash("Carrying");
+        private static readonly int CoveringEyesParameter = Animator.StringToHash("CoveringEyes");
+        private static readonly int LookingDownParameter = Animator.StringToHash("LookingDown");
 
         [SerializeField] private NavMeshAgent _agent;
         [SerializeField] private Animator _animator;
@@ -66,6 +68,16 @@ namespace Game.Scripts.Daughters
         public void SetCarrying(bool isCarrying)
         {
             _animator.SetBool(CarryingParameter, isCarrying);
+        }
+
+        public void SetCoveringEyes(bool isCovering)
+        {
+            _animator.SetBool(CoveringEyesParameter, isCovering);
+        }
+
+        public void SetLookingDown(bool isLookingDown)
+        {
+            _animator.SetBool(LookingDownParameter, isLookingDown);
         }
 
         /// <summary>Бежит по навигации и открывает двери на пути. Новое движение отменяет предыдущее.</summary>

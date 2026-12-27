@@ -20,3 +20,4 @@ MonoBehaviour:
   _secondsPerCharacter: 0.065
   _minLineDuration: 1.6
   _pauseBetweenLines: 0.25
+  _voiceDistance: 15

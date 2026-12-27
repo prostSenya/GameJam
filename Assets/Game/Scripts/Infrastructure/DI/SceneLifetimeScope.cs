@@ -1,3 +1,4 @@
+using Game.Scripts.Choices;
 using Game.Scripts.Dialogues;
 using Game.Scripts.Player;
 using UnityEngine;
@@ -24,6 +25,7 @@ namespace Game.Scripts.Infrastructure.DI
             builder.RegisterComponent(_playerSpawnPoint);
             builder.Register<PlayerFactory>(Lifetime.Singleton).AsImplementedInterfaces();
             builder.Register<IDialogueService, DialogueService>(Lifetime.Singleton);
+            builder.Register<IThinkingService, ThinkingService>(Lifetime.Singleton);
             builder.RegisterEntryPoint<PlayerInitializer>();
         }
     }

@@ -7,5 +7,6 @@ namespace Game.Scripts.Infrastructure.SaveLoad
     public class PlayerProgress
     {
         public HidingPlace DaughterFoundAt;
+        public bool IsTrickAnswered;
     }
 }
