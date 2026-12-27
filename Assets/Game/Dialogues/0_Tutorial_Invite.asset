@@ -18,7 +18,7 @@ MonoBehaviour:
     _text: "\u041C\u0430\u043C, \u0430 \u0434\u0430\u0432\u0430\u0439 \u0442\u0435\u043F\u0435\u0440\u044C
       \u043F\u043E-\u043D\u0430\u0441\u0442\u043E\u044F\u0449\u0435\u043C\u0443 \u0432
       \u043F\u0440\u044F\u0442\u043A\u0438!"
-    _voice: {fileID: 0}
+    _voice: {fileID: 11400000, guid: 7f186bd471f2abf469dae5ef01ecb129, type: 2}
   - _speaker: 0
     _text: "\u0414\u0430\u0432\u0430\u0439. \u0422\u043E\u043B\u044C\u043A\u043E
       \u043E\u0434\u0438\u043D \u0440\u0430\u0437, \u0430 \u0442\u043E \u043D\u0430\u043C
@@ -27,4 +27,4 @@ MonoBehaviour:
   - _speaker: 1
     _text: "\u0422\u043E\u0433\u0434\u0430 \u0437\u0430\u043A\u0440\u044B\u0432\u0430\u0439
       \u0433\u043B\u0430\u0437\u0430! \u0418 \u043D\u0435 \u043F\u043E\u0434\u0433\u043B\u044F\u0434\u044B\u0432\u0430\u0439!"
-    _voice: {fileID: 0}
+    _voice: {fileID: 11400000, guid: d7a9aa9b0f664774aac9d8f98b98b5a6, type: 2}

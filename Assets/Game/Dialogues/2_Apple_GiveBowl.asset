@@ -17,7 +17,7 @@ MonoBehaviour:
   - _speaker: 1
     _text: "\u041C\u043E\u0436\u043D\u043E \u0441 \u0441\u043E\u0431\u043E\u0439
       \u043A \u043C\u0443\u043B\u044C\u0442\u0438\u043A\u0430\u043C?"
-    _voice: {fileID: 0}
+    _voice: {fileID: 11400000, guid: 8ed13acd68a925f4e989dbe9baf1725b, type: 2}
   - _speaker: 0
     _text: "\u041C\u043E\u0436\u043D\u043E. \u0422\u043E\u043B\u044C\u043A\u043E
       \u043C\u0438\u0441\u043A\u0443 \u043C\u043D\u0435 \u0432\u0435\u0440\u043D\u0438."
