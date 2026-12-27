@@ -22,6 +22,7 @@ namespace Game.Scripts.UI
         [SerializeField] private GameObject _task;
         [SerializeField] private TMP_Text _taskText;
         [SerializeField] private BubbleEffect _taskBubble;
+        [SerializeField] private TaskMarker _taskMarker;
         [SerializeField] private GameObject _subtitle;
         [SerializeField] private GameObject _speakerHeading;
         [SerializeField] private TMP_Text _speakerText;
@@ -83,16 +84,35 @@ namespace Game.Scripts.UI
             UpdateObjectivePanel();
         }
 
-        public void ShowTask(string text)
+        public void ShowTask(string text, Transform target = null)
         {
             _taskText.text = text;
             SetVisible(_task, true);
             UpdateObjectivePanel();
             _taskBubble.Play();
+
+            if (target != null)
+            {
+                _taskMarker.Show(target);
+            }
+            else
+            {
+                HideTaskTarget();
+            }
+        }
+
+        public void HideTaskTarget()
+        {
+            // При выходе из игры интерфейс может быть уничтожен раньше сценария.
+            if (_taskMarker != null)
+            {
+                _taskMarker.Hide();
+            }
         }
 
         public void HideTask()
         {
+            HideTaskTarget();
             SetVisible(_task, false);
             UpdateObjectivePanel();
         }

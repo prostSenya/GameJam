@@ -24,6 +24,7 @@ namespace Game.Scripts.Daughters
         [SerializeField] private Collider _collider;
         [SerializeField] private InteractionPoint _interaction;
         [SerializeField, Tooltip("Здесь висит предмет, который дочка держит в руках.")] private Transform _handPoint;
+        [SerializeField, Tooltip("Здесь висит звёздочка, когда дочка — цель задачи.")] private Transform _markerPoint;
         [SerializeField, Min(0.01f)] private float _speedDampTime = 0.1f;
         [SerializeField, Min(0.01f)] private float _turnDuration = 0.25f;
 
@@ -36,6 +37,7 @@ namespace Game.Scripts.Daughters
 
         public InteractionPoint Interaction => _interaction;
         public Transform HandPoint => _handPoint;
+        public Transform MarkerPoint => _markerPoint;
 
         private void Awake()
         {

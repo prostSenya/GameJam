@@ -21,6 +21,10 @@ namespace Game.Scripts.AppleCutting
         [SerializeField] private string _fillBowlTask;
         [SerializeField] private string _giveBowlTask;
 
+        [Header("Пояснения при нарезке первого яблока")]
+        [SerializeField, TextArea] private string _cutExplanation;
+        [SerializeField, TextArea] private string _fillBowlExplanation;
+
         [Header("Подсказки")]
         [SerializeField] private string _cookPrompt;
         [SerializeField] private string _giveBowlPrompt;
@@ -34,6 +38,8 @@ namespace Game.Scripts.AppleCutting
         public string CutTask => _cutTask;
         public string FillBowlTask => _fillBowlTask;
         public string GiveBowlTask => _giveBowlTask;
+        public string CutExplanation => _cutExplanation;
+        public string FillBowlExplanation => _fillBowlExplanation;
         public string CookPrompt => _cookPrompt;
         public string GiveBowlPrompt => _giveBowlPrompt;
     }

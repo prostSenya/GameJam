@@ -132,7 +132,7 @@ namespace Game.Scripts.Tutorial
                 return;
             }
 
-            _hud.ShowTask(config.OpenDoorTask);
+            _hud.ShowTask(config.OpenDoorTask, _stage.DoorMarkerPoint);
 
             float hintTime = Time.time + config.MoveHintDelay;
             bool HasWalked() => player.IsWalking || GetFlatDistance(player.Position, startPosition) > MinWalkedDistance
@@ -191,7 +191,7 @@ namespace Game.Scripts.Tutorial
 
             player.SetMovementEnabled(false);
             player.SetLookEnabled(false);
-            await _explanation.ShowAsync(config.ThinkExplanation, cancellationToken);
+            await _explanation.ShowAsync(config.ThinkExplanation, ExplanationStyle.Dark, cancellationToken);
             await WaitAtThresholdAsync(_stage.ThinkPoint, _stage.ThinkPoint.WaitAsync(cancellationToken));
             await _explanation.HideAsync(cancellationToken);
             player.SetLookEnabled(true);

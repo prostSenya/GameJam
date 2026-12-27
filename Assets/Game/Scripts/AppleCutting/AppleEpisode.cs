@@ -19,9 +19,11 @@ namespace Game.Scripts.AppleCutting
         private readonly IDialogueService _dialogueService;
         private readonly IPlayerProvider _playerProvider;
         private readonly IGameHud _hud;
+        private readonly IExplanationOverlay _explanation;
 
         public AppleEpisode(AppleStage stage, Daughter daughter, IStaticDataService staticData,
-            IDialogueService dialogueService, IPlayerProvider playerProvider, IGameHud hud)
+            IDialogueService dialogueService, IPlayerProvider playerProvider, IGameHud hud,
+            IExplanationOverlay explanation)
         {
             _stage = stage != null ? stage : throw new ArgumentNullException(nameof(stage));
             _daughter = daughter != null ? daughter : throw new ArgumentNullException(nameof(daughter));
@@ -29,6 +31,7 @@ namespace Game.Scripts.AppleCutting
             _dialogueService = dialogueService ?? throw new ArgumentNullException(nameof(dialogueService));
             _playerProvider = playerProvider ?? throw new ArgumentNullException(nameof(playerProvider));
             _hud = hud ?? throw new ArgumentNullException(nameof(hud));
+            _explanation = explanation ?? throw new ArgumentNullException(nameof(explanation));
         }
 
         public async UniTask PlayAsync(CancellationToken cancellationToken)
@@ -51,7 +54,7 @@ namespace Game.Scripts.AppleCutting
 
         private async UniTask CallDaughterAsync(AppleConfig config, CancellationToken cancellationToken)
         {
-            _hud.ShowTask(config.CookTask);
+            _hud.ShowTask(config.CookTask, _stage.WorktopMarkerPoint);
 
             // Включённый коллайдер столешницы закрывал бы дольки от мыши.
             _stage.Worktop.gameObject.SetActive(true);
@@ -62,6 +65,7 @@ namespace Game.Scripts.AppleCutting
 
             await _daughter.RunToAsync(daughterPoint, cancellationToken);
             await _stage.CookZone.WaitForPlayerAsync(cancellationToken);
+            _hud.HideTaskTarget();
             await FaceMomAsync(cancellationToken);
             await _dialogueService.PlayAsync(config.ArriveDialogue, cancellationToken);
         }
@@ -81,11 +85,15 @@ namespace Game.Scripts.AppleCutting
                 player.SetCursor(PlayerCursor.HiddenPointer);
                 await board.PlaceAsync(apple, cancellationToken);
                 _hud.ShowTask(config.CutTask);
-                await board.CutAsync(apple, player.Camera.Camera, cancellationToken);
+                await UniTask.WhenAll(
+                    board.CutAsync(apple, player.Camera.Camera, cancellationToken),
+                    ExplainUntilAsync(config.CutExplanation, () => board.HasStartedCutting, cancellationToken));
 
                 player.SetCursor(PlayerCursor.Dot);
                 _hud.ShowTask(config.FillBowlTask);
-                await board.FillBowlAsync(apple, player.Camera.Camera, cancellationToken);
+                await UniTask.WhenAll(
+                    board.FillBowlAsync(apple, player.Camera.Camera, cancellationToken),
+                    ExplainUntilAsync(config.FillBowlExplanation, () => board.HasClickedSlices, cancellationToken));
             }
 
             player.SetCursor(PlayerCursor.Locked);
@@ -96,9 +104,22 @@ namespace Game.Scripts.AppleCutting
             player.SetControlEnabled(true);
         }
 
+        // Действие доступно сразу. Пояснение уходит, как только игрок сделал то, о чём в нём сказано, и больше не появляется.
+        private async UniTask ExplainUntilAsync(string text, Func<bool> isDone, CancellationToken cancellationToken)
+        {
+            if (isDone())
+            {
+                return;
+            }
+
+            await _explanation.ShowAsync(text, ExplanationStyle.Light, cancellationToken);
+            await UniTask.WaitUntil(isDone, cancellationToken: cancellationToken);
+            await _explanation.HideAsync(cancellationToken);
+        }
+
         private async UniTask GiveBowlAsync(AppleConfig config, CancellationToken cancellationToken)
         {
-            _hud.ShowTask(config.GiveBowlTask);
+            _hud.ShowTask(config.GiveBowlTask, _daughter.MarkerPoint);
             await _daughter.Interaction.WaitAsync(config.GiveBowlPrompt, cancellationToken);
             _hud.HideTask();
 

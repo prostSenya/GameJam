@@ -44,6 +44,13 @@ namespace Game.Scripts.AppleCutting
         private int _filledSlots;
 
         public IReadOnlyList<Apple> Apples => _apples;
+
+        /// <summary>Игрок уже хоть раз правильно начал разрез.</summary>
+        public bool HasStartedCutting { get; private set; }
+
+        /// <summary>Игрок уже хоть раз кликнул по долькам.</summary>
+        public bool HasClickedSlices { get; private set; }
+
         public Transform View => _view;
         public Transform Bowl => _bowl;
 
@@ -96,6 +103,7 @@ namespace Game.Scripts.AppleCutting
         {
             apple.Highlight.SetState(HighlightState.Aimed);
             await WaitForSliceClickAsync(apple, view, cancellationToken);
+            HasClickedSlices = true;
             apple.Highlight.SetState(HighlightState.None);
 
             var flights = new UniTask[apple.Slices.Count];
@@ -131,6 +139,7 @@ namespace Game.Scripts.AppleCutting
                 if (isPressed)
                 {
                     stroke.Move(new Vector2(pointer.x - lineX, pointer.z));
+                    HasStartedCutting |= stroke.State is CutStrokeState.Cutting or CutStrokeState.Completed;
                 }
                 else
                 {

@@ -4962,6 +4962,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 350527414}
   m_Mesh: {fileID: 4300000, guid: 16cc858bf699c2946b441846d3f913e8, type: 2}
+--- !u!1 &351424182
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 351424183}
+  m_Layer: 0
+  m_Name: DoorMarkerPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &351424183
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 351424182}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.8, y: 1.6, z: 3.36}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1904052102}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &357510528
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8023,6 +8054,37 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1 &604952941
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 604952942}
+  m_Layer: 0
+  m_Name: WorktopMarkerPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &604952942
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 604952941}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 3.8, y: 1.3, z: -1.3}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1483644867}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &626105309
 GameObject:
   m_ObjectHideFlags: 0
@@ -20476,6 +20538,7 @@ Transform:
   - {fileID: 1326059860}
   - {fileID: 1681800368}
   - {fileID: 1402410789}
+  - {fileID: 604952942}
   m_Father: {fileID: 1320555733}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1483644868
@@ -20491,6 +20554,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.AppleCutting.AppleStage
   _worktop: {fileID: 1402410790}
+  _worktopMarkerPoint: {fileID: 604952942}
   _cookZone: {fileID: 587701160}
   _board: {fileID: 77064795}
   _daughterPoints:
@@ -24867,6 +24931,7 @@ Transform:
   - {fileID: 1113160846}
   - {fileID: 852652413}
   - {fileID: 1182677441}
+  - {fileID: 351424183}
   m_Father: {fileID: 1320555733}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1904052103
@@ -24883,6 +24948,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.Tutorial.TutorialStage
   _bedroomDoor: {fileID: 338431482}
   _knockPoint: {fileID: 2061233063}
+  _doorMarkerPoint: {fileID: 351424183}
   _voicePoint: {fileID: 1945066563}
   _daughterPoint: {fileID: 527663729}
   _runSteps: {fileID: 1377279727}

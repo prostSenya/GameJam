@@ -1,3 +1,5 @@
+using UnityEngine;
+
 namespace Game.Scripts.UI
 {
     public interface IGameHud
@@ -23,7 +25,11 @@ namespace Game.Scripts.UI
         void ShowChapter(string title);
         void HideChapter();
 
-        void ShowTask(string text);
+        /// <param name="target">Над этой точкой висит звёздочка-ориентир. Null — ориентира нет.</param>
+        void ShowTask(string text, Transform target = null);
+
+        /// <summary>Убирает ориентир, когда мама уже пришла. Задача остаётся.</summary>
+        void HideTaskTarget();
         void HideTask();
         void ShowSubtitle(string speaker, string text);
         void HideSubtitle();
