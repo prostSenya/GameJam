@@ -12,7 +12,8 @@ namespace Game.Scripts.Highlighting
     {
         private const int MaskNearbyPass = 0;
         private const int MaskAimedPass = 1;
-        private const int CompositePass = 2;
+        private const int MaskStrongPass = 2;
+        private const int CompositePass = 3;
 
         private static readonly List<ShaderTagId> ShaderTags = new()
         {
@@ -49,7 +50,7 @@ namespace Game.Scripts.Highlighting
         {
             // Число выборок MSAA должно совпадать с буфером глубины камеры.
             RenderTextureDescriptor descriptor = cameraData.cameraTargetDescriptor;
-            descriptor.graphicsFormat = GraphicsFormat.R8G8_UNorm;
+            descriptor.graphicsFormat = GraphicsFormat.R8G8B8A8_UNorm;
             descriptor.depthStencilFormat = GraphicsFormat.None;
 
             return UniversalRenderer.CreateRenderGraphTexture(renderGraph, descriptor, "_HighlightMask", true,
@@ -64,15 +65,18 @@ namespace Game.Scripts.Highlighting
 
             passData.Nearby = CreateRendererList(renderGraph, frameData, HighlightLayers.Nearby, MaskNearbyPass);
             passData.Aimed = CreateRendererList(renderGraph, frameData, HighlightLayers.Aimed, MaskAimedPass);
+            passData.Strong = CreateRendererList(renderGraph, frameData, HighlightLayers.Strong, MaskStrongPass);
 
             builder.UseRendererList(passData.Nearby);
             builder.UseRendererList(passData.Aimed);
+            builder.UseRendererList(passData.Strong);
             builder.SetRenderAttachment(mask, 0);
             builder.SetRenderAttachmentDepth(resourceData.activeDepthTexture, AccessFlags.Read);
             builder.SetRenderFunc(static (MaskPassData data, RasterGraphContext context) =>
             {
                 context.cmd.DrawRendererList(data.Nearby);
                 context.cmd.DrawRendererList(data.Aimed);
+                context.cmd.DrawRendererList(data.Strong);
             });
         }
 
@@ -111,6 +115,7 @@ namespace Game.Scripts.Highlighting
         {
             public RendererListHandle Nearby;
             public RendererListHandle Aimed;
+            public RendererListHandle Strong;
         }
 
         private class CompositePassData

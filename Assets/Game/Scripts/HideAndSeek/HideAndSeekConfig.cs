@@ -16,6 +16,9 @@ namespace Game.Scripts.HideAndSeek
         [SerializeField, Min(0f), Tooltip("Возвращение изображения, секунды.")] private float _openEyesDuration = 0.8f;
         [SerializeField, Tooltip("Дочка убегает по коридору. Пока не указан, шагов нет.")] private AudioAsset _runSteps;
 
+        [Header("Пустое укрытие")]
+        [SerializeField, Tooltip("Мама заглянула и никого не нашла.")] private DialogueAsset _emptyDialogue;
+
         [Header("Находка")]
         [SerializeField] private DialogueAsset _foundDialogue;
 
@@ -42,6 +45,7 @@ namespace Game.Scripts.HideAndSeek
         public DialogueAsset StartDialogue => _startDialogue;
         public float OpenEyesDuration => _openEyesDuration;
         public AudioAsset RunSteps => _runSteps;
+        public DialogueAsset EmptyDialogue => _emptyDialogue;
         public DialogueAsset FoundDialogue => _foundDialogue;
         public DialogueAsset ThinkDialogue => _thinkDialogue;
         public DialogueAsset PlayAlongDialogue => _playAlongDialogue;

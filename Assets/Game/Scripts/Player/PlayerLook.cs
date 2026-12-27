@@ -1,8 +1,8 @@
 using System;
+using Game.Scripts.Common;
 using Game.Scripts.UI;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.InputSystem.LowLevel;
 using VContainer;
 
 namespace Game.Scripts.Player
@@ -62,7 +62,7 @@ namespace Game.Scripts.Player
         {
             if (Cursor.lockState == CursorLockMode.Locked && cursor != PlayerCursor.Locked)
             {
-                StartFromCenter();
+                MousePosition.MoveToCenter();
             }
 
             Cursor.lockState = cursor switch
@@ -73,15 +73,6 @@ namespace Game.Scripts.Player
             };
             Cursor.visible = cursor == PlayerCursor.System;
             _hud.SetPointerVisible(cursor == PlayerCursor.Dot);
-        }
-
-        // Захваченный курсор стоит в центре экрана, но Input System помнит, где мышь была до захвата.
-        private static void StartFromCenter()
-        {
-            if (Mouse.current != null)
-            {
-                InputState.Change(Mouse.current.position, new Vector2(Screen.width, Screen.height) * 0.5f);
-            }
         }
     }
 }

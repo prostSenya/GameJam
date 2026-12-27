@@ -16,7 +16,7 @@ namespace Game.Scripts.Dialogues
         private readonly IStaticDataService _staticData;
         private readonly IPlayerProvider _playerProvider;
 
-        private bool _isPlaying;
+        public bool IsPlaying { get; private set; }
 
         public DialogueService(IGameHud hud, IAudioService audioService, IStaticDataService staticData,
             IPlayerProvider playerProvider)
@@ -39,12 +39,12 @@ namespace Game.Scripts.Dialogues
 
         private async UniTask PlayAsync(DialogueAsset dialogue, Vector3? voicePosition, CancellationToken cancellationToken)
         {
-            if (_isPlaying)
+            if (IsPlaying)
             {
                 throw new InvalidOperationException($"Диалог {dialogue.name} запущен, пока идёт другой.");
             }
 
-            _isPlaying = true;
+            IsPlaying = true;
             SetControl(dialogue, false);
 
             try
@@ -56,7 +56,7 @@ namespace Game.Scripts.Dialogues
             }
             finally
             {
-                _isPlaying = false;
+                IsPlaying = false;
                 _hud.HideSubtitle();
                 SetControl(dialogue, true);
             }

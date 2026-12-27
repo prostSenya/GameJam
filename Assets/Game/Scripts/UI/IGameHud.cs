@@ -6,6 +6,8 @@ namespace Game.Scripts.UI
     {
         void SetCrosshairVisible(bool isVisible);
 
+        bool IsPointerVisible { get; }
+
         /// <summary>Такая же точка, как прицел, но следует за мышью.</summary>
         void SetPointerVisible(bool isVisible);
 

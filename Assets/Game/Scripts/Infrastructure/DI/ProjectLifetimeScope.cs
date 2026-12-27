@@ -23,6 +23,7 @@ namespace Game.Scripts.Infrastructure.DI
         [SerializeField] private ScreenCaption _screenCaption;
         [SerializeField] private ExplanationOverlay _explanationOverlay;
         [SerializeField] private ChoiceMenu _choiceMenu;
+        [SerializeField] private SettingsScreen _settingsScreen;
 
         protected override void Configure(IContainerBuilder builder)
         {
@@ -38,7 +39,9 @@ namespace Game.Scripts.Infrastructure.DI
             builder.Register<IStaticDataService, StaticDataService>(Lifetime.Singleton);
             builder.Register<ISaveLoadService, SaveLoadService>(Lifetime.Singleton);
             builder.Register<ISceneLoader, SceneLoader>(Lifetime.Singleton);
+            builder.Register<IAudioVolumes, AudioVolumes>(Lifetime.Singleton);
             builder.Register<IAudioService, AudioService>(Lifetime.Singleton);
+            builder.Register<IObjectiveSounds, ObjectiveSounds>(Lifetime.Singleton);
             builder.Register<StoryProgress>(Lifetime.Singleton);
             builder.RegisterComponent<ILoadingCurtain>(_loadingCurtain);
             builder.RegisterComponent<IGameHud>(_gameHud);
@@ -46,6 +49,8 @@ namespace Game.Scripts.Infrastructure.DI
             builder.RegisterComponent<IScreenCaption>(_screenCaption);
             builder.RegisterComponent<IExplanationOverlay>(_explanationOverlay);
             builder.RegisterComponent<IChoiceMenu>(_choiceMenu);
+            builder.Register<IGamePause, GamePause>(Lifetime.Singleton);
+            builder.RegisterComponent(_settingsScreen);
         }
 
         private static void RegisterStateMachine(IContainerBuilder builder)

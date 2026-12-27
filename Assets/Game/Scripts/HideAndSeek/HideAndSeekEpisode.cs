@@ -24,12 +24,14 @@ namespace Game.Scripts.HideAndSeek
         private readonly IAudioService _audioService;
         private readonly IPlayerProvider _playerProvider;
         private readonly IGameHud _hud;
+        private readonly IObjectiveSounds _objectiveSounds;
         private readonly IScreenFade _screenFade;
         private readonly StoryProgress _storyProgress;
 
         public HideAndSeekEpisode(HideAndSeekStage stage, Daughter daughter, IStaticDataService staticData,
             IDialogueService dialogueService, IThinkingService thinkingService, IAudioService audioService,
-            IPlayerProvider playerProvider, IGameHud hud, IScreenFade screenFade, StoryProgress storyProgress)
+            IPlayerProvider playerProvider, IGameHud hud, IObjectiveSounds objectiveSounds,
+            IScreenFade screenFade, StoryProgress storyProgress)
         {
             _stage = stage != null ? stage : throw new ArgumentNullException(nameof(stage));
             _daughter = daughter != null ? daughter : throw new ArgumentNullException(nameof(daughter));
@@ -39,6 +41,7 @@ namespace Game.Scripts.HideAndSeek
             _audioService = audioService ?? throw new ArgumentNullException(nameof(audioService));
             _playerProvider = playerProvider ?? throw new ArgumentNullException(nameof(playerProvider));
             _hud = hud ?? throw new ArgumentNullException(nameof(hud));
+            _objectiveSounds = objectiveSounds ?? throw new ArgumentNullException(nameof(objectiveSounds));
             _screenFade = screenFade ?? throw new ArgumentNullException(nameof(screenFade));
             _storyProgress = storyProgress ?? throw new ArgumentNullException(nameof(storyProgress));
         }
@@ -58,6 +61,7 @@ namespace Game.Scripts.HideAndSeek
             _storyProgress.DaughterFoundAt = daughterSpot.Place;
 
             await MeetAsync(daughterSpot, config, cancellationToken);
+            _objectiveSounds.PlayChapterCompleted();
         }
 
         // Дочка прячется, пока экран чёрный.
@@ -114,6 +118,12 @@ namespace Game.Scripts.HideAndSeek
                 player.SetControlEnabled(false);
                 await checkedSpot.RevealAsync(player, cancellationToken);
                 player.SetControlEnabled(true);
+
+                if (checkedSpot != daughterSpot)
+                {
+                    // Реплика звучит на ходу, поиск её не ждёт.
+                    _dialogueService.PlayAsync(config.EmptyDialogue, cancellationToken).Forget();
+                }
             }
             while (checkedSpot != daughterSpot);
 
@@ -132,6 +142,8 @@ namespace Game.Scripts.HideAndSeek
             while (true)
             {
                 (HidingSpot spot, bool isThinking) = await WaitForSpotAsync(cancellationToken);
+
+                await WaitForDialogueAsync(cancellationToken);
 
                 if (!isThinking)
                 {
@@ -153,6 +165,21 @@ namespace Game.Scripts.HideAndSeek
                     laughter.StartTrick();
                 }
             }
+        }
+
+        // Игрок мог дойти до следующего укрытия раньше, чем мама договорила у пустого.
+        private async UniTask WaitForDialogueAsync(CancellationToken cancellationToken)
+        {
+            if (!_dialogueService.IsPlaying)
+            {
+                return;
+            }
+
+            PlayerCharacter player = _playerProvider.Player;
+
+            player.SetControlEnabled(false);
+            await UniTask.WaitWhile(() => _dialogueService.IsPlaying, cancellationToken: cancellationToken);
+            player.SetControlEnabled(true);
         }
 
         private async UniTask<(HidingSpot Spot, bool IsThinking)> WaitForSpotAsync(CancellationToken cancellationToken)

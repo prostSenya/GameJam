@@ -5,5 +5,8 @@ namespace Game.Scripts.Highlighting
         None,
         Nearby,
         Aimed,
+
+        /// <summary>Как Aimed, но с более яркой заливкой.</summary>
+        Strong,
     }
 }

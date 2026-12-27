@@ -18,6 +18,7 @@ MonoBehaviour:
   _startDialogue: {fileID: 11400000, guid: 1629a96ff15ed3943989664bbcd0849b, type: 2}
   _openEyesDuration: 0.8
   _runSteps: {fileID: 0}
+  _emptyDialogue: {fileID: 11400000, guid: b92223d608a77b04489dde82e2471aa1, type: 2}
   _foundDialogue: {fileID: 11400000, guid: 9d1af26dbe7ddc54d8df4c6d709a1cc4, type: 2}
   _thinkDialogue: {fileID: 11400000, guid: 0fd0488206a95804cadcc5e117f7788c, type: 2}
   _playAlongDialogue: {fileID: 11400000, guid: 5951ca15c621af040b6c0f44fcc23f33, type: 2}

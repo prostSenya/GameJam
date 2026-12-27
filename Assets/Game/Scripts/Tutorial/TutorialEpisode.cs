@@ -27,14 +27,15 @@ namespace Game.Scripts.Tutorial
         private readonly IAudioService _audioService;
         private readonly IPlayerProvider _playerProvider;
         private readonly IGameHud _hud;
+        private readonly IObjectiveSounds _objectiveSounds;
         private readonly IScreenFade _screenFade;
         private readonly IScreenCaption _screenCaption;
         private readonly IExplanationOverlay _explanation;
 
         public TutorialEpisode(TutorialStage stage, Daughter daughter, IStaticDataService staticData,
             IDialogueService dialogueService, IThinkingService thinkingService, IAudioService audioService,
-            IPlayerProvider playerProvider, IGameHud hud, IScreenFade screenFade, IScreenCaption screenCaption,
-            IExplanationOverlay explanation)
+            IPlayerProvider playerProvider, IGameHud hud, IObjectiveSounds objectiveSounds,
+            IScreenFade screenFade, IScreenCaption screenCaption, IExplanationOverlay explanation)
         {
             _stage = stage != null ? stage : throw new ArgumentNullException(nameof(stage));
             _daughter = daughter != null ? daughter : throw new ArgumentNullException(nameof(daughter));
@@ -44,6 +45,7 @@ namespace Game.Scripts.Tutorial
             _audioService = audioService ?? throw new ArgumentNullException(nameof(audioService));
             _playerProvider = playerProvider ?? throw new ArgumentNullException(nameof(playerProvider));
             _hud = hud ?? throw new ArgumentNullException(nameof(hud));
+            _objectiveSounds = objectiveSounds ?? throw new ArgumentNullException(nameof(objectiveSounds));
             _screenFade = screenFade ?? throw new ArgumentNullException(nameof(screenFade));
             _screenCaption = screenCaption ?? throw new ArgumentNullException(nameof(screenCaption));
             _explanation = explanation ?? throw new ArgumentNullException(nameof(explanation));
@@ -243,6 +245,7 @@ namespace Game.Scripts.Tutorial
             player.SetControlEnabled(false);
             player.SetLookEnabled(false);
             _hud.HideChapter();
+            _objectiveSounds.PlayChapterCompleted();
             await _screenFade.FadeOutAsync(config.CloseEyesDuration, cancellationToken);
         }
 

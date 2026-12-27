@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ccb98f17bcacc3745834bc658891c48b, type: 3}
+  m_Name: PancakeConfig
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.Pancakes.PancakeConfig
+  _chapterTitle: "\u0411\u043B\u0438\u043D\u044B"
+  _stirTurns: 3
+  _goodPancakes: 3
+  _readyTime: 3
+  _darkeningTime: 5
+  _smokingTime: 7
+  _burntTime: 9
+  _discardTime: 10
+  _rescueTime: 8
+  _firstPancakeDialogue: {fileID: 11400000, guid: 4006f86d27404be439bcfd67bc675984, type: 2}
+  _firstPancakeAnswer: {fileID: 11400000, guid: 27097eea17b72c14cbb1ad8a4c0e9552, type: 2}
+  _tooEarlyHint: {fileID: 11400000, guid: 7200b331fc4c7154589205b7d5ab712d, type: 2}
+  _darkeningHint: {fileID: 11400000, guid: c86655b2cc061384cb0e4123118d7864, type: 2}
+  _smokingHint: {fileID: 11400000, guid: 9ade1d9ac3af3a745af76e75442d49bf, type: 2}
+  _mixTask: "\u0417\u0430\u043C\u0435\u0441\u0438\u0442\u044C \u0442\u0435\u0441\u0442\u043E"
+  _fryTask: "\u041F\u043E\u0436\u0430\u0440\u0438\u0442\u044C \u0442\u0440\u0438
+    \u0431\u043B\u0438\u043D\u0430"
+  _orderTask: "\u0421\u0445\u043E\u0434\u0438\u0442\u044C \u0437\u0430 \u0437\u0430\u043A\u0430\u0437\u043E\u043C"
+  _ingredientsExplanation: "\u041D\u0430\u0436\u0438\u043C\u0430\u0439\u0442\u0435
+    \u043B\u0435\u0432\u043E\u0439 \u043A\u043D\u043E\u043F\u043A\u043E\u0439 \u043C\u044B\u0448\u0438
+    \u043D\u0430 \u043F\u0440\u043E\u0434\u0443\u043A\u0442\u044B,\n\u0447\u0442\u043E\u0431\u044B
+    \u0434\u043E\u0431\u0430\u0432\u0438\u0442\u044C \u0438\u0445 \u0432 \u043C\u0438\u0441\u043A\u0443."
+  _stirExplanation: "\u0417\u0430\u0436\u043C\u0438\u0442\u0435 \u043B\u0435\u0432\u0443\u044E
+    \u043A\u043D\u043E\u043F\u043A\u0443 \u043C\u044B\u0448\u0438\n\u0438 \u0432\u043E\u0434\u0438\u0442\u0435
+    \u0432\u0435\u043D\u0447\u0438\u043A\u043E\u043C \u043F\u043E \u043A\u0440\u0443\u0433\u0443."
+  _pourExplanation: "\u041D\u0430\u0436\u043C\u0438\u0442\u0435 \u043B\u0435\u0432\u043E\u0439
+    \u043A\u043D\u043E\u043F\u043A\u043E\u0439 \u043C\u044B\u0448\u0438 \u043D\u0430
+    \u0441\u043A\u043E\u0432\u043E\u0440\u043E\u0434\u0443,\n\u0447\u0442\u043E\u0431\u044B
+    \u043D\u0430\u043B\u0438\u0442\u044C \u0442\u0435\u0441\u0442\u043E."
+  _flipExplanation: "\u041A\u043E\u0433\u0434\u0430 \u043A\u0440\u0430\u0439 \u0441\u0442\u0430\u043D\u0435\u0442
+    \u0437\u043E\u043B\u043E\u0442\u0438\u0441\u0442\u044B\u043C,\n\u043D\u0430\u0436\u043C\u0438\u0442\u0435
+    \u043D\u0430 \u0431\u043B\u0438\u043D, \u0447\u0442\u043E\u0431\u044B \u043F\u0435\u0440\u0435\u0432\u0435\u0440\u043D\u0443\u0442\u044C
+    \u0435\u0433\u043E."
+  _mixPrompt: "\u0417\u0430\u043C\u0435\u0441\u0438\u0442\u044C \u0442\u0435\u0441\u0442\u043E"
+  _fryPrompt: "\u0416\u0430\u0440\u0438\u0442\u044C \u0431\u043B\u0438\u043D\u044B"

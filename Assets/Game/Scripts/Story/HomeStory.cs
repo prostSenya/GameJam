@@ -3,6 +3,7 @@ using System.Threading;
 using Cysharp.Threading.Tasks;
 using Game.Scripts.AppleCutting;
 using Game.Scripts.HideAndSeek;
+using Game.Scripts.Pancakes;
 using Game.Scripts.Tutorial;
 using Game.Scripts.UI;
 using VContainer.Unity;
@@ -15,14 +16,16 @@ namespace Game.Scripts.Story
         private readonly TutorialEpisode _tutorial;
         private readonly HideAndSeekEpisode _hideAndSeek;
         private readonly AppleEpisode _apple;
+        private readonly PancakeEpisode _pancakes;
         private readonly IScreenFade _screenFade;
 
         public HomeStory(TutorialEpisode tutorial, HideAndSeekEpisode hideAndSeek, AppleEpisode apple,
-            IScreenFade screenFade)
+            PancakeEpisode pancakes, IScreenFade screenFade)
         {
             _tutorial = tutorial ?? throw new ArgumentNullException(nameof(tutorial));
             _hideAndSeek = hideAndSeek ?? throw new ArgumentNullException(nameof(hideAndSeek));
             _apple = apple ?? throw new ArgumentNullException(nameof(apple));
+            _pancakes = pancakes ?? throw new ArgumentNullException(nameof(pancakes));
             _screenFade = screenFade ?? throw new ArgumentNullException(nameof(screenFade));
         }
 
@@ -33,6 +36,7 @@ namespace Game.Scripts.Story
                 await _tutorial.PlayAsync(cancellation);
                 await _hideAndSeek.PlayAsync(cancellation);
                 await _apple.PlayAsync(cancellation);
+                await _pancakes.PlayAsync(cancellation);
             }
             catch (OperationCanceledException) when (cancellation.IsCancellationRequested)
             {

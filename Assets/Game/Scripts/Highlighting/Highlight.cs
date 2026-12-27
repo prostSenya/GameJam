@@ -54,6 +54,7 @@ namespace Game.Scripts.Highlighting
             {
                 HighlightState.Nearby => HighlightLayers.Nearby,
                 HighlightState.Aimed => HighlightLayers.Aimed,
+                HighlightState.Strong => HighlightLayers.Strong,
                 _ => 0u,
             };
 
@@ -62,7 +63,7 @@ namespace Game.Scripts.Highlighting
                 // При выгрузке сцены предмет мог исчезнуть раньше подсветки.
                 if (target != null)
                 {
-                    target.renderingLayerMask = target.renderingLayerMask & ~(HighlightLayers.Nearby | HighlightLayers.Aimed) | layer;
+                    target.renderingLayerMask = target.renderingLayerMask & ~HighlightLayers.All | layer;
                 }
             }
         }

@@ -1,8 +1,10 @@
 using System;
 using Game.Scripts.AppleCutting;
+using Game.Scripts.Audio;
 using Game.Scripts.Dialogues;
 using Game.Scripts.HideAndSeek;
 using Game.Scripts.Infrastructure.AssetManagement;
+using Game.Scripts.Pancakes;
 using Game.Scripts.Tutorial;
 
 namespace Game.Scripts.Infrastructure.StaticData
@@ -14,7 +16,9 @@ namespace Game.Scripts.Infrastructure.StaticData
         private const string DialoguePath = "StaticData/DialogueConfig";
         private const string HideAndSeekPath = "StaticData/HideAndSeekConfig";
         private const string ApplePath = "StaticData/AppleConfig";
+        private const string PancakePath = "StaticData/PancakeConfig";
         private const string TutorialPath = "StaticData/TutorialConfig";
+        private const string ObjectiveSoundsPath = "StaticData/ObjectiveSoundConfig";
 
         private readonly IAssetProvider _assetProvider;
 
@@ -23,7 +27,9 @@ namespace Game.Scripts.Infrastructure.StaticData
         public DialogueConfig Dialogue { get; private set; }
         public HideAndSeekConfig HideAndSeek { get; private set; }
         public AppleConfig Apple { get; private set; }
+        public PancakeConfig Pancake { get; private set; }
         public TutorialConfig Tutorial { get; private set; }
+        public ObjectiveSoundConfig ObjectiveSounds { get; private set; }
 
         public StaticDataService(IAssetProvider assetProvider)
         {
@@ -37,7 +43,9 @@ namespace Game.Scripts.Infrastructure.StaticData
             Dialogue = _assetProvider.Load<DialogueConfig>(DialoguePath);
             HideAndSeek = _assetProvider.Load<HideAndSeekConfig>(HideAndSeekPath);
             Apple = _assetProvider.Load<AppleConfig>(ApplePath);
+            Pancake = _assetProvider.Load<PancakeConfig>(PancakePath);
             Tutorial = _assetProvider.Load<TutorialConfig>(TutorialPath);
+            ObjectiveSounds = _assetProvider.Load<ObjectiveSoundConfig>(ObjectiveSoundsPath);
         }
     }
 }

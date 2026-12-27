@@ -30,6 +30,7 @@ Material:
     - _PulseSpeed: 0.6
     - _PulseStrength: 0.3
     - _Softness: 0.412
+    - _StrongFill: 0.138
     - _Width: 0
     m_Colors:
     - _AimedColor: {r: 2.2, g: 1.45, b: 0.5, a: 1}

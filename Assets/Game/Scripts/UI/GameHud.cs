@@ -28,6 +28,8 @@ namespace Game.Scripts.UI
         [SerializeField] private TMP_Text _speakerText;
         [SerializeField] private TMP_Text _subtitleText;
 
+        public bool IsPointerVisible => _pointer.activeSelf;
+
         public void SetCrosshairVisible(bool isVisible)
         {
             SetVisible(_crosshair, isVisible);
