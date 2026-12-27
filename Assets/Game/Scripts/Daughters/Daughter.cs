@@ -3,6 +3,7 @@ using Cysharp.Threading.Tasks;
 using Game.Scripts.Common;
 using Game.Scripts.Doors;
 using Game.Scripts.Interaction;
+using Game.Scripts.Player;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -89,12 +90,7 @@ namespace Game.Scripts.Daughters
 
             SetPose(DaughterPose.Standing);
 
-            if (NavMesh.SamplePosition(transform.position, out NavMeshHit start, NavMeshSearchRadius, NavMesh.AllAreas))
-            {
-                transform.position = start.position;
-            }
-
-            _agent.enabled = true;
+            EnterNavMesh();
             _agent.SetDestination(destination);
 
             while (_agent.pathPending || _agent.remainingDistance > _agent.stoppingDistance)
@@ -105,6 +101,27 @@ namespace Game.Scripts.Daughters
             }
 
             StopMovement();
+        }
+
+        /// <summary>Идёт рядом с мамой, пока движение не отменят. Когда мама стоит, дочка тоже останавливается.</summary>
+        public async UniTask WalkBesideAsync(PlayerCharacter mom, float distance, CancellationToken cancellationToken)
+        {
+            CancellationToken movementToken = StartMovement(cancellationToken);
+
+            SetPose(DaughterPose.Standing);
+            EnterNavMesh();
+
+            while (true)
+            {
+                // Пока мама только осматривается, дочка не бегает вокруг неё.
+                if (mom.IsWalking)
+                {
+                    _agent.SetDestination(FindPlaceBeside(mom.transform, distance));
+                }
+
+                _speed = _agent.velocity.magnitude;
+                await UniTask.NextFrame(movementToken);
+            }
         }
 
         /// <summary>Проходит по прямой вне навигации: выбирается из укрытия или садится на диван.</summary>
@@ -138,6 +155,41 @@ namespace Game.Scripts.Daughters
 
             return SmoothTransition.RunAsync(_turnDuration,
                 progress => transform.rotation = Quaternion.Slerp(start, target, progress), cancellationToken);
+        }
+
+        private void EnterNavMesh()
+        {
+            if (NavMesh.SamplePosition(transform.position, out NavMeshHit start, NavMeshSearchRadius, NavMesh.AllAreas))
+            {
+                transform.position = start.position;
+            }
+
+            _agent.enabled = true;
+        }
+
+        // Сначала сторона, с которой дочка уже идёт, затем другая. В узком месте дочка идёт позади.
+        private Vector3 FindPlaceBeside(Transform mom, float distance)
+        {
+            bool isOnRight = Vector3.Dot(transform.position - mom.position, mom.right) >= 0f;
+            Vector3 side = isOnRight ? mom.right : -mom.right;
+
+            if (IsPathFree(mom.position, mom.position + side * distance))
+            {
+                return mom.position + side * distance;
+            }
+
+            if (IsPathFree(mom.position, mom.position - side * distance))
+            {
+                return mom.position - side * distance;
+            }
+
+            return mom.position - mom.forward * distance;
+        }
+
+        private static bool IsPathFree(Vector3 from, Vector3 to)
+        {
+            return NavMesh.SamplePosition(from, out NavMeshHit start, NavMeshSearchRadius, NavMesh.AllAreas)
+                && !NavMesh.Raycast(start.position, to, out _, NavMesh.AllAreas);
         }
 
         private CancellationToken StartMovement(CancellationToken cancellationToken)

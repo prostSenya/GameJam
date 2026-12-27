@@ -1,5 +1,6 @@
 using Game.Scripts.AppleCutting;
 using Game.Scripts.Audio;
+using Game.Scripts.Daughters;
 using Game.Scripts.Dialogues;
 using Game.Scripts.HideAndSeek;
 using Game.Scripts.Pancakes;
@@ -11,6 +12,7 @@ namespace Game.Scripts.Infrastructure.StaticData
     {
         StartSceneConfig StartScene { get; }
         PlayerConfig Player { get; }
+        DaughterConfig Daughter { get; }
         DialogueConfig Dialogue { get; }
         HideAndSeekConfig HideAndSeek { get; }
         AppleConfig Apple { get; }
