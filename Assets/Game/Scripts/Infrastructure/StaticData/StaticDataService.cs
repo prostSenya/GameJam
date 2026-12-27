@@ -6,6 +6,7 @@ using Game.Scripts.Dialogues;
 using Game.Scripts.HideAndSeek;
 using Game.Scripts.Infrastructure.AssetManagement;
 using Game.Scripts.Pancakes;
+using Game.Scripts.Shop;
 using Game.Scripts.Stairs;
 using Game.Scripts.Tutorial;
 
@@ -22,6 +23,7 @@ namespace Game.Scripts.Infrastructure.StaticData
         private const string PancakePath = "StaticData/PancakeConfig";
         private const string TutorialPath = "StaticData/TutorialConfig";
         private const string StairsPath = "StaticData/StairsConfig";
+        private const string ShopPath = "StaticData/ShopConfig";
         private const string ObjectiveSoundsPath = "StaticData/ObjectiveSoundConfig";
 
         private readonly IAssetProvider _assetProvider;
@@ -35,6 +37,7 @@ namespace Game.Scripts.Infrastructure.StaticData
         public PancakeConfig Pancake { get; private set; }
         public TutorialConfig Tutorial { get; private set; }
         public StairsConfig Stairs { get; private set; }
+        public ShopConfig Shop { get; private set; }
         public ObjectiveSoundConfig ObjectiveSounds { get; private set; }
 
         public StaticDataService(IAssetProvider assetProvider)
@@ -53,6 +56,7 @@ namespace Game.Scripts.Infrastructure.StaticData
             Pancake = _assetProvider.Load<PancakeConfig>(PancakePath);
             Tutorial = _assetProvider.Load<TutorialConfig>(TutorialPath);
             Stairs = _assetProvider.Load<StairsConfig>(StairsPath);
+            Shop = _assetProvider.Load<ShopConfig>(ShopPath);
             ObjectiveSounds = _assetProvider.Load<ObjectiveSoundConfig>(ObjectiveSoundsPath);
         }
     }

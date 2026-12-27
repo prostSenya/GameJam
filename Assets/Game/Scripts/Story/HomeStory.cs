@@ -17,15 +17,17 @@ namespace Game.Scripts.Story
         private readonly HideAndSeekEpisode _hideAndSeek;
         private readonly AppleEpisode _apple;
         private readonly PancakeEpisode _pancakes;
+        private readonly HomeExitEpisode _exit;
         private readonly IScreenFade _screenFade;
 
         public HomeStory(TutorialEpisode tutorial, HideAndSeekEpisode hideAndSeek, AppleEpisode apple,
-            PancakeEpisode pancakes, IScreenFade screenFade)
+            PancakeEpisode pancakes, HomeExitEpisode exit, IScreenFade screenFade)
         {
             _tutorial = tutorial ?? throw new ArgumentNullException(nameof(tutorial));
             _hideAndSeek = hideAndSeek ?? throw new ArgumentNullException(nameof(hideAndSeek));
             _apple = apple ?? throw new ArgumentNullException(nameof(apple));
             _pancakes = pancakes ?? throw new ArgumentNullException(nameof(pancakes));
+            _exit = exit ?? throw new ArgumentNullException(nameof(exit));
             _screenFade = screenFade ?? throw new ArgumentNullException(nameof(screenFade));
         }
 
@@ -37,6 +39,7 @@ namespace Game.Scripts.Story
                 await _hideAndSeek.PlayAsync(cancellation);
                 await _apple.PlayAsync(cancellation);
                 await _pancakes.PlayAsync(cancellation);
+                await _exit.PlayAsync(cancellation);
             }
             catch (OperationCanceledException) when (cancellation.IsCancellationRequested)
             {

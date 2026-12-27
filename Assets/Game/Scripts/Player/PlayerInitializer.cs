@@ -16,7 +16,9 @@ namespace Game.Scripts.Player
 
         public void Start()
         {
-            _playerFactory.Create(_spawnPoint.Position, _spawnPoint.Rotation);
+            PlayerCharacter player = _playerFactory.Create(_spawnPoint.Position, _spawnPoint.Rotation);
+
+            player.Hands.SetPostProcessing(_spawnPoint.HasPostProcessing);
         }
     }
 }

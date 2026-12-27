@@ -1,0 +1,25 @@
+using Game.Scripts.Daughters;
+using Game.Scripts.Shop;
+using Game.Scripts.Story;
+using UnityEngine;
+using VContainer;
+using VContainer.Unity;
+
+namespace Game.Scripts.Infrastructure.DI
+{
+    public class ShopLifetimeScope : SceneLifetimeScope
+    {
+        [SerializeField] private ShopCounter _counter;
+
+        protected override void Configure(IContainerBuilder builder)
+        {
+            // Мама создаётся раньше, чем дочка встаёт рядом с ней.
+            base.Configure(builder);
+
+            builder.RegisterComponent(_counter);
+            builder.Register<DaughterFactory>(Lifetime.Singleton);
+            builder.Register<OrderEpisode>(Lifetime.Singleton);
+            builder.RegisterEntryPoint<ShopStory>();
+        }
+    }
+}

@@ -12396,7 +12396,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 762725019}
+    m_TransformParent: {fileID: 1125738974}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: d5bf371e67c884241bb3cdc508abd2e8, type: 3}
       propertyPath: m_LocalScale.x
@@ -12412,7 +12412,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: d5bf371e67c884241bb3cdc508abd2e8, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.0043201447
+      value: -0.44167987
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: d5bf371e67c884241bb3cdc508abd2e8, type: 3}
       propertyPath: m_LocalPosition.y
@@ -12420,23 +12420,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: d5bf371e67c884241bb3cdc508abd2e8, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -8.49757
+      value: -0.12543035
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: d5bf371e67c884241bb3cdc508abd2e8, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 1
+      value: 0.000000049915364
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: d5bf371e67c884241bb3cdc508abd2e8, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0.00000009362675
+      value: 4.6734132e-15
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: d5bf371e67c884241bb3cdc508abd2e8, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.00000009362675
+      value: -1
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: d5bf371e67c884241bb3cdc508abd2e8, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -8.7659685e-15
+      value: 0.00000009362675
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: d5bf371e67c884241bb3cdc508abd2e8, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -12460,7 +12460,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: d5bf371e67c884241bb3cdc508abd2e8, type: 3}
       propertyPath: m_StaticEditorFlags
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -16649,7 +16649,6 @@ Transform:
   - {fileID: 1345976533}
   - {fileID: 981915090}
   - {fileID: 280087641}
-  - {fileID: 476833279}
   m_Father: {fileID: 1702609700}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &764855462
@@ -28414,7 +28413,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 7945148181651048273, guid: a4c601f95670f5f4db55b0fc35b7e4dc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 476833279}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a4c601f95670f5f4db55b0fc35b7e4dc, type: 3}
 --- !u!4 &1290902817 stripped
@@ -28422,6 +28424,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2158983751901537209, guid: a4c601f95670f5f4db55b0fc35b7e4dc, type: 3}
   m_PrefabInstance: {fileID: 1290902816}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1290902818 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1897397523683455803, guid: a4c601f95670f5f4db55b0fc35b7e4dc, type: 3}
+  m_PrefabInstance: {fileID: 1290902816}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 189539546}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2bc2fc334b437614eb0837e531294dea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.Doors.Door
 --- !u!1 &1295186422
 GameObject:
   m_ObjectHideFlags: 0
@@ -38727,6 +38740,7 @@ MonoBehaviour:
   _hideAndSeekStage: {fileID: 1029629239}
   _appleStage: {fileID: 1483644868}
   _pancakeStage: {fileID: 2037670092}
+  _entranceDoor: {fileID: 1290902818}
 --- !u!4 &1583337895
 Transform:
   m_ObjectHideFlags: 0

@@ -6,8 +6,11 @@ namespace Game.Scripts.Player
     {
         private const float GizmoRadius = 0.25f;
 
+        [SerializeField, Tooltip("Включить в камере мамы постэффекты из Volume этой сцены.")] private bool _hasPostProcessing;
+
         public Vector3 Position => transform.position;
         public Quaternion Rotation => transform.rotation;
+        public bool HasPostProcessing => _hasPostProcessing;
 
         private void OnDrawGizmos()
         {

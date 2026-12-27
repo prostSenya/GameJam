@@ -4,6 +4,7 @@ using Game.Scripts.Daughters;
 using Game.Scripts.Dialogues;
 using Game.Scripts.HideAndSeek;
 using Game.Scripts.Pancakes;
+using Game.Scripts.Shop;
 using Game.Scripts.Stairs;
 using Game.Scripts.Tutorial;
 
@@ -20,6 +21,7 @@ namespace Game.Scripts.Infrastructure.StaticData
         PancakeConfig Pancake { get; }
         TutorialConfig Tutorial { get; }
         StairsConfig Stairs { get; }
+        ShopConfig Shop { get; }
         ObjectiveSoundConfig ObjectiveSounds { get; }
 
         void Load();

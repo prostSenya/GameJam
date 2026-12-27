@@ -1,5 +1,6 @@
 using Game.Scripts.AppleCutting;
 using Game.Scripts.Daughters;
+using Game.Scripts.Doors;
 using Game.Scripts.HideAndSeek;
 using Game.Scripts.Pancakes;
 using Game.Scripts.Story;
@@ -17,6 +18,7 @@ namespace Game.Scripts.Infrastructure.DI
         [SerializeField] private HideAndSeekStage _hideAndSeekStage;
         [SerializeField] private AppleStage _appleStage;
         [SerializeField] private PancakeStage _pancakeStage;
+        [SerializeField, Tooltip("Входная дверь. Через неё мама с дочкой выходят на улицу.")] private Door _entranceDoor;
 
         protected override void Configure(IContainerBuilder builder)
         {
@@ -33,6 +35,7 @@ namespace Game.Scripts.Infrastructure.DI
             builder.Register<AppleEpisode>(Lifetime.Singleton);
             builder.Register<PancakeFrying>(Lifetime.Singleton);
             builder.Register<PancakeEpisode>(Lifetime.Singleton);
+            builder.Register<HomeExitEpisode>(Lifetime.Singleton).WithParameter(_entranceDoor);
             builder.RegisterEntryPoint<HomeStory>();
         }
     }

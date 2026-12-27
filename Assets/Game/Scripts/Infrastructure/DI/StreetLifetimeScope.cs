@@ -1,4 +1,5 @@
 using Game.Scripts.Daughters;
+using Game.Scripts.Shop;
 using Game.Scripts.Stairs;
 using Game.Scripts.Story;
 using UnityEngine;
@@ -10,6 +11,7 @@ namespace Game.Scripts.Infrastructure.DI
     public class StreetLifetimeScope : SceneLifetimeScope
     {
         [SerializeField, Tooltip("Середина спуска с крыльца. Здесь дочка поскальзывается.")] private PlayerZone _middleOfStairs;
+        [SerializeField] private ShopEntrance _shopEntrance;
 
         protected override void Configure(IContainerBuilder builder)
         {
@@ -17,8 +19,10 @@ namespace Game.Scripts.Infrastructure.DI
             base.Configure(builder);
 
             builder.RegisterComponent(_middleOfStairs);
+            builder.RegisterComponent(_shopEntrance);
             builder.Register<DaughterFactory>(Lifetime.Singleton);
             builder.Register<StairsEpisode>(Lifetime.Singleton);
+            builder.Register<ShopEntranceEpisode>(Lifetime.Singleton);
             builder.RegisterEntryPoint<StreetStory>();
         }
     }

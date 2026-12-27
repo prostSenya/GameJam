@@ -1,6 +1,9 @@
 using System.Collections.Generic;
+using System.Threading;
+using Cysharp.Threading.Tasks;
 using Game.Scripts.Common;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 namespace Game.Scripts.Player
 {
@@ -12,29 +15,42 @@ namespace Game.Scripts.Player
 
         [SerializeField, Tooltip("Здесь висит предмет, который мама несёт в руках.")] private Transform _carryPoint;
         [SerializeField, Tooltip("Видит только слой HeldItem и включена, только пока в руках есть предмет.")] private Camera _itemCamera;
+        [SerializeField, Tooltip("Основная камера мамы.")] private Camera _viewCamera;
 
         private readonly Dictionary<GameObject, int> _worldLayers = new();
         private Transform _item;
+        private bool _hasPostProcessing;
 
         private void Awake()
         {
-            _itemCamera.enabled = false;
+            SetItemVisible(false);
+        }
+
+        /// <summary>Постэффекты сцены. Предмет в руках обрабатывается вместе с остальным кадром.</summary>
+        public void SetPostProcessing(bool isEnabled)
+        {
+            _hasPostProcessing = isEnabled;
+            UpdatePostProcessing();
         }
 
         public void Take(Transform item)
         {
-            int layer = LayerMask.NameToLayer(HeldItemLayer);
-
-            _item = item;
-
-            foreach (Transform part in item.GetComponentsInChildren<Transform>(true))
-            {
-                _worldLayers[part.gameObject] = part.gameObject.layer;
-                part.gameObject.layer = layer;
-            }
-
+            Hold(item);
             ItemMotion.PutInto(item, _carryPoint);
-            _itemCamera.enabled = true;
+        }
+
+        /// <summary>Плавно поднимает предмет в руки. Мама в это время может идти.</summary>
+        public UniTask TakeAsync(Transform item, float duration, CancellationToken cancellationToken)
+        {
+            Hold(item);
+            item.SetParent(_carryPoint, true);
+
+            Vector3 startPosition = item.localPosition;
+            Quaternion startRotation = item.localRotation;
+
+            return SmoothTransition.RunAsync(duration, progress => item.SetLocalPositionAndRotation(
+                Vector3.Lerp(startPosition, Vector3.zero, progress),
+                Quaternion.Slerp(startRotation, Quaternion.identity, progress)), cancellationToken);
         }
 
         /// <summary>Сразу перекладывает предмет из рук в точку parent.</summary>
@@ -46,9 +62,37 @@ namespace Game.Scripts.Player
             }
 
             _worldLayers.Clear();
-            _itemCamera.enabled = false;
+            SetItemVisible(false);
             ItemMotion.PutInto(_item, parent);
             _item = null;
+        }
+
+        private void Hold(Transform item)
+        {
+            int layer = LayerMask.NameToLayer(HeldItemLayer);
+
+            _item = item;
+
+            foreach (Transform part in item.GetComponentsInChildren<Transform>(true))
+            {
+                _worldLayers[part.gameObject] = part.gameObject.layer;
+                part.gameObject.layer = layer;
+            }
+
+            SetItemVisible(true);
+        }
+
+        private void SetItemVisible(bool isVisible)
+        {
+            _itemCamera.enabled = isVisible;
+            UpdatePostProcessing();
+        }
+
+        // Эффекты накладывает только последняя камера, иначе они применились бы к кадру дважды.
+        private void UpdatePostProcessing()
+        {
+            _viewCamera.GetUniversalAdditionalCameraData().renderPostProcessing = _hasPostProcessing && !_itemCamera.enabled;
+            _itemCamera.GetUniversalAdditionalCameraData().renderPostProcessing = _hasPostProcessing && _itemCamera.enabled;
         }
     }
 }
