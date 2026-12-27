@@ -29,10 +29,12 @@ namespace Game.Scripts.Tutorial
         private readonly IGameHud _hud;
         private readonly IScreenFade _screenFade;
         private readonly IScreenCaption _screenCaption;
+        private readonly IExplanationOverlay _explanation;
 
         public TutorialEpisode(TutorialStage stage, Daughter daughter, IStaticDataService staticData,
             IDialogueService dialogueService, IThinkingService thinkingService, IAudioService audioService,
-            IPlayerProvider playerProvider, IGameHud hud, IScreenFade screenFade, IScreenCaption screenCaption)
+            IPlayerProvider playerProvider, IGameHud hud, IScreenFade screenFade, IScreenCaption screenCaption,
+            IExplanationOverlay explanation)
         {
             _stage = stage != null ? stage : throw new ArgumentNullException(nameof(stage));
             _daughter = daughter != null ? daughter : throw new ArgumentNullException(nameof(daughter));
@@ -44,6 +46,7 @@ namespace Game.Scripts.Tutorial
             _hud = hud ?? throw new ArgumentNullException(nameof(hud));
             _screenFade = screenFade ?? throw new ArgumentNullException(nameof(screenFade));
             _screenCaption = screenCaption ?? throw new ArgumentNullException(nameof(screenCaption));
+            _explanation = explanation ?? throw new ArgumentNullException(nameof(explanation));
         }
 
         public async UniTask PlayAsync(CancellationToken cancellationToken)
@@ -166,8 +169,7 @@ namespace Game.Scripts.Tutorial
         private async UniTask AnswerDaughterAsync(TutorialConfig config, CancellationToken cancellationToken)
         {
             await _dialogueService.PlayAsync(config.QuestionDialogue, cancellationToken);
-
-            await WaitAtThresholdAsync(_stage.ThinkPoint, _stage.ThinkPoint.WaitAsync(cancellationToken));
+            await ExplainThinkingAsync(config, cancellationToken);
 
             ChoiceOption choice = await _thinkingService.ThinkAsync(config.ThinkDialogue, config.SeeChoice,
                 config.PlayAlongChoice, cancellationToken);
@@ -180,6 +182,20 @@ namespace Game.Scripts.Tutorial
             {
                 await PlayAlongAsync(config, cancellationToken);
             }
+        }
+
+        // Управление отключено: игрок может только прочитать пояснение и нажать Q.
+        private async UniTask ExplainThinkingAsync(TutorialConfig config, CancellationToken cancellationToken)
+        {
+            PlayerCharacter player = _playerProvider.Player;
+
+            player.SetMovementEnabled(false);
+            player.SetLookEnabled(false);
+            await _explanation.ShowAsync(config.ThinkExplanation, cancellationToken);
+            await WaitAtThresholdAsync(_stage.ThinkPoint, _stage.ThinkPoint.WaitAsync(cancellationToken));
+            await _explanation.HideAsync(cancellationToken);
+            player.SetLookEnabled(true);
+            player.SetMovementEnabled(true);
         }
 
         private async UniTask SeeDaughterAsync(TutorialConfig config, CancellationToken cancellationToken)

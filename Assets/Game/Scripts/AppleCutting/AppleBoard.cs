@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using Game.Scripts.Common;
@@ -18,10 +19,8 @@ namespace Game.Scripts.AppleCutting
         [SerializeField] private InputActionReference _cutAction;
         [SerializeField, Tooltip("Отсюда камера смотрит на доску.")] private Transform _view;
 
-        [Header("Яблоко")]
-        [SerializeField] private Transform _apple;
-        [SerializeField, Tooltip("Слева направо.")] private Transform[] _slices = new Transform[0];
-        [SerializeField, Tooltip("Подсвечивает дольки, пока по ним нужно кликнуть.")] private Highlight _slicesHighlight;
+        [Header("Яблоки")]
+        [SerializeField, Tooltip("В том порядке, в котором мама их режет. Первое уже лежит на доске.")] private Apple[] _apples = new Apple[0];
         [SerializeField, Tooltip("Слева направо, на одну меньше, чем долек.")] private CutLine[] _cutLines = new CutLine[0];
         [SerializeField, Min(0f)] private float _sliceGap = 0.02f;
         [SerializeField, Min(0.01f)] private float _separationDuration = 0.2f;
@@ -38,10 +37,13 @@ namespace Game.Scripts.AppleCutting
 
         [Header("Миска")]
         [SerializeField] private Transform _bowl;
-        [SerializeField, Tooltip("Места долек в миске.")] private Transform[] _bowlSlots = new Transform[0];
+        [SerializeField, Tooltip("Места долек в миске, по одному на каждую дольку всех яблок. Снизу вверх.")] private Transform[] _bowlSlots = new Transform[0];
         [SerializeField, Min(0.01f)] private float _flightDuration = 0.6f;
         [SerializeField, Min(0f)] private float _flightHeight = 0.15f;
 
+        private int _filledSlots;
+
+        public IReadOnlyList<Apple> Apples => _apples;
         public Transform View => _view;
         public Transform Bowl => _bowl;
 
@@ -67,7 +69,15 @@ namespace Game.Scripts.AppleCutting
             _cutAction.action.Disable();
         }
 
-        public async UniTask CutAsync(Camera view, CancellationToken cancellationToken)
+        /// <summary>Перекладывает яблоко на доску. То, что уже на ней, остаётся на месте.</summary>
+        public UniTask PlaceAsync(Apple apple, CancellationToken cancellationToken)
+        {
+            return apple.transform.localPosition == Vector3.zero
+                ? UniTask.CompletedTask
+                : FlyAsync(apple.transform, Vector3.zero, Quaternion.identity, cancellationToken);
+        }
+
+        public async UniTask CutAsync(Apple apple, Camera view, CancellationToken cancellationToken)
         {
             _knife.gameObject.SetActive(true);
 
@@ -75,25 +85,28 @@ namespace Game.Scripts.AppleCutting
             {
                 _cutLines[i].gameObject.SetActive(true);
                 await WaitForCutAsync(view, _cutLines[i], cancellationToken);
-                await SeparateAsync(i, cancellationToken);
+                await SeparateAsync(apple, i, cancellationToken);
                 _cutLines[i].gameObject.SetActive(false);
             }
 
             _knife.gameObject.SetActive(false);
         }
 
-        public async UniTask FillBowlAsync(Camera view, CancellationToken cancellationToken)
+        public async UniTask FillBowlAsync(Apple apple, Camera view, CancellationToken cancellationToken)
         {
-            _slicesHighlight.SetState(HighlightState.Aimed);
-            await WaitForSliceClickAsync(view, cancellationToken);
-            _slicesHighlight.SetState(HighlightState.None);
+            apple.Highlight.SetState(HighlightState.Aimed);
+            await WaitForSliceClickAsync(apple, view, cancellationToken);
+            apple.Highlight.SetState(HighlightState.None);
 
-            var flights = new UniTask[_slices.Length];
+            var flights = new UniTask[apple.Slices.Count];
 
-            for (int i = 0; i < _slices.Length; i++)
+            for (int i = 0; i < flights.Length; i++)
             {
-                _slices[i].SetParent(_bowlSlots[i], true);
-                flights[i] = FlyAsync(_slices[i], Vector3.zero, Quaternion.identity, cancellationToken);
+                Transform slice = apple.Slices[i];
+
+                slice.SetParent(_bowlSlots[_filledSlots], true);
+                flights[i] = FlyAsync(slice, Vector3.zero, Quaternion.identity, cancellationToken);
+                _filledSlots++;
             }
 
             await UniTask.WhenAll(flights);
@@ -129,7 +142,7 @@ namespace Game.Scripts.AppleCutting
         }
 
         // Всё, что слева от разреза, отодвигается влево, поэтому следующие линии остаются на месте.
-        private UniTask SeparateAsync(int cutIndex, CancellationToken cancellationToken)
+        private UniTask SeparateAsync(Apple apple, int cutIndex, CancellationToken cancellationToken)
         {
             float applied = 0f;
 
@@ -140,12 +153,12 @@ namespace Game.Scripts.AppleCutting
 
                 for (int i = 0; i <= cutIndex; i++)
                 {
-                    _slices[i].localPosition += Vector3.left * step;
+                    apple.Slices[i].localPosition += Vector3.left * step;
                 }
             }, cancellationToken);
         }
 
-        private async UniTask WaitForSliceClickAsync(Camera view, CancellationToken cancellationToken)
+        private async UniTask WaitForSliceClickAsync(Apple apple, Camera view, CancellationToken cancellationToken)
         {
             bool isClicked = false;
 
@@ -156,7 +169,7 @@ namespace Game.Scripts.AppleCutting
                 isClicked = _cutAction.action.WasPressedThisFrame()
                             && Physics.Raycast(GetPointerRay(view), out RaycastHit hit, RayDistance,
                                 Physics.DefaultRaycastLayers, QueryTriggerInteraction.Collide)
-                            && hit.transform.IsChildOf(_apple);
+                            && hit.transform.IsChildOf(apple.transform);
             }
         }
 

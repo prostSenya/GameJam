@@ -34,6 +34,7 @@ namespace Game.Scripts.Tutorial
 
         [Header("Первый выбор")]
         [SerializeField] private DialogueAsset _questionDialogue;
+        [SerializeField, TextArea, Tooltip("Пояснение к подсказке «Задуматься» на затемнённом экране.")] private string _thinkExplanation;
         [SerializeField] private DialogueAsset _thinkDialogue;
         [SerializeField] private string _seeChoice;
         [SerializeField] private string _playAlongChoice;
@@ -67,6 +68,7 @@ namespace Game.Scripts.Tutorial
         public DialogueAsset FirstCallDialogue => _firstCallDialogue;
         public DialogueAsset SecondCallDialogue => _secondCallDialogue;
         public DialogueAsset QuestionDialogue => _questionDialogue;
+        public string ThinkExplanation => _thinkExplanation;
         public DialogueAsset ThinkDialogue => _thinkDialogue;
         public string SeeChoice => _seeChoice;
         public string PlayAlongChoice => _playAlongChoice;

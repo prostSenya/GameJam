@@ -38,7 +38,7 @@ namespace Game.Scripts.AppleCutting
             _hud.ShowChapter(config.ChapterTitle);
 
             await CallDaughterAsync(config, cancellationToken);
-            await CutAppleAsync(config, cancellationToken);
+            await CutApplesAsync(config, cancellationToken);
             await GiveBowlAsync(config, cancellationToken);
             await SitOnSofaAsync(config, cancellationToken);
         }
@@ -66,7 +66,7 @@ namespace Game.Scripts.AppleCutting
             await _dialogueService.PlayAsync(config.ArriveDialogue, cancellationToken);
         }
 
-        private async UniTask CutAppleAsync(AppleConfig config, CancellationToken cancellationToken)
+        private async UniTask CutApplesAsync(AppleConfig config, CancellationToken cancellationToken)
         {
             PlayerCharacter player = _playerProvider.Player;
             AppleBoard board = _stage.Board;
@@ -75,14 +75,19 @@ namespace Game.Scripts.AppleCutting
             player.SetCloseUp(true);
             await player.Camera.MoveToAsync(board.View, cancellationToken);
 
-            // Вместо курсора за мышью следует нож.
-            player.SetCursor(PlayerCursor.HiddenPointer);
-            _hud.ShowTask(config.CutTask);
-            await board.CutAsync(player.Camera.Camera, cancellationToken);
+            foreach (Apple apple in board.Apples)
+            {
+                // Вместо курсора за мышью следует нож.
+                player.SetCursor(PlayerCursor.HiddenPointer);
+                await board.PlaceAsync(apple, cancellationToken);
+                _hud.ShowTask(config.CutTask);
+                await board.CutAsync(apple, player.Camera.Camera, cancellationToken);
 
-            player.SetCursor(PlayerCursor.Dot);
-            _hud.ShowTask(config.FillBowlTask);
-            await board.FillBowlAsync(player.Camera.Camera, cancellationToken);
+                player.SetCursor(PlayerCursor.Dot);
+                _hud.ShowTask(config.FillBowlTask);
+                await board.FillBowlAsync(apple, player.Camera.Camera, cancellationToken);
+            }
+
             player.SetCursor(PlayerCursor.Locked);
 
             await player.Camera.ReturnAsync(cancellationToken);

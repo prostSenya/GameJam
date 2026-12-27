@@ -21,6 +21,7 @@ namespace Game.Scripts.Infrastructure.DI
         [SerializeField] private GameHud _gameHud;
         [SerializeField] private ScreenFade _screenFade;
         [SerializeField] private ScreenCaption _screenCaption;
+        [SerializeField] private ExplanationOverlay _explanationOverlay;
         [SerializeField] private ChoiceMenu _choiceMenu;
 
         protected override void Configure(IContainerBuilder builder)
@@ -43,6 +44,7 @@ namespace Game.Scripts.Infrastructure.DI
             builder.RegisterComponent<IGameHud>(_gameHud);
             builder.RegisterComponent<IScreenFade>(_screenFade);
             builder.RegisterComponent<IScreenCaption>(_screenCaption);
+            builder.RegisterComponent<IExplanationOverlay>(_explanationOverlay);
             builder.RegisterComponent<IChoiceMenu>(_choiceMenu);
         }
 

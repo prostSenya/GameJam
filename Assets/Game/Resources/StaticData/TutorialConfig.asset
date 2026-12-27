@@ -29,6 +29,11 @@ MonoBehaviour:
   _firstCallDialogue: {fileID: 11400000, guid: 3dc365e0c4b9f05459d3b602094bfef1, type: 2}
   _secondCallDialogue: {fileID: 11400000, guid: 6b878ede47163604fb09a97e3ab94128, type: 2}
   _questionDialogue: {fileID: 11400000, guid: 7b392463ba3b9cb41b370ad6a778cb19, type: 2}
+  _thinkExplanation: "\u0418\u043D\u043E\u0433\u0434\u0430 \u043C\u0430\u043C\u0430
+    \u043C\u043E\u0436\u0435\u0442 \u0437\u0430\u0434\u0443\u043C\u0430\u0442\u044C\u0441\u044F.\n\u041E\u043D\u0430
+    \u043F\u043E\u0440\u0430\u0437\u043C\u044B\u0448\u043B\u044F\u0435\u0442 \u0432\u0441\u043B\u0443\u0445,
+    \u0430 \u0432\u044B \u0432\u044B\u0431\u0435\u0440\u0435\u0442\u0435, \u043A\u0430\u043A
+    \u0435\u0439 \u043F\u043E\u0441\u0442\u0443\u043F\u0438\u0442\u044C."
   _thinkDialogue: {fileID: 11400000, guid: 45f83c9e98ba796448d05258259a76c8, type: 2}
   _seeChoice: "\u0412\u0438\u0436\u0443 \u0442\u0435\u0431\u044F"
   _playAlongChoice: "\u041F\u043E\u0434\u044B\u0433\u0440\u0430\u0442\u044C"

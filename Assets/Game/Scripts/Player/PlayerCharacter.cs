@@ -25,6 +25,12 @@ namespace Game.Scripts.Player
             _interactor.enabled = isEnabled;
         }
 
+        /// <summary>Только ходьба. Подсказки и взаимодействие не меняются.</summary>
+        public void SetMovementEnabled(bool isEnabled)
+        {
+            _movement.enabled = isEnabled;
+        }
+
         public void SetLookEnabled(bool isEnabled)
         {
             _look.IsBlocked = !isEnabled;
