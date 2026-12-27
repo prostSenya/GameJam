@@ -197,21 +197,11 @@ namespace Game.Scripts.HideAndSeek
             _daughter.TurnToAsync(player.Position - spot.DaughterPoint.position, cancellationToken).Forget();
             await _dialogueService.PlayAsync(config.FoundDialogue, cancellationToken);
 
-            HideInBathroomAsync(spot.GetExitPosition(player.Position), cancellationToken).Forget();
-        }
+            // Дальше дочка бежит по навигации, а укрытие стоит вне неё.
+            Vector3 exitPosition = spot.GetExitPosition(player.Position);
 
-        // Следующий эпизод не ждёт, пока дочка добежит, и может позвать её раньше.
-        private async UniTaskVoid HideInBathroomAsync(Vector3 exitPosition, CancellationToken cancellationToken)
-        {
             await _daughter.TurnToAsync(exitPosition - _daughter.transform.position, cancellationToken);
             await _daughter.StepToAsync(exitPosition, cancellationToken);
-            await _daughter.RunToAsync(_stage.BathroomPoint.position, cancellationToken);
-
-            // Иначе мама окажется заперта вместе с дочкой.
-            await UniTask.WaitUntil(() => !_stage.BathroomZone.IsPlayerInside, cancellationToken: cancellationToken);
-
-            _stage.BathroomDoor.Close();
-            _stage.BathroomDoor.SetLocked(true);
         }
     }
 }

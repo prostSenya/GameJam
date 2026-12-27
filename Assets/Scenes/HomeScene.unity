@@ -1355,37 +1355,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5052408393450931212, guid: 90a7f206886954e29aec1c4af92f065f, type: 3}
   m_PrefabInstance: {fileID: 100211030}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &102761098
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 102761099}
-  m_Layer: 0
-  m_Name: BathroomPoint
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &102761099
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 102761098}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.976296, z: -0, w: 0.21643965}
-  m_LocalPosition: {x: -1.5, y: 0, z: 4.9}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1029629238}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &107023893
 GameObject:
   m_ObjectHideFlags: 0
@@ -8892,37 +8861,6 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
---- !u!1 &701898558
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 701898559}
-  m_Layer: 0
-  m_Name: DaughterPoint_2
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &701898559
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 701898558}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 3.05, y: 0, z: -0.95}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1483644867}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &703837092
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12359,72 +12297,6 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 394970f40c6fa0d44a3922021ddfa56c, type: 3}
   m_PrefabInstance: {fileID: 868917603}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &873458837
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 873458838}
-  - component: {fileID: 873458840}
-  - component: {fileID: 873458839}
-  m_Layer: 2
-  m_Name: BathroomZone
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &873458838
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 873458837}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.85, y: 1, z: 4.9}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1029629238}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &873458839
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 873458837}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1dc254ad254c9394d99a1a4864711497, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.Story.PlayerZone
---- !u!65 &873458840
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 873458837}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 3.6, y: 2, z: 3.75}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &877812922
 GameObject:
   m_ObjectHideFlags: 0
@@ -13931,7 +13803,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1016628720}
   m_Layer: 0
-  m_Name: DaughterPoint_1
+  m_Name: DaughterPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -14013,9 +13885,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 102761099}
   - {fileID: 577410357}
-  - {fileID: 873458838}
   - {fileID: 968435804}
   - {fileID: 719048828}
   - {fileID: 227284947}
@@ -14045,9 +13915,6 @@ MonoBehaviour:
   - {fileID: 1167110339}
   - {fileID: 8891676743281309907}
   _daughterSpot: {fileID: 8142054087786247626}
-  _bathroomPoint: {fileID: 102761099}
-  _bathroomDoor: {fileID: 1052666549}
-  _bathroomZone: {fileID: 873458839}
 --- !u!1 &1042993374
 GameObject:
   m_ObjectHideFlags: 0
@@ -14143,17 +14010,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2158983751901537209, guid: a4c601f95670f5f4db55b0fc35b7e4dc, type: 3}
   m_PrefabInstance: {fileID: 1379879075}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1052666549 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1897397523683455803, guid: a4c601f95670f5f4db55b0fc35b7e4dc, type: 3}
-  m_PrefabInstance: {fileID: 1379879075}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2bc2fc334b437614eb0837e531294dea, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.Doors.Door
 --- !u!1 &1062145662
 GameObject:
   m_ObjectHideFlags: 0
@@ -20533,7 +20389,6 @@ Transform:
   - {fileID: 283879224}
   - {fileID: 587701159}
   - {fileID: 1016628720}
-  - {fileID: 701898559}
   - {fileID: 1463329210}
   - {fileID: 1326059860}
   - {fileID: 1681800368}
@@ -20557,9 +20412,7 @@ MonoBehaviour:
   _worktopMarkerPoint: {fileID: 604952942}
   _cookZone: {fileID: 587701160}
   _board: {fileID: 77064795}
-  _daughterPoints:
-  - {fileID: 1016628720}
-  - {fileID: 701898559}
+  _daughterPoint: {fileID: 1016628720}
   _sofaApproach: {fileID: 1463329210}
   _sofaSeat: {fileID: 1326059860}
   _sofaBowlPoint: {fileID: 1681800368}

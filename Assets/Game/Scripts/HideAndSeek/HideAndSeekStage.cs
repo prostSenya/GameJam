@@ -19,19 +19,11 @@ namespace Game.Scripts.HideAndSeek
         [SerializeField] private HidingSpot[] _spots = new HidingSpot[0];
         [SerializeField, Tooltip("Здесь прячется дочка. Остальные укрытия пустые.")] private HidingSpot _daughterSpot;
 
-        [Header("Туалет, куда дочка убегает после находки")]
-        [SerializeField] private Transform _bathroomPoint;
-        [SerializeField] private Door _bathroomDoor;
-        [SerializeField, Tooltip("Пока мама внутри, дочка не запирает дверь.")] private PlayerZone _bathroomZone;
-
         public Transform CountPoint => _countPoint;
         public Door BedroomDoor => _bedroomDoor;
         public MovingSound RunSteps => _runSteps;
         public PlayerZone StartZone => _startZone;
         public IReadOnlyList<HidingSpot> Spots => _spots;
         public HidingSpot DaughterSpot => _daughterSpot;
-        public Transform BathroomPoint => _bathroomPoint;
-        public Door BathroomDoor => _bathroomDoor;
-        public PlayerZone BathroomZone => _bathroomZone;
     }
 }

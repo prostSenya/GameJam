@@ -170,8 +170,6 @@ namespace Game.Scripts.Daughters
             if (Physics.Raycast(origin, _agent.desiredVelocity, out RaycastHit hit, _doorCheckDistance)
                 && hit.collider.GetComponentInParent<Door>() is { } door)
             {
-                // Дочка могла запереться изнутри.
-                door.SetLocked(false);
                 door.Open();
             }
         }

@@ -1,7 +1,6 @@
 using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
-using Game.Scripts.Common;
 using Game.Scripts.Daughters;
 using Game.Scripts.Dialogues;
 using Game.Scripts.Infrastructure.StaticData;
@@ -40,7 +39,7 @@ namespace Game.Scripts.AppleCutting
 
             _hud.ShowChapter(config.ChapterTitle);
 
-            await CallDaughterAsync(config, cancellationToken);
+            await StartCookingAsync(config, cancellationToken);
             await CutApplesAsync(config, cancellationToken);
             await GiveBowlAsync(config, cancellationToken);
             await SitOnSofaAsync(config, cancellationToken);
@@ -52,8 +51,11 @@ namespace Game.Scripts.AppleCutting
             item.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
         }
 
-        private async UniTask CallDaughterAsync(AppleConfig config, CancellationToken cancellationToken)
+        // Дочка убегает на кухню первой. Мама может дойти и раньше неё, тогда разговор ждёт обеих.
+        private async UniTask StartCookingAsync(AppleConfig config, CancellationToken cancellationToken)
         {
+            UniTask daughterArrival = _daughter.RunToAsync(_stage.DaughterPoint.position, cancellationToken);
+
             _hud.ShowTask(config.CookTask, _stage.WorktopMarkerPoint);
 
             // Включённый коллайдер столешницы закрывал бы дольки от мыши.
@@ -61,9 +63,7 @@ namespace Game.Scripts.AppleCutting
             await _stage.Worktop.WaitAsync(config.CookPrompt, cancellationToken);
             _stage.Worktop.gameObject.SetActive(false);
 
-            Vector3 daughterPoint = Points.GetFarthest(_stage.DaughterPoints, _playerProvider.Player.Position);
-
-            await _daughter.RunToAsync(daughterPoint, cancellationToken);
+            await daughterArrival;
             await _stage.CookZone.WaitForPlayerAsync(cancellationToken);
             _hud.HideTaskTarget();
             await FaceMomAsync(cancellationToken);
