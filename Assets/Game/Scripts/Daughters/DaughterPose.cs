@@ -6,5 +6,17 @@ namespace Game.Scripts.Daughters
         Standing = 0,
         Sitting = 1,
         Fallen = 2,
+
+        /// <summary>Коленями на стуле, руки на столе.</summary>
+        Kneeling = 3,
+
+        /// <summary>На стуле, левой рукой держит зайца за лапку.</summary>
+        HoldingPaw = 4,
+
+        /// <summary>На стуле, правой рукой показывает на катушку.</summary>
+        PointingAtThread = 5,
+
+        /// <summary>На стуле, правая рука со шрамом лежит рядом с лапкой зайца.</summary>
+        ShowingScar = 6,
     }
 }

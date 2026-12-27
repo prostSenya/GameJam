@@ -1,4 +1,5 @@
 using Game.Scripts.Daughters;
+using Game.Scripts.Evening;
 using Game.Scripts.Shop;
 using Game.Scripts.Stairs;
 using Game.Scripts.Story;
@@ -10,8 +11,9 @@ namespace Game.Scripts.Infrastructure.DI
 {
     public class StreetLifetimeScope : SceneLifetimeScope
     {
-        [SerializeField, Tooltip("Середина спуска с крыльца. Здесь дочка поскальзывается.")] private PlayerZone _middleOfStairs;
-        [SerializeField] private ShopEntrance _shopEntrance;
+        [SerializeField, Tooltip("Середина спуска с крыльца. Днём здесь поскальзывается дочка, в сумерках мама.")] private PlayerZone _middleOfStairs;
+        [SerializeField] private Entrance _shopEntrance;
+        [SerializeField] private TrashStage _trashStage;
 
         protected override void Configure(IContainerBuilder builder)
         {
@@ -19,10 +21,12 @@ namespace Game.Scripts.Infrastructure.DI
             base.Configure(builder);
 
             builder.RegisterComponent(_middleOfStairs);
-            builder.RegisterComponent(_shopEntrance);
+            builder.RegisterComponent(_trashStage);
             builder.Register<DaughterFactory>(Lifetime.Singleton);
             builder.Register<StairsEpisode>(Lifetime.Singleton);
-            builder.Register<ShopEntranceEpisode>(Lifetime.Singleton);
+            builder.Register<ShopEntranceEpisode>(Lifetime.Singleton).WithParameter(_shopEntrance);
+            builder.Register<SlipEpisode>(Lifetime.Singleton);
+            builder.Register<TrashEpisode>(Lifetime.Singleton);
             builder.RegisterEntryPoint<StreetStory>();
         }
     }

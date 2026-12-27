@@ -22,3 +22,8 @@ MonoBehaviour:
   _takeTrashPrompt: "\u0412\u0437\u044F\u0442\u044C \u043C\u0443\u0441\u043E\u0440"
   _takeTrashDuration: 0.6
   _trashDialogue: {fileID: 11400000, guid: a91f674c6f7e23846bc4d27476f1986c, type: 2}
+  _throwAwayPrompt: "\u0412\u044B\u0431\u0440\u043E\u0441\u0438\u0442\u044C \u043C\u0443\u0441\u043E\u0440"
+  _throwAwayDuration: 0.6
+  _throwAwayHeight: 0.5
+  _returnHomeTask: "\u0412\u0435\u0440\u043D\u0443\u0442\u044C\u0441\u044F \u0434\u043E\u043C\u043E\u0439"
+  _enterHomePrompt: "\u0412\u043E\u0439\u0442\u0438 \u0434\u043E\u043C\u043E\u0439"

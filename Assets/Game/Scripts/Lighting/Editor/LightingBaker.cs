@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -9,10 +10,9 @@ using UnityEngine.SceneManagement;
 
 namespace Game.Scripts.Lighting.Editor
 {
-    public static class HomeLightingBaker
+    public static class LightingBaker
     {
-        private const string MenuRoot = "Game/Свет дома/";
-        private const string OutputRoot = "Assets/Game/Lighting/Home";
+        private const string MenuRoot = "Game/Свет сцены/";
 
         private static readonly Queue<LightingStage> Queue = new Queue<LightingStage>();
 
@@ -23,7 +23,7 @@ namespace Game.Scripts.Lighting.Editor
         [MenuItem(MenuRoot + "Запечь все этапы")]
         public static void BakeAll()
         {
-            Bake((LightingStage[])Enum.GetValues(typeof(LightingStage)), null);
+            Bake(FindLighting().Stages.Select(setup => setup.Stage).ToArray(), null);
         }
 
         // Остальные этапы остаются прежними, поэтому раскладка карт не должна измениться.
@@ -92,7 +92,7 @@ namespace Game.Scripts.Lighting.Editor
 
         private static void StartBake()
         {
-            HomeLighting lighting = FindLighting();
+            StageLighting lighting = FindLighting();
             LightingStage stage = Queue.Peek();
 
             lighting.ApplyEnvironment(stage);
@@ -108,8 +108,8 @@ namespace Game.Scripts.Lighting.Editor
         private static void OnBakeCompleted()
         {
             LightingStage stage = Queue.Peek();
-            HomeLighting lighting = FindLighting();
-            HomeLighting.StageSetup setup = lighting.GetSetup(stage);
+            StageLighting lighting = FindLighting();
+            StageLighting.StageSetup setup = lighting.GetSetup(stage);
 
             setup.BakeLights.SetActive(false);
 
@@ -120,7 +120,7 @@ namespace Game.Scripts.Lighting.Editor
                 return;
             }
 
-            setup.Config.SetBakedData(CopyLightmaps(stage), ReadProbes());
+            setup.Config.SetBakedData(CopyLightmaps(setup), ReadProbes());
             AssetDatabase.SaveAssetIfDirty(setup.Config);
             Debug.Log($"Свет этапа {stage} запечён.");
             Queue.Dequeue();
@@ -136,7 +136,7 @@ namespace Game.Scripts.Lighting.Editor
 
         private static void OnBakeCancelled()
         {
-            Debug.LogWarning("Запекание света дома отменено.");
+            Debug.LogWarning("Запекание света отменено.");
             Finish();
         }
 
@@ -147,11 +147,11 @@ namespace Game.Scripts.Lighting.Editor
             Lightmapping.bakeCompleted -= OnBakeCompleted;
             Lightmapping.bakeCancelled -= OnBakeCancelled;
 
-            HomeLighting lighting = FindLighting();
+            StageLighting lighting = FindLighting();
 
-            foreach (LightingStage stage in Enum.GetValues(typeof(LightingStage)))
+            foreach (StageLighting.StageSetup setup in lighting.Stages)
             {
-                lighting.GetSetup(stage).BakeLights.SetActive(false);
+                setup.BakeLights.SetActive(false);
             }
 
             lighting.Apply(lighting.StartStage);
@@ -211,9 +211,11 @@ namespace Game.Scripts.Lighting.Editor
             }
         }
 
-        private static Texture2D[] CopyLightmaps(LightingStage stage)
+        private static Texture2D[] CopyLightmaps(StageLighting.StageSetup setup)
         {
-            string folder = $"{OutputRoot}/{stage}";
+            LightingStage stage = setup.Stage;
+            string configPath = AssetDatabase.GetAssetPath(setup.Config);
+            string folder = $"{configPath.Substring(0, configPath.LastIndexOf('/'))}/{stage}";
             Directory.CreateDirectory(folder);
             AssetDatabase.Refresh();
 
@@ -258,13 +260,13 @@ namespace Game.Scripts.Lighting.Editor
             return coefficients.ToArray();
         }
 
-        private static HomeLighting FindLighting()
+        private static StageLighting FindLighting()
         {
-            HomeLighting lighting = UnityEngine.Object.FindFirstObjectByType<HomeLighting>();
+            StageLighting lighting = UnityEngine.Object.FindFirstObjectByType<StageLighting>();
 
             if (lighting == null)
             {
-                throw new InvalidOperationException($"В сцене {SceneManager.GetActiveScene().name} нет HomeLighting.");
+                throw new InvalidOperationException($"В сцене {SceneManager.GetActiveScene().name} нет StageLighting.");
             }
 
             return lighting;

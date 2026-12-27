@@ -1,3 +1,4 @@
+using Game.Scripts.Audio;
 using Game.Scripts.Dialogues;
 using UnityEngine;
 
@@ -23,6 +24,23 @@ namespace Game.Scripts.Stairs
         [SerializeField, TextArea] private string _explanation;
         [SerializeField] private DialogueAsset _caughtDialogue;
 
+        [Header("Сумерки: скользит мама")]
+        [SerializeField] private string _holdHint;
+        [SerializeField, Min(0.1f), Tooltip("Сколько секунд есть на пробел.")] private float _holdDuration = 1.2f;
+        [SerializeField, Tooltip("Наклон камеры вбок, пока мама теряет равновесие, градусы.")] private float _slipRoll = 8f;
+        [SerializeField, Min(0f), Tooltip("На сколько при этом опускается камера, метры.")] private float _slipDrop = 0.06f;
+        [SerializeField, Min(0.01f), Tooltip("За сколько секунд мама выпрямляется.")] private float _recoverDuration = 0.5f;
+
+        [Header("Не успели: мама хватается за перила, пакет ударяется о ступеньку")]
+        [SerializeField, Tooltip("Наклон камеры вбок, градусы.")] private float _grabRoll = 15f;
+        [SerializeField, Min(0f), Tooltip("На сколько опускается камера, метры.")] private float _grabDrop = 0.25f;
+        [SerializeField, Min(0.01f), Tooltip("За сколько секунд камера опускается.")] private float _grabDuration = 0.25f;
+        [SerializeField, Min(0f), Tooltip("На сколько пакет опускается к ступеньке, метры.")] private float _bagDrop = 0.2f;
+        [SerializeField, Tooltip("Пока не указан, пакет ударяется молча.")] private AudioAsset _bagHitSound;
+
+        [Header("После обоих вариантов")]
+        [SerializeField] private DialogueAsset _slipDialogue;
+
         public float FreezeDelay => _freezeDelay;
         public float StandUpDelay => _standUpDelay;
         public float StandUpDuration => _standUpDuration;
@@ -32,5 +50,16 @@ namespace Game.Scripts.Stairs
         public float ButtonDuration => _buttonDuration;
         public string Explanation => _explanation;
         public DialogueAsset CaughtDialogue => _caughtDialogue;
+        public string HoldHint => _holdHint;
+        public float HoldDuration => _holdDuration;
+        public float SlipRoll => _slipRoll;
+        public float SlipDrop => _slipDrop;
+        public float RecoverDuration => _recoverDuration;
+        public float GrabRoll => _grabRoll;
+        public float GrabDrop => _grabDrop;
+        public float GrabDuration => _grabDuration;
+        public float BagDrop => _bagDrop;
+        public AudioAsset BagHitSound => _bagHitSound;
+        public DialogueAsset SlipDialogue => _slipDialogue;
     }
 }

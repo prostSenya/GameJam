@@ -34,7 +34,40 @@ namespace Game.Scripts.Evening
         }
 
         /// <summary>Показывает дом. Мама ходит, как только экран осветлился.</summary>
-        public async UniTask StartAsync(CancellationToken cancellationToken)
+        public UniTask StartAsync(CancellationToken cancellationToken)
+        {
+            return ShowHomeAsync(true, SeatDaughter, cancellationToken);
+        }
+
+        /// <summary>Мама вернулась с улицы и стоит в прихожей.</summary>
+        /// <param name="prepare">Готовит следующий эпизод, пока экран чёрный.</param>
+        public UniTask ReturnFromTrashAsync(Action prepare, CancellationToken cancellationToken)
+        {
+            _playerProvider.Player.Teleport(_stage.EntrancePoint);
+
+            return ShowHomeAsync(false, prepare, cancellationToken);
+        }
+
+        /// <summary>Мама берёт мешок и переговаривается с дочкой. До конца разговора дверь ещё заперта.</summary>
+        public async UniTask TakeTrashAsync(CancellationToken cancellationToken)
+        {
+            EveningConfig config = _staticData.Evening;
+            InteractionPoint trash = _stage.Trash;
+
+            _hud.ShowChapter(config.TrashChapterTitle);
+            _hud.ShowTask(config.TrashTask, _stage.TrashMarkerPoint);
+            await trash.WaitAsync(config.TakeTrashPrompt, cancellationToken);
+            _hud.HideTaskTarget();
+
+            UniTask taking = _playerProvider.Player.Hands.TakeAsync(_stage.TrashBag, config.TakeTrashDuration, cancellationToken);
+
+            // Мешок уже в руках, его коллайдер на полу больше не нужен.
+            trash.gameObject.SetActive(false);
+            await UniTask.WhenAll(taking, _dialogues.PlayAsync(config.TrashDialogue, cancellationToken));
+            _hud.ShowTask(config.TrashTask, _stage.EntranceMarkerPoint);
+        }
+
+        private async UniTask ShowHomeAsync(bool hasTrash, Action prepare, CancellationToken cancellationToken)
         {
             PlayerCharacter player = _playerProvider.Player;
 
@@ -44,38 +77,21 @@ namespace Game.Scripts.Evening
 
             // HomeLighting включает дневной свет в Start, поэтому сумерки ставим после него.
             await UniTask.NextFrame(cancellationToken);
-            _stage.ShowEvening();
+            _stage.ShowEvening(hasTrash);
 
-            _daughter.Place(_stage.SofaSeat);
-            _daughter.SetPose(DaughterPose.Sitting);
-            _daughter.SetCarrying(true);
+            prepare();
 
             await _screenFade.FadeInAsync(_staticData.Evening.FadeInDuration, cancellationToken);
             player.SetLookEnabled(true);
             player.SetControlEnabled(true);
         }
 
-        /// <summary>Мама берёт мешок. Идти к двери можно, не дожидаясь конца разговора.</summary>
-        public async UniTask TakeTrashAsync(CancellationToken cancellationToken)
+        // Дочка с зайцем смотрит мультики.
+        private void SeatDaughter()
         {
-            EveningConfig config = _staticData.Evening;
-            InteractionPoint trash = _stage.Trash;
-
-            _hud.ShowChapter(config.TrashChapterTitle);
-            _hud.ShowTask(config.TrashTask, _stage.TrashMarkerPoint);
-            await trash.WaitAsync(config.TakeTrashPrompt, cancellationToken);
-            _hud.ShowTask(config.TrashTask, _stage.EntranceMarkerPoint);
-
-            UniTask taking = _playerProvider.Player.Hands.TakeAsync(_stage.TrashBag, config.TakeTrashDuration, cancellationToken);
-
-            // Мешок уже в руках, его коллайдер на полу больше не нужен.
-            trash.gameObject.SetActive(false);
-            await taking;
-        }
-
-        public UniTask TalkAboutTrashAsync(CancellationToken cancellationToken)
-        {
-            return _dialogues.PlayAsync(_staticData.Evening.TrashDialogue, cancellationToken);
+            _daughter.Place(_stage.SofaSeat);
+            _daughter.SetPose(DaughterPose.Sitting);
+            _daughter.SetCarrying(true);
         }
     }
 }

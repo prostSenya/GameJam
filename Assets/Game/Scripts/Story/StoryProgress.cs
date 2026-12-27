@@ -1,6 +1,7 @@
 using System;
 using Game.Scripts.HideAndSeek;
 using Game.Scripts.Infrastructure.SaveLoad;
+using Game.Scripts.RabbitPaw;
 
 namespace Game.Scripts.Story
 {
@@ -13,8 +14,14 @@ namespace Game.Scripts.Story
         /// <summary>Игрок услышал смешок в ответ на «Подыграть». Тогда в финале уловку можно повторить.</summary>
         public bool IsTrickAnswered { get; set; }
 
-        /// <summary>Мама уже выиграла зайца. Дома начинается вечер, а не вступление.</summary>
+        /// <summary>Мама уже выиграла зайца. Дома начинается вечер, а не вступление, на улице сумерки.</summary>
         public bool IsRabbitWon { get; set; }
+
+        /// <summary>Мама вынесла мусор и вернулась домой. Блины и мусор уже позади.</summary>
+        public bool IsTrashTakenOut { get; set; }
+
+        /// <summary>Нитки, которыми пришита лапка зайца. По ним мама узнаёт его в финале.</summary>
+        public ThreadColor PawThread { get; set; }
 
         public StoryProgress(ISaveLoadService saveLoadService)
         {
@@ -31,6 +38,8 @@ namespace Game.Scripts.Story
             DaughterFoundAt = progress.DaughterFoundAt;
             IsTrickAnswered = progress.IsTrickAnswered;
             IsRabbitWon = progress.IsRabbitWon;
+            IsTrashTakenOut = progress.IsTrashTakenOut;
+            PawThread = progress.PawThread;
         }
 
         public void WriteProgress(PlayerProgress progress)
@@ -38,6 +47,8 @@ namespace Game.Scripts.Story
             progress.DaughterFoundAt = DaughterFoundAt;
             progress.IsTrickAnswered = IsTrickAnswered;
             progress.IsRabbitWon = IsRabbitWon;
+            progress.IsTrashTakenOut = IsTrashTakenOut;
+            progress.PawThread = PawThread;
         }
     }
 }

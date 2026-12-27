@@ -6,6 +6,7 @@ using Game.Scripts.Dialogues;
 using Game.Scripts.Evening;
 using Game.Scripts.HideAndSeek;
 using Game.Scripts.Pancakes;
+using Game.Scripts.RabbitPaw;
 using Game.Scripts.Shop;
 using Game.Scripts.Stairs;
 using Game.Scripts.Tutorial;
@@ -26,6 +27,7 @@ namespace Game.Scripts.Infrastructure.StaticData
         ShopConfig Shop { get; }
         ClawGameConfig ClawGame { get; }
         EveningConfig Evening { get; }
+        RabbitPawConfig RabbitPaw { get; }
         ObjectiveSoundConfig ObjectiveSounds { get; }
 
         void Load();

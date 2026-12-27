@@ -5,6 +5,7 @@ using Game.Scripts.AppleCutting;
 using Game.Scripts.Evening;
 using Game.Scripts.HideAndSeek;
 using Game.Scripts.Pancakes;
+using Game.Scripts.RabbitPaw;
 using Game.Scripts.Tutorial;
 using Game.Scripts.UI;
 using VContainer.Unity;
@@ -20,11 +21,12 @@ namespace Game.Scripts.Story
         private readonly PancakeEpisode _pancakes;
         private readonly HomeExitEpisode _exit;
         private readonly EveningEpisode _evening;
+        private readonly RabbitPawEpisode _rabbitPaw;
         private readonly StoryProgress _progress;
         private readonly IScreenFade _screenFade;
 
         public HomeStory(TutorialEpisode tutorial, HideAndSeekEpisode hideAndSeek, AppleEpisode apple,
-            PancakeEpisode pancakes, HomeExitEpisode exit, EveningEpisode evening, StoryProgress progress,
+            PancakeEpisode pancakes, HomeExitEpisode exit, EveningEpisode evening, RabbitPawEpisode rabbitPaw, StoryProgress progress,
             IScreenFade screenFade)
         {
             _tutorial = tutorial ?? throw new ArgumentNullException(nameof(tutorial));
@@ -33,6 +35,7 @@ namespace Game.Scripts.Story
             _pancakes = pancakes ?? throw new ArgumentNullException(nameof(pancakes));
             _exit = exit ?? throw new ArgumentNullException(nameof(exit));
             _evening = evening ?? throw new ArgumentNullException(nameof(evening));
+            _rabbitPaw = rabbitPaw ?? throw new ArgumentNullException(nameof(rabbitPaw));
             _progress = progress ?? throw new ArgumentNullException(nameof(progress));
             _screenFade = screenFade ?? throw new ArgumentNullException(nameof(screenFade));
         }
@@ -41,7 +44,11 @@ namespace Game.Scripts.Story
         {
             try
             {
-                if (_progress.IsRabbitWon)
+                if (_progress.IsTrashTakenOut)
+                {
+                    await PlayRabbitPawAsync(cancellation);
+                }
+                else if (_progress.IsRabbitWon)
                 {
                     await PlayEveningAsync(cancellation);
                 }
@@ -72,11 +79,14 @@ namespace Game.Scripts.Story
             await _evening.StartAsync(cancellationToken);
             await _pancakes.CookAgainAsync(cancellationToken);
             await _evening.TakeTrashAsync(cancellationToken);
+            await _exit.PlayAsync(cancellationToken);
+        }
 
-            // Экран остаётся чёрным: улица в сумерках ещё не сделана, она продолжит историю отсюда.
-            await UniTask.WhenAll(
-                _evening.TalkAboutTrashAsync(cancellationToken),
-                _exit.LeaveAsync(cancellationToken));
+        private async UniTask PlayRabbitPawAsync(CancellationToken cancellationToken)
+        {
+            // Пока экран чёрный, дочка с зайцем уже ждёт у стола.
+            await _evening.ReturnFromTrashAsync(_rabbitPaw.Prepare, cancellationToken);
+            await _rabbitPaw.PlayAsync(cancellationToken);
         }
     }
 }

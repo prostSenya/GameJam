@@ -1,5 +1,6 @@
 using System;
 using Game.Scripts.HideAndSeek;
+using Game.Scripts.RabbitPaw;
 
 namespace Game.Scripts.Infrastructure.SaveLoad
 {
@@ -9,5 +10,7 @@ namespace Game.Scripts.Infrastructure.SaveLoad
         public HidingPlace DaughterFoundAt;
         public bool IsTrickAnswered;
         public bool IsRabbitWon;
+        public bool IsTrashTakenOut;
+        public ThreadColor PawThread;
     }
 }

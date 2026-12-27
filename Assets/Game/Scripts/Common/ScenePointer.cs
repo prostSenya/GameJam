@@ -27,10 +27,16 @@ namespace Game.Scripts.Common
             _pressAction.action.Disable();
         }
 
+        /// <summary>Мышь наведена на area. Предметы перед ней не мешают.</summary>
+        public bool IsPointedAt(Collider area, Camera view)
+        {
+            return area.Raycast(GetRay(view), out _, RayDistance);
+        }
+
         /// <summary>В этом кадре нажали на area. Предметы перед ней не мешают.</summary>
         public bool IsClicked(Collider area, Camera view)
         {
-            return _pressAction.action.WasPressedThisFrame() && area.Raycast(GetRay(view), out _, RayDistance);
+            return _pressAction.action.WasPressedThisFrame() && IsPointedAt(area, view);
         }
 
         public UniTask WaitForClickAsync(Collider area, Camera view, CancellationToken cancellationToken)

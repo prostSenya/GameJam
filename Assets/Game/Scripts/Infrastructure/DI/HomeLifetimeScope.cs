@@ -4,6 +4,7 @@ using Game.Scripts.Doors;
 using Game.Scripts.Evening;
 using Game.Scripts.HideAndSeek;
 using Game.Scripts.Pancakes;
+using Game.Scripts.RabbitPaw;
 using Game.Scripts.Story;
 using Game.Scripts.Tutorial;
 using UnityEngine;
@@ -20,6 +21,7 @@ namespace Game.Scripts.Infrastructure.DI
         [SerializeField] private AppleStage _appleStage;
         [SerializeField] private PancakeStage _pancakeStage;
         [SerializeField] private EveningStage _eveningStage;
+        [SerializeField] private RabbitPawStage _rabbitPawStage;
         [SerializeField, Tooltip("Входная дверь. Через неё мама с дочкой выходят на улицу.")] private Door _entranceDoor;
 
         protected override void Configure(IContainerBuilder builder)
@@ -33,12 +35,14 @@ namespace Game.Scripts.Infrastructure.DI
             builder.RegisterComponent(_appleStage);
             builder.RegisterComponent(_pancakeStage);
             builder.RegisterComponent(_eveningStage);
+            builder.RegisterComponent(_rabbitPawStage);
             builder.Register<TutorialEpisode>(Lifetime.Singleton);
             builder.Register<HideAndSeekEpisode>(Lifetime.Singleton);
             builder.Register<AppleEpisode>(Lifetime.Singleton);
             builder.Register<PancakeFrying>(Lifetime.Singleton);
             builder.Register<PancakeEpisode>(Lifetime.Singleton);
             builder.Register<EveningEpisode>(Lifetime.Singleton);
+            builder.Register<RabbitPawEpisode>(Lifetime.Singleton);
             builder.Register<HomeExitEpisode>(Lifetime.Singleton).WithParameter(_entranceDoor);
             builder.RegisterEntryPoint<HomeStory>();
         }

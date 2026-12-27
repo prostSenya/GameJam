@@ -2,6 +2,7 @@ using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using Game.Scripts.Daughters;
+using Game.Scripts.Evening;
 using Game.Scripts.Infrastructure.StaticData;
 using Game.Scripts.Player;
 using Game.Scripts.Shop;
@@ -17,41 +18,76 @@ namespace Game.Scripts.Story
         private readonly DaughterFactory _daughterFactory;
         private readonly StairsEpisode _stairs;
         private readonly ShopEntranceEpisode _shopEntrance;
+        private readonly SlipEpisode _slip;
+        private readonly TrashEpisode _trash;
+        private readonly StoryProgress _progress;
         private readonly IStaticDataService _staticData;
         private readonly IPlayerProvider _playerProvider;
         private readonly IGameHud _hud;
+        private readonly IScreenFade _screenFade;
 
         public StreetStory(DaughterFactory daughterFactory, StairsEpisode stairs, ShopEntranceEpisode shopEntrance,
-            IStaticDataService staticData, IPlayerProvider playerProvider, IGameHud hud)
+            SlipEpisode slip, TrashEpisode trash, StoryProgress progress, IStaticDataService staticData,
+            IPlayerProvider playerProvider, IGameHud hud, IScreenFade screenFade)
         {
             _daughterFactory = daughterFactory ?? throw new ArgumentNullException(nameof(daughterFactory));
             _stairs = stairs ?? throw new ArgumentNullException(nameof(stairs));
             _shopEntrance = shopEntrance ?? throw new ArgumentNullException(nameof(shopEntrance));
+            _slip = slip ?? throw new ArgumentNullException(nameof(slip));
+            _trash = trash ?? throw new ArgumentNullException(nameof(trash));
+            _progress = progress ?? throw new ArgumentNullException(nameof(progress));
             _staticData = staticData ?? throw new ArgumentNullException(nameof(staticData));
             _playerProvider = playerProvider ?? throw new ArgumentNullException(nameof(playerProvider));
             _hud = hud ?? throw new ArgumentNullException(nameof(hud));
+            _screenFade = screenFade ?? throw new ArgumentNullException(nameof(screenFade));
         }
 
         public async UniTask StartAsync(CancellationToken cancellation)
+        {
+            try
+            {
+                if (_progress.IsRabbitWon)
+                {
+                    await PlayDuskAsync(cancellation);
+                }
+                else
+                {
+                    await PlayDayAsync(cancellation);
+                }
+            }
+            catch (OperationCanceledException) when (cancellation.IsCancellationRequested)
+            {
+                // Сцена выгружена посреди эпизода. VContainer записал бы это в консоль как ошибку.
+                // Интерфейс живёт дольше сцены, поэтому чёрный экран нужно снять.
+                _screenFade.SetBlack(false);
+            }
+        }
+
+        // Мама с дочкой идут в магазин.
+        private async UniTask PlayDayAsync(CancellationToken cancellationToken)
         {
             PlayerCharacter player = _playerProvider.Player;
             Daughter daughter = _daughterFactory.CreateBeside(player);
 
             _hud.ShowChapter(_staticData.Shop.ChapterTitle);
 
-            try
-            {
-                WalkTogether(daughter, player, cancellation);
-                await _stairs.PlayAsync(daughter, cancellation);
+            WalkTogether(daughter, player, cancellationToken);
+            await _stairs.PlayAsync(daughter, cancellationToken);
 
-                WalkTogether(daughter, player, cancellation);
-                await _stairs.PlayAftermathAsync(cancellation);
-                await _shopEntrance.PlayAsync(cancellation);
-            }
-            catch (OperationCanceledException) when (cancellation.IsCancellationRequested)
-            {
-                // Сцена выгружена. VContainer записал бы это в консоль как ошибку.
-            }
+            WalkTogether(daughter, player, cancellationToken);
+            await _stairs.PlayAftermathAsync(cancellationToken);
+            await _shopEntrance.PlayAsync(cancellationToken);
+        }
+
+        // Мама одна выносит мусор. Реплика после скольжения звучит уже на ходу.
+        private async UniTask PlayDuskAsync(CancellationToken cancellationToken)
+        {
+            await _trash.StartAsync(cancellationToken);
+            await _slip.PlayAsync(cancellationToken);
+            await UniTask.WhenAll(
+                _slip.PlayAftermathAsync(cancellationToken),
+                _trash.ThrowAwayAsync(cancellationToken));
+            await _trash.ReturnHomeAsync(cancellationToken);
         }
 
         // Дочка идёт рядом, пока эпизод не займёт её другим движением.

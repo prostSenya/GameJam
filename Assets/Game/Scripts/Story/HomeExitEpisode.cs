@@ -32,18 +32,8 @@ namespace Game.Scripts.Story
             _stateMachine = stateMachine ?? throw new ArgumentNullException(nameof(stateMachine));
         }
 
-        /// <summary>Днём за дверью начинается улица.</summary>
+        /// <summary>Отпирает дверь и ждёт, пока мама её откроет. За дверью начинается улица.</summary>
         public async UniTask PlayAsync(CancellationToken cancellationToken)
-        {
-            await LeaveAsync(cancellationToken);
-
-            // Дальше экран закрывает чёрная заставка загрузки, поэтому затемнение можно снять.
-            _stateMachine.Enter<LoadSceneState, string>(SceneNames.Street);
-            _screenFade.SetBlack(false);
-        }
-
-        /// <summary>Отпирает дверь и ждёт, пока мама её откроет. Экран остаётся чёрным.</summary>
-        public async UniTask LeaveAsync(CancellationToken cancellationToken)
         {
             PlayerCharacter player = _playerProvider.Player;
 
@@ -56,6 +46,10 @@ namespace Game.Scripts.Story
             _hud.HideTask();
             _hud.HideChapter();
             await _screenFade.FadeOutAsync(FadeDuration, cancellationToken);
+
+            // Дальше экран закрывает чёрная заставка загрузки, поэтому затемнение можно снять.
+            _stateMachine.Enter<LoadSceneState, string>(SceneNames.Street);
+            _screenFade.SetBlack(false);
         }
     }
 }
