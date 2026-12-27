@@ -68,6 +68,13 @@ namespace Game.Scripts.Daughters
             _animator.SetInteger(PoseParameter, (int)pose);
         }
 
+        /// <summary>Прерывает движение и падает на месте. Встаёт, когда поза снова Standing.</summary>
+        public void Fall()
+        {
+            StopMovement();
+            SetPose(DaughterPose.Fallen);
+        }
+
         public void SetCarrying(bool isCarrying)
         {
             _animator.SetBool(CarryingParameter, isCarrying);

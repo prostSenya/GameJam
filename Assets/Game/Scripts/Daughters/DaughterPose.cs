@@ -5,5 +5,6 @@ namespace Game.Scripts.Daughters
     {
         Standing = 0,
         Sitting = 1,
+        Fallen = 2,
     }
 }

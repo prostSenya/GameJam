@@ -33,12 +33,12 @@ namespace Game.Scripts.UI
             _text.rectTransform.anchoredPosition = new Vector2(0f, isLight ? _lightTextOffset : _darkTextOffset);
             _text.text = text;
 
-            return SmoothTransition.RunAsync(_fadeDuration, SetAlpha, cancellationToken);
+            return SmoothTransition.RunAsync(_fadeDuration, SetAlpha, cancellationToken, isUnscaled: true);
         }
 
         public UniTask HideAsync(CancellationToken cancellationToken)
         {
-            return SmoothTransition.RunAsync(_fadeDuration, progress => SetAlpha(1f - progress), cancellationToken);
+            return SmoothTransition.RunAsync(_fadeDuration, progress => SetAlpha(1f - progress), cancellationToken, isUnscaled: true);
         }
 
         private void SetAlpha(float alpha)
