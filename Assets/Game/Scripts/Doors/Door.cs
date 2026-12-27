@@ -1,5 +1,8 @@
+using System;
+using Game.Scripts.Audio;
 using Game.Scripts.Interaction;
 using UnityEngine;
+using VContainer;
 
 namespace Game.Scripts.Doors
 {
@@ -14,12 +17,24 @@ namespace Game.Scripts.Doors
         [SerializeField, Min(0.01f)] private float _duration = 0.6f;
         [SerializeField] private bool _isLocked;
 
+        [Header("Звук")]
+        [SerializeField, Tooltip("Пока не указан, дверь открывается молча.")] private AudioAsset _openSound;
+        [SerializeField, Tooltip("Пока не указан, дверь закрывается молча.")] private AudioAsset _closeSound;
+        [SerializeField, Min(0f), Tooltip("Дальше этого расстояния звука не слышно, метры.")] private float _soundDistance = 12f;
+
+        private IAudioService _audioService;
         private float _progress;
 
         public bool IsOpen { get; private set; }
         public bool IsMoving => enabled;
         public bool CanInteract => !_isLocked;
         public string Prompt => IsOpen ? ClosePrompt : OpenPrompt;
+
+        [Inject]
+        public void Construct(IAudioService audioService)
+        {
+            _audioService = audioService ?? throw new ArgumentNullException(nameof(audioService));
+        }
 
         private void Awake()
         {
@@ -83,6 +98,15 @@ namespace Game.Scripts.Doors
 
             IsOpen = !IsOpen;
             SetMoving(true);
+            PlaySound(IsOpen ? _openSound : _closeSound);
+        }
+
+        private void PlaySound(AudioAsset sound)
+        {
+            if (sound != null)
+            {
+                _audioService.PlayOneShotAt(sound, _leafCollider.bounds.center, _soundDistance);
+            }
         }
 
         private void SetMoving(bool isMoving)

@@ -18,4 +18,4 @@ MonoBehaviour:
     _text: "\u041A\u043E\u043D\u0435\u0447\u043D\u043E \u0432\u0438\u0436\u0443.
       \u0412\u043E\u043D \u0442\u0432\u043E\u0438 \u043D\u043E\u0441\u043E\u0447\u043A\u0438
       \u0442\u043E\u0440\u0447\u0430\u0442."
-    _voice: {fileID: 0}
+    _voice: {fileID: 11400000, guid: cad3556aaf30dfe4ca6198e8e7da8011, type: 2}

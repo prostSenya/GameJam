@@ -1,10 +1,13 @@
+using System;
 using System.Collections.Generic;
 using System.Threading;
 using Cysharp.Threading.Tasks;
+using Game.Scripts.Audio;
 using Game.Scripts.Common;
 using Game.Scripts.Highlighting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using VContainer;
 
 namespace Game.Scripts.AppleCutting
 {
@@ -41,6 +44,11 @@ namespace Game.Scripts.AppleCutting
         [SerializeField, Min(0.01f)] private float _flightDuration = 0.6f;
         [SerializeField, Min(0f)] private float _flightHeight = 0.15f;
 
+        [Header("Звук")]
+        [SerializeField, Tooltip("Нож дошёл до конца линии. Пока не указан, разрез беззвучный.")] private AudioAsset _cutSound;
+        [SerializeField, Min(0f), Tooltip("Дальше этого расстояния звука не слышно, метры.")] private float _soundDistance = 6f;
+
+        private IAudioService _audioService;
         private int _filledSlots;
 
         public IReadOnlyList<Apple> Apples => _apples;
@@ -53,6 +61,12 @@ namespace Game.Scripts.AppleCutting
 
         public Transform View => _view;
         public Transform Bowl => _bowl;
+
+        [Inject]
+        public void Construct(IAudioService audioService)
+        {
+            _audioService = audioService ?? throw new ArgumentNullException(nameof(audioService));
+        }
 
         private void Awake()
         {
@@ -92,6 +106,7 @@ namespace Game.Scripts.AppleCutting
             {
                 _cutLines[i].gameObject.SetActive(true);
                 await WaitForCutAsync(view, _cutLines[i], cancellationToken);
+                PlayCutSound();
                 await SeparateAsync(apple, i, cancellationToken);
                 _cutLines[i].gameObject.SetActive(false);
             }
@@ -147,6 +162,14 @@ namespace Game.Scripts.AppleCutting
                 }
 
                 line.Show(stroke);
+            }
+        }
+
+        private void PlayCutSound()
+        {
+            if (_cutSound != null)
+            {
+                _audioService.PlayOneShotAt(_cutSound, transform.position, _soundDistance);
             }
         }
 

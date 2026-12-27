@@ -1,12 +1,13 @@
 using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
+using Game.Scripts.Audio;
+using Game.Scripts.Common;
 using Game.Scripts.Daughters;
 using Game.Scripts.Dialogues;
 using Game.Scripts.Infrastructure.StaticData;
 using Game.Scripts.Player;
 using Game.Scripts.UI;
-using UnityEngine;
 
 namespace Game.Scripts.AppleCutting
 {
@@ -18,11 +19,12 @@ namespace Game.Scripts.AppleCutting
         private readonly IDialogueService _dialogueService;
         private readonly IPlayerProvider _playerProvider;
         private readonly IGameHud _hud;
+        private readonly IObjectiveSounds _objectiveSounds;
         private readonly IExplanationOverlay _explanation;
 
         public AppleEpisode(AppleStage stage, Daughter daughter, IStaticDataService staticData,
             IDialogueService dialogueService, IPlayerProvider playerProvider, IGameHud hud,
-            IExplanationOverlay explanation)
+            IObjectiveSounds objectiveSounds, IExplanationOverlay explanation)
         {
             _stage = stage != null ? stage : throw new ArgumentNullException(nameof(stage));
             _daughter = daughter != null ? daughter : throw new ArgumentNullException(nameof(daughter));
@@ -30,6 +32,7 @@ namespace Game.Scripts.AppleCutting
             _dialogueService = dialogueService ?? throw new ArgumentNullException(nameof(dialogueService));
             _playerProvider = playerProvider ?? throw new ArgumentNullException(nameof(playerProvider));
             _hud = hud ?? throw new ArgumentNullException(nameof(hud));
+            _objectiveSounds = objectiveSounds ?? throw new ArgumentNullException(nameof(objectiveSounds));
             _explanation = explanation ?? throw new ArgumentNullException(nameof(explanation));
         }
 
@@ -43,12 +46,7 @@ namespace Game.Scripts.AppleCutting
             await CutApplesAsync(config, cancellationToken);
             await GiveBowlAsync(config, cancellationToken);
             await SitOnSofaAsync(config, cancellationToken);
-        }
-
-        private static void PutInto(Transform item, Transform parent)
-        {
-            item.SetParent(parent, false);
-            item.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
+            _objectiveSounds.PlayChapterCompleted();
         }
 
         // Дочка убегает на кухню первой. Мама может дойти и раньше неё, тогда разговор ждёт обеих.
@@ -87,34 +85,21 @@ namespace Game.Scripts.AppleCutting
                 _hud.ShowTask(config.CutTask);
                 await UniTask.WhenAll(
                     board.CutAsync(apple, player.Camera.Camera, cancellationToken),
-                    ExplainUntilAsync(config.CutExplanation, () => board.HasStartedCutting, cancellationToken));
+                    _explanation.ShowUntilAsync(config.CutExplanation, () => board.HasStartedCutting, cancellationToken));
 
                 player.SetCursor(PlayerCursor.Dot);
                 _hud.ShowTask(config.FillBowlTask);
                 await UniTask.WhenAll(
                     board.FillBowlAsync(apple, player.Camera.Camera, cancellationToken),
-                    ExplainUntilAsync(config.FillBowlExplanation, () => board.HasClickedSlices, cancellationToken));
+                    _explanation.ShowUntilAsync(config.FillBowlExplanation, () => board.HasClickedSlices, cancellationToken));
             }
 
             player.SetCursor(PlayerCursor.Locked);
 
             await player.Camera.ReturnAsync(cancellationToken);
-            PutInto(board.Bowl, player.CarryPoint);
+            player.Hands.Take(board.Bowl);
             player.SetCloseUp(false);
             player.SetControlEnabled(true);
-        }
-
-        // Действие доступно сразу. Пояснение уходит, как только игрок сделал то, о чём в нём сказано, и больше не появляется.
-        private async UniTask ExplainUntilAsync(string text, Func<bool> isDone, CancellationToken cancellationToken)
-        {
-            if (isDone())
-            {
-                return;
-            }
-
-            await _explanation.ShowAsync(text, ExplanationStyle.Light, cancellationToken);
-            await UniTask.WaitUntil(isDone, cancellationToken: cancellationToken);
-            await _explanation.HideAsync(cancellationToken);
         }
 
         private async UniTask GiveBowlAsync(AppleConfig config, CancellationToken cancellationToken)
@@ -123,7 +108,7 @@ namespace Game.Scripts.AppleCutting
             await _daughter.Interaction.WaitAsync(config.GiveBowlPrompt, cancellationToken);
             _hud.HideTask();
 
-            PutInto(_stage.Board.Bowl, _daughter.HandPoint);
+            _playerProvider.Player.Hands.PutInto(_daughter.HandPoint);
             _daughter.SetCarrying(true);
 
             await FaceMomAsync(cancellationToken);
@@ -139,7 +124,7 @@ namespace Game.Scripts.AppleCutting
 
             await _daughter.TurnToAsync(_stage.SofaSeat.forward, cancellationToken);
             _daughter.SetCarrying(false);
-            PutInto(_stage.Board.Bowl, _stage.SofaBowlPoint);
+            ItemMotion.PutInto(_stage.Board.Bowl, _stage.SofaBowlPoint);
             _daughter.SetPose(DaughterPose.Sitting);
             await _daughter.StepToAsync(_stage.SofaSeat.position, cancellationToken);
         }

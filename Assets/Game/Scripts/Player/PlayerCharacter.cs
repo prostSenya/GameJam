@@ -10,13 +10,13 @@ namespace Game.Scripts.Player
         [SerializeField] private PlayerInteractor _interactor;
         [SerializeField] private PlayerCamera _playerCamera;
         [SerializeField, Tooltip("Тело без головы, которое игрок видит, глядя вниз.")] private Renderer _visibleBody;
-        [SerializeField, Tooltip("Здесь висит предмет, который мама несёт в руках.")] private Transform _carryPoint;
+        [SerializeField] private PlayerHands _hands;
 
         public Vector3 Position => transform.position;
         public bool IsWalking => _movement.IsWalking;
         public float ReachDistance => _interactor.MaxDistance;
         public PlayerCamera Camera => _playerCamera;
-        public Transform CarryPoint => _carryPoint;
+        public PlayerHands Hands => _hands;
 
         /// <summary>Ходьба и взаимодействие с предметами. Обзор не меняется.</summary>
         public void SetControlEnabled(bool isEnabled)

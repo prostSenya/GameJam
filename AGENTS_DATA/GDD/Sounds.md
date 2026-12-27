@@ -1,0 +1,52 @@
+# Выбранные звуки
+
+[Обзор игры](GeneralGDD.md) · [Настроение](Mood.md) · [Мини-игры](MiniGames.md) · [Открытые вопросы](DesignQuestions.md#звук)
+
+Здесь только утверждённые записи. Готовые файлы лежат в `Assets/Game/Audio`, записи Mixkit — в подпапке `Mixkit`, в git их нет.
+
+| Звук | Запись | Лицензия | Файлы |
+|---|---|---|---|
+| Нарезание | [Cutting board zucchini 1](https://bigsoundbank.com/cutting-board-zucchini-1-s2068.html) | CC0 | `Cutting/Cutting_1`–`5` |
+| Глава закончена | [Achievement bell](https://assets.mixkit.co/active_storage/sfx/600/600-preview.mp3) | Mixkit | `Mixkit/Task_Complete` |
+| Шаги по снегу | [Footsteps in snow, kirrifant](https://kirrifant.itch.io/footsteps-in-snow) | CC0 | Файла пока нет |
+| Шаги в магазине | [Footsteps on tiles, Sadiquecat](https://freesound.org/people/Sadiquecat/sounds/707249/) | CC0 | Файла пока нет |
+| Разбитие яиц | [Egg crack, OpenWindow_2023_Group_14](https://freesound.org/people/OpenWindow_2023_Group_14/sounds/708312/) | CC BY 4.0 | Файла пока нет. Сделать громче, указать автора в титрах |
+| Наливание молока | [Water pouring into glass bowl 02, Rudmer_Rotteveel](https://freesound.org/people/Rudmer_Rotteveel/sounds/700353/) | CC0 | Файла пока нет |
+| Насыпание муки | [Pouring sugar, davahey](https://freesound.org/people/davahey/sounds/98794/) | CC0 | Файла пока нет |
+| Жарка блинов | [Frying eggs on hot pan](https://assets.mixkit.co/active_storage/sfx/121/121-preview.mp3) | Mixkit | `Mixkit/Pancake_Frying_Loop` |
+| Завывающий ветер | Все три: [вой в дымоходе](https://bigsoundbank.com/whistling-of-the-wind-2-s0155.html), [свист через окно](https://bigsoundbank.com/whistling-of-the-wind-1-s0147.html), [метель](https://assets.mixkit.co/active_storage/sfx/1153/1153-preview.mp3) | CC0, CC0, Mixkit | `Wind/Wind_Chimney_Loop`, `Wind/Wind_Window_Loop`, `Mixkit/Wind_Blizzard_Loop` |
+| Дверь | [Opening and closing light door](https://bigsoundbank.com/opening-and-closing-light-door-s0377.html) | CC0 | `Door/Door_Open_1`–`3`, `Door/Door_Close_1`–`3` |
+| Шкаф | [Cupboard](https://bigsoundbank.com/cupboard-s0046.html) | CC0 | `Wardrobe/Wardrobe_Open_1`–`2`, `Wardrobe/Wardrobe_Close_1`–`2` |
+
+Все записи, у которых указан файл, подключены к игре.
+
+**Громкость.** Все записи, кроме ветра, приведены к одному уровню: −24 LUFS. Новые записи приводим к нему же. Жарка блинов в игре звучит на 40% тише, чтобы не заглушать маму.
+
+**Ветер.** Дома одновременно и тихо звучат вой в дымоходе и свист через окно. На улице звучит метель.
+
+[Лицензия Mixkit](https://mixkit.co/license/) разрешает использовать звуки в игре без указания автора, но запрещает раздавать сами файлы. Поэтому `.wav` из этой папки исключены из git, а на другой компьютер их нужно переносить вручную.
+
+## Голос мамы
+
+Записи [вступления](Dialogues.md#0-вступление) и эпизодов [«Прятки»](Dialogues.md#1-прятки), [«Яблоко»](Dialogues.md#2-яблоко) и [«Блины»](Dialogues.md#3-блины) лежат в `Voice/Mom`.
+
+| Реплика | Файл |
+|---|---|
+| Так… И куда же моя дочка подевалась? | `00_04_Mom_WhereAreYou` |
+| Конечно вижу. Вон твои носочки торчат. | `00_A01_Mom_Socks` |
+| Странно… Только что здесь была какая-то маленькая девочка… | `00_B01_Mom_LittleGirl` |
+| Ой! Ну и напугала же ты меня! | `00_B03_Mom_Scared` |
+| Давай. Только один раз, а то нам ещё блинчики готовить. | `00_06_Mom_OneRound` |
+| Раз, два, три, четыре, пять… | `01_01_Mom_Counting` |
+| Иду искать! | `01_02_Mom_HereICome` |
+| Так… Где бы я спряталась? | `01_03_Mom_Think` |
+| Ладно, пойду в другой комнате посмотрю. | `01_04_Mom_PlayAlong` |
+| Тут её нет. | `01_05_Mom_EmptySpot` |
+| По хихиканью. | `01_06_Mom_Giggle` |
+| Беги, беги. Я за тобой. | `01_07_Mom_FollowYou` |
+| Будут. До полуночи напечём, обещаю. | `02_01_Mom_Promise` |
+| Можно. Только миску мне верни. | `02_02_Mom_ReturnBowl` |
+| Первый блин я тебе даже показывать не буду. | `03_01_Mom_FirstPancake` |
+| Рано ещё. Пусть подрумянится. | `03_02_Mom_TooSoon` |
+| Пора уже. | `03_03_Mom_TimeToFlip` |
+| Ой, сейчас сгорит! | `03_04_Mom_AboutToBurn` |

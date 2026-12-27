@@ -19,6 +19,12 @@ namespace Game.Scripts.Highlighting
         {
             CameraType cameraType = renderingData.cameraData.cameraType;
 
+            // Камера предмета в руках рисует поверх готового кадра, подсвеченных предметов она не видит.
+            if (renderingData.cameraData.renderType == CameraRenderType.Overlay)
+            {
+                return;
+            }
+
             if (_material == null || !Highlight.IsAnyActive
                 || cameraType != CameraType.Game && cameraType != CameraType.SceneView)
             {

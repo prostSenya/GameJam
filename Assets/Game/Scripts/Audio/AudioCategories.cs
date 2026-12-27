@@ -4,5 +4,6 @@ namespace Game.Scripts.Audio
     {
         SFX,
         Music,
+        Voice,
     }
 }

@@ -1,6 +1,8 @@
 using Game.Scripts.AppleCutting;
+using Game.Scripts.Audio;
 using Game.Scripts.Dialogues;
 using Game.Scripts.HideAndSeek;
+using Game.Scripts.Pancakes;
 using Game.Scripts.Tutorial;
 
 namespace Game.Scripts.Infrastructure.StaticData
@@ -12,7 +14,9 @@ namespace Game.Scripts.Infrastructure.StaticData
         DialogueConfig Dialogue { get; }
         HideAndSeekConfig HideAndSeek { get; }
         AppleConfig Apple { get; }
+        PancakeConfig Pancake { get; }
         TutorialConfig Tutorial { get; }
+        ObjectiveSoundConfig ObjectiveSounds { get; }
 
         void Load();
     }

@@ -1,6 +1,7 @@
 using Game.Scripts.AppleCutting;
 using Game.Scripts.Daughters;
 using Game.Scripts.HideAndSeek;
+using Game.Scripts.Pancakes;
 using Game.Scripts.Story;
 using Game.Scripts.Tutorial;
 using UnityEngine;
@@ -15,6 +16,7 @@ namespace Game.Scripts.Infrastructure.DI
         [SerializeField] private TutorialStage _tutorialStage;
         [SerializeField] private HideAndSeekStage _hideAndSeekStage;
         [SerializeField] private AppleStage _appleStage;
+        [SerializeField] private PancakeStage _pancakeStage;
 
         protected override void Configure(IContainerBuilder builder)
         {
@@ -25,9 +27,12 @@ namespace Game.Scripts.Infrastructure.DI
             builder.RegisterComponent(_tutorialStage);
             builder.RegisterComponent(_hideAndSeekStage);
             builder.RegisterComponent(_appleStage);
+            builder.RegisterComponent(_pancakeStage);
             builder.Register<TutorialEpisode>(Lifetime.Singleton);
             builder.Register<HideAndSeekEpisode>(Lifetime.Singleton);
             builder.Register<AppleEpisode>(Lifetime.Singleton);
+            builder.Register<PancakeFrying>(Lifetime.Singleton);
+            builder.Register<PancakeEpisode>(Lifetime.Singleton);
             builder.RegisterEntryPoint<HomeStory>();
         }
     }
