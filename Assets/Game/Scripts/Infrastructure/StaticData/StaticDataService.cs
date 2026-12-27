@@ -1,6 +1,7 @@
 using System;
 using Game.Scripts.AppleCutting;
 using Game.Scripts.Audio;
+using Game.Scripts.ClawGame;
 using Game.Scripts.Daughters;
 using Game.Scripts.Dialogues;
 using Game.Scripts.HideAndSeek;
@@ -24,6 +25,7 @@ namespace Game.Scripts.Infrastructure.StaticData
         private const string TutorialPath = "StaticData/TutorialConfig";
         private const string StairsPath = "StaticData/StairsConfig";
         private const string ShopPath = "StaticData/ShopConfig";
+        private const string ClawGamePath = "StaticData/ClawGameConfig";
         private const string ObjectiveSoundsPath = "StaticData/ObjectiveSoundConfig";
 
         private readonly IAssetProvider _assetProvider;
@@ -38,6 +40,7 @@ namespace Game.Scripts.Infrastructure.StaticData
         public TutorialConfig Tutorial { get; private set; }
         public StairsConfig Stairs { get; private set; }
         public ShopConfig Shop { get; private set; }
+        public ClawGameConfig ClawGame { get; private set; }
         public ObjectiveSoundConfig ObjectiveSounds { get; private set; }
 
         public StaticDataService(IAssetProvider assetProvider)
@@ -57,6 +60,7 @@ namespace Game.Scripts.Infrastructure.StaticData
             Tutorial = _assetProvider.Load<TutorialConfig>(TutorialPath);
             Stairs = _assetProvider.Load<StairsConfig>(StairsPath);
             Shop = _assetProvider.Load<ShopConfig>(ShopPath);
+            ClawGame = _assetProvider.Load<ClawGameConfig>(ClawGamePath);
             ObjectiveSounds = _assetProvider.Load<ObjectiveSoundConfig>(ObjectiveSoundsPath);
         }
     }

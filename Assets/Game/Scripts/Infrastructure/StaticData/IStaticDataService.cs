@@ -1,5 +1,6 @@
 using Game.Scripts.AppleCutting;
 using Game.Scripts.Audio;
+using Game.Scripts.ClawGame;
 using Game.Scripts.Daughters;
 using Game.Scripts.Dialogues;
 using Game.Scripts.HideAndSeek;
@@ -22,6 +23,7 @@ namespace Game.Scripts.Infrastructure.StaticData
         TutorialConfig Tutorial { get; }
         StairsConfig Stairs { get; }
         ShopConfig Shop { get; }
+        ClawGameConfig ClawGame { get; }
         ObjectiveSoundConfig ObjectiveSounds { get; }
 
         void Load();

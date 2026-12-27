@@ -17,8 +17,9 @@
 | Завывающий ветер | Все три: [вой в дымоходе](https://bigsoundbank.com/whistling-of-the-wind-2-s0155.html), [свист через окно](https://bigsoundbank.com/whistling-of-the-wind-1-s0147.html), [метель](https://assets.mixkit.co/active_storage/sfx/1153/1153-preview.mp3) | CC0, CC0, Mixkit | `Wind/Wind_Chimney_Loop`, `Wind/Wind_Window_Loop`, `Mixkit/Wind_Blizzard_Loop` |
 | Дверь | [Opening and closing light door](https://bigsoundbank.com/opening-and-closing-light-door-s0377.html) | CC0 | `Door/Door_Open_1`–`3`, `Door/Door_Close_1`–`3` |
 | Шкаф | [Cupboard](https://bigsoundbank.com/cupboard-s0046.html) | CC0 | `Wardrobe/Wardrobe_Open_1`–`2`, `Wardrobe/Wardrobe_Close_1`–`2` |
+| Автомат с игрушками | `Claw_Machine_Free`, ithappy | Unity Asset Store | `ClawMachine/`, записи в `ithappy/Claw_Machine_Free/SFX` |
 
-Все записи, у которых указан файл, подключены к игре, кроме четырёх реплик у автомата с игрушками из эпизода 4: их диалогов в игре пока нет.
+Все записи, у которых указан файл, подключены к игре.
 
 **Громкость.** Все записи, кроме ветра, приведены к одному уровню: −24 LUFS. Новые записи приводим к нему же. Жарка блинов в игре звучит на 40% тише, чтобы не заглушать маму.
 

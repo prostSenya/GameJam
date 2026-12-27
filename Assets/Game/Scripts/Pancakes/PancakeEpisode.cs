@@ -44,6 +44,7 @@ namespace Game.Scripts.Pancakes
 
             await MixDoughAsync(config, cancellationToken);
             await FryAsync(config, cancellationToken);
+            await ReadNoteAsync(config, cancellationToken);
             await UniTask.WhenAll(
                 SendDaughterToDoorAsync(cancellationToken),
                 GoToDoorAsync(config, cancellationToken));
@@ -92,6 +93,30 @@ namespace Game.Scripts.Pancakes
             await _frying.PlayAsync(player.Camera.Camera, cancellationToken);
         }
 
+        // Мама читает записку на столе. Пока листок у неё перед глазами, она стоит на месте.
+        private async UniTask ReadNoteAsync(PancakeConfig config, CancellationToken cancellationToken)
+        {
+            PlayerCharacter player = _playerProvider.Player;
+            KitchenNote note = _stage.Note;
+
+            await LeaveCloseUpAsync(cancellationToken);
+            _hud.ShowTask(config.NoteTask, note.MarkerPoint);
+            await note.Interaction.WaitAsync(config.ReadNotePrompt, cancellationToken);
+            _hud.HideTaskTarget();
+
+            player.SetMovementEnabled(false);
+            player.SetLookEnabled(false);
+            await note.BringToAsync(player.Camera.Camera.transform, cancellationToken);
+
+            player.SetFocus(note.Interaction);
+            await note.Interaction.WaitAsync(config.PutNotePrompt, cancellationToken);
+            player.SetFocus(null);
+
+            await note.PutBackAsync(cancellationToken);
+            player.SetLookEnabled(true);
+            player.SetMovementEnabled(true);
+        }
+
         private async UniTask SendDaughterToDoorAsync(CancellationToken cancellationToken)
         {
             _daughter.SetPose(DaughterPose.Standing);
@@ -102,7 +127,6 @@ namespace Game.Scripts.Pancakes
 
         private async UniTask GoToDoorAsync(PancakeConfig config, CancellationToken cancellationToken)
         {
-            await LeaveCloseUpAsync(cancellationToken);
             _hud.ShowTask(config.OrderTask, _stage.EntranceMarkerPoint);
             await _stage.EntranceZone.WaitForPlayerAsync(cancellationToken);
             _hud.HideTaskTarget();
