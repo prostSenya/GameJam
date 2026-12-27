@@ -4,6 +4,7 @@ using Game.Scripts.Audio;
 using Game.Scripts.ClawGame;
 using Game.Scripts.Daughters;
 using Game.Scripts.Dialogues;
+using Game.Scripts.Evening;
 using Game.Scripts.HideAndSeek;
 using Game.Scripts.Infrastructure.AssetManagement;
 using Game.Scripts.Pancakes;
@@ -26,6 +27,7 @@ namespace Game.Scripts.Infrastructure.StaticData
         private const string StairsPath = "StaticData/StairsConfig";
         private const string ShopPath = "StaticData/ShopConfig";
         private const string ClawGamePath = "StaticData/ClawGameConfig";
+        private const string EveningPath = "StaticData/EveningConfig";
         private const string ObjectiveSoundsPath = "StaticData/ObjectiveSoundConfig";
 
         private readonly IAssetProvider _assetProvider;
@@ -41,6 +43,7 @@ namespace Game.Scripts.Infrastructure.StaticData
         public StairsConfig Stairs { get; private set; }
         public ShopConfig Shop { get; private set; }
         public ClawGameConfig ClawGame { get; private set; }
+        public EveningConfig Evening { get; private set; }
         public ObjectiveSoundConfig ObjectiveSounds { get; private set; }
 
         public StaticDataService(IAssetProvider assetProvider)
@@ -61,6 +64,7 @@ namespace Game.Scripts.Infrastructure.StaticData
             Stairs = _assetProvider.Load<StairsConfig>(StairsPath);
             Shop = _assetProvider.Load<ShopConfig>(ShopPath);
             ClawGame = _assetProvider.Load<ClawGameConfig>(ClawGamePath);
+            Evening = _assetProvider.Load<EveningConfig>(EveningPath);
             ObjectiveSounds = _assetProvider.Load<ObjectiveSoundConfig>(ObjectiveSoundsPath);
         }
     }

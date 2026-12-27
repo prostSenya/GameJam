@@ -10,7 +10,7 @@ using UnityEngine;
 
 namespace Game.Scripts.Pancakes
 {
-    /// <summary>Правила жарки: первый блин комом, затем нужное число удачных.</summary>
+    /// <summary>Правила жарки: в первый раз блин комом с пояснениями, затем нужное число удачных.</summary>
     public class PancakeFrying
     {
         private readonly FryingPan _pan;
@@ -33,12 +33,15 @@ namespace Game.Scripts.Pancakes
             _explanation = explanation ?? throw new ArgumentNullException(nameof(explanation));
         }
 
-        public async UniTask PlayAsync(Camera view, CancellationToken cancellationToken)
+        public async UniTask PlayAsync(Camera view, bool isFirstTime, CancellationToken cancellationToken)
         {
             PancakeConfig config = _staticData.Pancake;
             int goodPancakes = 0;
 
-            await FryFirstAsync(config, view, cancellationToken);
+            if (isFirstTime)
+            {
+                await FryFirstAsync(config, view, cancellationToken);
+            }
 
             while (goodPancakes < config.GoodPancakes)
             {

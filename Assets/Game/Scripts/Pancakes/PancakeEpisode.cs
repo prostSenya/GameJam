@@ -42,8 +42,9 @@ namespace Game.Scripts.Pancakes
 
             _hud.ShowChapter(config.ChapterTitle);
 
-            await MixDoughAsync(config, cancellationToken);
-            await FryAsync(config, cancellationToken);
+            await MixDoughAsync(config, true, cancellationToken);
+            await FryAsync(config, true, cancellationToken);
+            await LeaveCloseUpAsync(cancellationToken);
             await ReadNoteAsync(config, cancellationToken);
             await UniTask.WhenAll(
                 SendDaughterToDoorAsync(cancellationToken),
@@ -51,7 +52,21 @@ namespace Game.Scripts.Pancakes
             _objectiveSounds.PlayChapterCompleted();
         }
 
-        private async UniTask MixDoughAsync(PancakeConfig config, CancellationToken cancellationToken)
+        /// <summary>Те же блины, но мама уже знает, как их печь: без пояснений и без первого блина комом.</summary>
+        public async UniTask CookAgainAsync(CancellationToken cancellationToken)
+        {
+            PancakeConfig config = _staticData.Pancake;
+
+            _hud.ShowChapter(config.ChapterTitle);
+
+            await MixDoughAsync(config, false, cancellationToken);
+            await FryAsync(config, false, cancellationToken);
+            await LeaveCloseUpAsync(cancellationToken);
+            _hud.HideTask();
+            _objectiveSounds.PlayChapterCompleted();
+        }
+
+        private async UniTask MixDoughAsync(PancakeConfig config, bool isFirstTime, CancellationToken cancellationToken)
         {
             PlayerCharacter player = _playerProvider.Player;
             Camera view = player.Camera.Camera;
@@ -67,19 +82,21 @@ namespace Game.Scripts.Pancakes
             player.SetCursor(PlayerCursor.Dot);
             await UniTask.WhenAll(
                 table.AddIngredientsAsync(view, cancellationToken),
-                _explanation.ShowUntilAsync(config.IngredientsExplanation, () => table.HasAddedIngredient, cancellationToken));
+                _explanation.ShowUntilAsync(config.IngredientsExplanation, () => !isFirstTime || table.HasAddedIngredient,
+                    cancellationToken));
 
             // Вместо курсора за мышью следует венчик.
             player.SetCursor(PlayerCursor.HiddenPointer);
             await UniTask.WhenAll(
                 table.StirAsync(config.StirTurns, view, cancellationToken),
-                _explanation.ShowUntilAsync(config.StirExplanation, () => table.HasStartedStirring, cancellationToken));
+                _explanation.ShowUntilAsync(config.StirExplanation, () => !isFirstTime || table.HasStartedStirring,
+                    cancellationToken));
 
             await LeaveCloseUpAsync(cancellationToken);
             player.Hands.Take(table.Bowl);
         }
 
-        private async UniTask FryAsync(PancakeConfig config, CancellationToken cancellationToken)
+        private async UniTask FryAsync(PancakeConfig config, bool isFirstTime, CancellationToken cancellationToken)
         {
             PlayerCharacter player = _playerProvider.Player;
             FryingPan pan = _stage.Pan;
@@ -90,7 +107,7 @@ namespace Game.Scripts.Pancakes
             player.Hands.PutInto(pan.BowlPoint);
             await EnterCloseUpAsync(pan.View, cancellationToken);
             player.SetCursor(PlayerCursor.Dot);
-            await _frying.PlayAsync(player.Camera.Camera, cancellationToken);
+            await _frying.PlayAsync(player.Camera.Camera, isFirstTime, cancellationToken);
         }
 
         // Мама читает записку на столе. Пока листок у неё перед глазами, она стоит на месте.
@@ -99,7 +116,6 @@ namespace Game.Scripts.Pancakes
             PlayerCharacter player = _playerProvider.Player;
             KitchenNote note = _stage.Note;
 
-            await LeaveCloseUpAsync(cancellationToken);
             _hud.ShowTask(config.NoteTask, note.MarkerPoint);
             await note.Interaction.WaitAsync(config.ReadNotePrompt, cancellationToken);
             _hud.HideTaskTarget();

@@ -8,5 +8,6 @@ namespace Game.Scripts.Infrastructure.SaveLoad
     {
         public HidingPlace DaughterFoundAt;
         public bool IsTrickAnswered;
+        public bool IsRabbitWon;
     }
 }

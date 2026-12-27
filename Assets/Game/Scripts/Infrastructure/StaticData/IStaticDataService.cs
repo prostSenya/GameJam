@@ -3,6 +3,7 @@ using Game.Scripts.Audio;
 using Game.Scripts.ClawGame;
 using Game.Scripts.Daughters;
 using Game.Scripts.Dialogues;
+using Game.Scripts.Evening;
 using Game.Scripts.HideAndSeek;
 using Game.Scripts.Pancakes;
 using Game.Scripts.Shop;
@@ -24,6 +25,7 @@ namespace Game.Scripts.Infrastructure.StaticData
         StairsConfig Stairs { get; }
         ShopConfig Shop { get; }
         ClawGameConfig ClawGame { get; }
+        EveningConfig Evening { get; }
         ObjectiveSoundConfig ObjectiveSounds { get; }
 
         void Load();

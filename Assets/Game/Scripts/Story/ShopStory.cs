@@ -3,6 +3,7 @@ using System.Threading;
 using Cysharp.Threading.Tasks;
 using Game.Scripts.ClawGame;
 using Game.Scripts.Daughters;
+using Game.Scripts.Evening;
 using Game.Scripts.Infrastructure.StaticData;
 using Game.Scripts.Player;
 using Game.Scripts.Shop;
@@ -17,16 +18,19 @@ namespace Game.Scripts.Story
         private readonly DaughterFactory _daughterFactory;
         private readonly OrderEpisode _order;
         private readonly ClawGameEpisode _clawGame;
+        private readonly ReturnHomeEpisode _returnHome;
         private readonly IStaticDataService _staticData;
         private readonly IPlayerProvider _playerProvider;
         private readonly IGameHud _hud;
 
         public ShopStory(DaughterFactory daughterFactory, OrderEpisode order, ClawGameEpisode clawGame,
-            IStaticDataService staticData, IPlayerProvider playerProvider, IGameHud hud)
+            ReturnHomeEpisode returnHome, IStaticDataService staticData, IPlayerProvider playerProvider,
+            IGameHud hud)
         {
             _daughterFactory = daughterFactory ?? throw new ArgumentNullException(nameof(daughterFactory));
             _order = order ?? throw new ArgumentNullException(nameof(order));
             _clawGame = clawGame ?? throw new ArgumentNullException(nameof(clawGame));
+            _returnHome = returnHome ?? throw new ArgumentNullException(nameof(returnHome));
             _staticData = staticData ?? throw new ArgumentNullException(nameof(staticData));
             _playerProvider = playerProvider ?? throw new ArgumentNullException(nameof(playerProvider));
             _hud = hud ?? throw new ArgumentNullException(nameof(hud));
@@ -56,6 +60,7 @@ namespace Game.Scripts.Story
         {
             await _order.PlayAsync(cancellationToken);
             await _clawGame.PlayAsync(daughter, cancellationToken);
+            await _returnHome.PlayAsync(cancellationToken);
         }
     }
 }

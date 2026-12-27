@@ -1,5 +1,6 @@
 using Game.Scripts.ClawGame;
 using Game.Scripts.Daughters;
+using Game.Scripts.Evening;
 using Game.Scripts.Shop;
 using Game.Scripts.Story;
 using UnityEngine;
@@ -23,6 +24,7 @@ namespace Game.Scripts.Infrastructure.DI
             builder.Register<DaughterFactory>(Lifetime.Singleton);
             builder.Register<OrderEpisode>(Lifetime.Singleton);
             builder.Register<ClawGameEpisode>(Lifetime.Singleton);
+            builder.Register<ReturnHomeEpisode>(Lifetime.Singleton);
             builder.RegisterEntryPoint<ShopStory>();
         }
     }
