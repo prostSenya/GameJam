@@ -27,6 +27,11 @@ namespace Game.Scripts.Dialogues
             _playerProvider = playerProvider ?? throw new ArgumentNullException(nameof(playerProvider));
         }
 
+        public UniTask WaitForSilenceAsync(CancellationToken cancellationToken)
+        {
+            return UniTask.WaitWhile(() => IsPlaying, cancellationToken: cancellationToken);
+        }
+
         public UniTask PlayAsync(DialogueAsset dialogue, CancellationToken cancellationToken)
         {
             return PlayAsync(dialogue, null, cancellationToken);

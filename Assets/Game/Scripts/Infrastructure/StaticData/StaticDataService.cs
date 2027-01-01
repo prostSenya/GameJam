@@ -1,13 +1,16 @@
 using System;
 using Game.Scripts.AppleCutting;
 using Game.Scripts.Audio;
+using Game.Scripts.Chocolate;
 using Game.Scripts.ClawGame;
 using Game.Scripts.Daughters;
 using Game.Scripts.Dialogues;
 using Game.Scripts.Evening;
+using Game.Scripts.Finale;
 using Game.Scripts.HideAndSeek;
 using Game.Scripts.Infrastructure.AssetManagement;
 using Game.Scripts.Pancakes;
+using Game.Scripts.RabbitPaw;
 using Game.Scripts.Shop;
 using Game.Scripts.Stairs;
 using Game.Scripts.Tutorial;
@@ -28,6 +31,9 @@ namespace Game.Scripts.Infrastructure.StaticData
         private const string ShopPath = "StaticData/ShopConfig";
         private const string ClawGamePath = "StaticData/ClawGameConfig";
         private const string EveningPath = "StaticData/EveningConfig";
+        private const string RabbitPawPath = "StaticData/RabbitPawConfig";
+        private const string ChocolatePath = "StaticData/ChocolateConfig";
+        private const string FinalePath = "StaticData/FinaleConfig";
         private const string ObjectiveSoundsPath = "StaticData/ObjectiveSoundConfig";
 
         private readonly IAssetProvider _assetProvider;
@@ -44,6 +50,9 @@ namespace Game.Scripts.Infrastructure.StaticData
         public ShopConfig Shop { get; private set; }
         public ClawGameConfig ClawGame { get; private set; }
         public EveningConfig Evening { get; private set; }
+        public RabbitPawConfig RabbitPaw { get; private set; }
+        public ChocolateConfig Chocolate { get; private set; }
+        public FinaleConfig Finale { get; private set; }
         public ObjectiveSoundConfig ObjectiveSounds { get; private set; }
 
         public StaticDataService(IAssetProvider assetProvider)
@@ -65,6 +74,9 @@ namespace Game.Scripts.Infrastructure.StaticData
             Shop = _assetProvider.Load<ShopConfig>(ShopPath);
             ClawGame = _assetProvider.Load<ClawGameConfig>(ClawGamePath);
             Evening = _assetProvider.Load<EveningConfig>(EveningPath);
+            RabbitPaw = _assetProvider.Load<RabbitPawConfig>(RabbitPawPath);
+            Chocolate = _assetProvider.Load<ChocolateConfig>(ChocolatePath);
+            Finale = _assetProvider.Load<FinaleConfig>(FinalePath);
             ObjectiveSounds = _assetProvider.Load<ObjectiveSoundConfig>(ObjectiveSoundsPath);
         }
     }

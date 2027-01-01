@@ -15,6 +15,7 @@ namespace Game.Scripts.Audio
 
         private AudioSource _musicSource;
         private AudioAsset _currentMusicAsset;
+        private bool _isMuted;
         
         public AudioService(IAudioVolumes volumes)
         {
@@ -89,9 +90,15 @@ namespace Game.Scripts.Audio
             _sources.Add((source, asset));
         }
 
+        public void SetMuted(bool isMuted)
+        {
+            _isMuted = isMuted;
+            ApplyVolumes();
+        }
+
         private void ApplyVolumes()
         {
-            AudioListener.volume = _volumes.GetGain(VolumeChannel.Master);
+            AudioListener.volume = _isMuted ? 0f : _volumes.GetGain(VolumeChannel.Master);
 
             foreach ((AudioSource source, AudioAsset asset) in _sources)
             {

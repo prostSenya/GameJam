@@ -8,6 +8,9 @@ namespace Game.Scripts.Dialogues
     {
         bool IsPlaying { get; }
 
+        /// <summary>Ждёт, пока закончится текущая реплика. После этого можно сразу начинать следующую.</summary>
+        UniTask WaitForSilenceAsync(CancellationToken cancellationToken);
+
         UniTask PlayAsync(DialogueAsset dialogue, CancellationToken cancellationToken);
 
         /// <summary>Голос звучит из точки сцены, например из-за двери.</summary>

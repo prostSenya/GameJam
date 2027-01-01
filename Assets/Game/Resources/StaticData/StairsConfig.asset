@@ -24,3 +24,22 @@ MonoBehaviour:
     \u043A\u0440\u0443\u0433 \u0441\u0442\u0430\u043D\u0435\u0442 \u0437\u0435\u043B\u0451\u043D\u044B\u043C,
     \u0447\u0442\u043E\u0431\u044B \u0435\u0451 \u043F\u043E\u0439\u043C\u0430\u0442\u044C"
   _caughtDialogue: {fileID: 11400000, guid: c59c97fd04bcccc4c9d3b33b8c3099bc, type: 2}
+  _holdHint: "\u041F\u0440\u043E\u0431\u0435\u043B \u2014 \u0443\u0434\u0435\u0440\u0436\u0430\u0442\u044C\u0441\u044F"
+  _holdDuration: 1.2
+  _slipRoll: 8
+  _slipDrop: 0.06
+  _recoverDuration: 0.5
+  _grabRoll: 15
+  _grabDrop: 0.25
+  _grabDuration: 0.25
+  _bagDrop: 0.2
+  _bagHitSound: {fileID: 0}
+  _slipDialogue: {fileID: 11400000, guid: c5306fc87bf730540971269d68230e78, type: 2}
+  _fallRoll: 55
+  _fallDrop: 0.95
+  _fallDuration: 0.45
+  _fallHitSound: {fileID: 0}
+  _fallSilenceDuration: 2.5
+  _wakeUpDuration: 1.5
+  _riseDuration: 2.5
+  _fallDialogue: {fileID: 11400000, guid: 1cd7d2ca8c76cf0478bf9b1cf7fcd239, type: 2}

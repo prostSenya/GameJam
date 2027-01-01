@@ -53,9 +53,36 @@ namespace Game.Scripts.Player
                 Quaternion.Slerp(startRotation, Quaternion.identity, progress)), cancellationToken);
         }
 
+        /// <summary>Рывком опускает предмет в руках и возвращает его обратно.</summary>
+        public UniTask JerkAsync(float drop, float duration, CancellationToken cancellationToken)
+        {
+            Transform item = _item;
+            Vector3 startPosition = item.localPosition;
+
+            return SmoothTransition.RunAsync(duration,
+                progress => item.localPosition = startPosition + Vector3.down * (Mathf.Sin(progress * Mathf.PI) * drop),
+                cancellationToken);
+        }
+
         /// <summary>Сразу перекладывает предмет из рук в точку parent.</summary>
         public void PutInto(Transform parent)
         {
+            ItemMotion.PutInto(Detach(), parent);
+        }
+
+        /// <summary>Отпускает предмет. Он остаётся в воздухе там, где был.</summary>
+        public Transform Release()
+        {
+            Transform item = Detach();
+            item.SetParent(null, true);
+
+            return item;
+        }
+
+        private Transform Detach()
+        {
+            Transform item = _item;
+
             foreach ((GameObject part, int layer) in _worldLayers)
             {
                 part.layer = layer;
@@ -63,8 +90,9 @@ namespace Game.Scripts.Player
 
             _worldLayers.Clear();
             SetItemVisible(false);
-            ItemMotion.PutInto(_item, parent);
             _item = null;
+
+            return item;
         }
 
         private void Hold(Transform item)

@@ -16,7 +16,7 @@ MonoBehaviour:
   _lines:
   - _speaker: 0
     _text: "\u042F \u043C\u0443\u0441\u043E\u0440 \u0432\u044B\u043D\u0435\u0441\u0443."
-    _voice: {fileID: 0}
+    _voice: {fileID: 11400000, guid: 407f1ff2468a81f4a8873ad94827a643, type: 2}
   - _speaker: 1
     _text: "\u0410 \u043C\u044B \u0441 \u0437\u0430\u0439\u0446\u0435\u043C \u0434\u043E\u043C\u0430!"
-    _voice: {fileID: 0}
+    _voice: {fileID: 11400000, guid: 2622a72f984d30c4886da299b0716bea, type: 2}

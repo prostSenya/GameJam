@@ -10,6 +10,8 @@ namespace Game.Scripts.Lighting
         [SerializeField, ColorUsage(false, true)] private Color _ambientColor = Color.gray;
         [SerializeField, Range(0f, 1f)] private float _reflectionIntensity = 1f;
 
+        [SerializeField, Tooltip("Используется только на улице: дома тумана нет.")] private Color _fogColor = Color.gray;
+
         [Header("Предметы")]
         [SerializeField] private bool _hasFestiveDecor = true;
         [SerializeField, Tooltip("Светятся ли лампочки, свечи и камин.")] private bool _isGlowOn = true;
@@ -21,6 +23,7 @@ namespace Game.Scripts.Lighting
         public Material Skybox => _skybox;
         public Color AmbientColor => _ambientColor;
         public float ReflectionIntensity => _reflectionIntensity;
+        public Color FogColor => _fogColor;
         public bool HasFestiveDecor => _hasFestiveDecor;
         public bool IsGlowOn => _isGlowOn;
         public Texture2D[] Lightmaps => _lightmaps;

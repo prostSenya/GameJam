@@ -17,6 +17,12 @@ namespace Game.Scripts.AppleCutting
 
         public CutStrokeState State { get; private set; }
 
+        /// <summary>Движение начато с того конца линии, где положение вдоль неё больше нуля.</summary>
+        public bool IsFromPositiveEnd => _direction < 0f;
+
+        /// <summary>Самая дальняя точка вдоль линии, до которой дошло движение.</summary>
+        public float ReachedPosition => _reached * _direction;
+
         /// <param name="halfLength">Половина длины линии.</param>
         /// <param name="startZone">На каком расстоянии от конца линии можно начать разрез.</param>
         /// <param name="tolerance">Допустимое отклонение от линии.</param>

@@ -2,9 +2,12 @@ using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using Game.Scripts.AppleCutting;
+using Game.Scripts.Chocolate;
 using Game.Scripts.Evening;
+using Game.Scripts.Finale;
 using Game.Scripts.HideAndSeek;
 using Game.Scripts.Pancakes;
+using Game.Scripts.RabbitPaw;
 using Game.Scripts.Tutorial;
 using Game.Scripts.UI;
 using VContainer.Unity;
@@ -18,14 +21,18 @@ namespace Game.Scripts.Story
         private readonly HideAndSeekEpisode _hideAndSeek;
         private readonly AppleEpisode _apple;
         private readonly PancakeEpisode _pancakes;
-        private readonly HomeExitEpisode _exit;
+        private readonly StreetExitEpisode _exit;
         private readonly EveningEpisode _evening;
+        private readonly RabbitPawEpisode _rabbitPaw;
+        private readonly FarewellEpisode _farewell;
+        private readonly FinaleEpisode _finale;
+        private readonly CreditsEpisode _credits;
         private readonly StoryProgress _progress;
         private readonly IScreenFade _screenFade;
 
         public HomeStory(TutorialEpisode tutorial, HideAndSeekEpisode hideAndSeek, AppleEpisode apple,
-            PancakeEpisode pancakes, HomeExitEpisode exit, EveningEpisode evening, StoryProgress progress,
-            IScreenFade screenFade)
+            PancakeEpisode pancakes, StreetExitEpisode exit, EveningEpisode evening, RabbitPawEpisode rabbitPaw,
+            FarewellEpisode farewell, FinaleEpisode finale, CreditsEpisode credits, StoryProgress progress, IScreenFade screenFade)
         {
             _tutorial = tutorial ?? throw new ArgumentNullException(nameof(tutorial));
             _hideAndSeek = hideAndSeek ?? throw new ArgumentNullException(nameof(hideAndSeek));
@@ -33,6 +40,10 @@ namespace Game.Scripts.Story
             _pancakes = pancakes ?? throw new ArgumentNullException(nameof(pancakes));
             _exit = exit ?? throw new ArgumentNullException(nameof(exit));
             _evening = evening ?? throw new ArgumentNullException(nameof(evening));
+            _rabbitPaw = rabbitPaw ?? throw new ArgumentNullException(nameof(rabbitPaw));
+            _farewell = farewell ?? throw new ArgumentNullException(nameof(farewell));
+            _finale = finale ?? throw new ArgumentNullException(nameof(finale));
+            _credits = credits ?? throw new ArgumentNullException(nameof(credits));
             _progress = progress ?? throw new ArgumentNullException(nameof(progress));
             _screenFade = screenFade ?? throw new ArgumentNullException(nameof(screenFade));
         }
@@ -41,7 +52,15 @@ namespace Game.Scripts.Story
         {
             try
             {
-                if (_progress.IsRabbitWon)
+                if (_progress.IsChocolateBought)
+                {
+                    await PlayFinaleAsync(cancellation);
+                }
+                else if (_progress.IsTrashTakenOut)
+                {
+                    await PlayRabbitPawAsync(cancellation);
+                }
+                else if (_progress.IsRabbitWon)
                 {
                     await PlayEveningAsync(cancellation);
                 }
@@ -72,11 +91,22 @@ namespace Game.Scripts.Story
             await _evening.StartAsync(cancellationToken);
             await _pancakes.CookAgainAsync(cancellationToken);
             await _evening.TakeTrashAsync(cancellationToken);
+            await _exit.PlayAsync(cancellationToken);
+        }
 
-            // Экран остаётся чёрным: улица в сумерках ещё не сделана, она продолжит историю отсюда.
-            await UniTask.WhenAll(
-                _evening.TalkAboutTrashAsync(cancellationToken),
-                _exit.LeaveAsync(cancellationToken));
+        private async UniTask PlayRabbitPawAsync(CancellationToken cancellationToken)
+        {
+            // Пока экран чёрный, дочка с зайцем уже ждёт у стола.
+            await _evening.ReturnFromTrashAsync(_rabbitPaw.Prepare, cancellationToken);
+            await _rabbitPaw.PlayAsync(cancellationToken);
+            await _farewell.PlayAsync(cancellationToken);
+            await _exit.PlayAsync(cancellationToken);
+        }
+
+        private async UniTask PlayFinaleAsync(CancellationToken cancellationToken)
+        {
+            await _finale.PlayAsync(cancellationToken);
+            await _credits.PlayAsync(cancellationToken);
         }
     }
 }

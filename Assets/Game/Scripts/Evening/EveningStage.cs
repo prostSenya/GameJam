@@ -18,17 +18,21 @@ namespace Game.Scripts.Evening
         [SerializeField, Tooltip("Сам мешок, который мама берёт в руки.")] private Transform _trashBag;
         [SerializeField, Tooltip("Здесь висит звёздочка, когда мешок уже в руках.")] private Transform _entranceMarkerPoint;
 
+        [Header("После улицы")]
+        [SerializeField, Tooltip("Здесь мама стоит, когда вернулась домой с улицы.")] private Transform _entrancePoint;
+
         public Transform SofaSeat => _sofaSeat;
         public InteractionPoint Trash => _trash;
         public Transform TrashMarkerPoint => _trashMarkerPoint;
         public Transform TrashBag => _trashBag;
         public Transform EntranceMarkerPoint => _entranceMarkerPoint;
+        public Transform EntrancePoint => _entrancePoint;
 
-        public void ShowEvening()
+        public void ShowEvening(bool hasTrash)
         {
             _lighting.Apply(LightingStage.Dusk);
             _rabbit.SetActive(true);
-            _trash.gameObject.SetActive(true);
+            _trash.gameObject.SetActive(hasTrash);
 
             foreach (GameObject prop in _usedProps)
             {

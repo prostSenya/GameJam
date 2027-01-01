@@ -77,6 +77,39 @@ namespace Game.Scripts.UI
             }
         }
 
+        public async UniTask<bool> WaitForPressAsync(float duration, CancellationToken cancellationToken)
+        {
+            float elapsed = 0f;
+
+            _pressAction.action.Enable();
+
+            try
+            {
+                while (elapsed < duration)
+                {
+                    await UniTask.NextFrame(cancellationToken);
+
+                    if (_pause.IsPaused)
+                    {
+                        continue;
+                    }
+
+                    if (_pressAction.action.WasPressedThisFrame())
+                    {
+                        return true;
+                    }
+
+                    elapsed += Time.unscaledDeltaTime;
+                }
+
+                return false;
+            }
+            finally
+            {
+                _pressAction.action.Disable();
+            }
+        }
+
         private void ShowRing(float progress)
         {
             _ring.transform.localScale = Vector3.one * Mathf.Lerp(_startScale, 0f, progress);
