@@ -120,7 +120,7 @@ namespace Game.Scripts.RabbitPaw
             player.SetCursor(PlayerCursor.HiddenPointer);
             _hud.HideTask();
 
-            _daughter.SetPose(DaughterPose.PointingAtThread);
+            _daughter.SetPose(spool.PointingPose);
             await _dialogues.PlayAsync(config.ThreadChosenDialogue, cancellationToken);
             _daughter.SetPose(DaughterPose.HoldingPaw);
 

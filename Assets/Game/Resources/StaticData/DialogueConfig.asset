@@ -17,6 +17,8 @@ MonoBehaviour:
     _name: "\u041C\u0430\u043C\u0430"
   - _speaker: 1
     _name: "\u0414\u043E\u0447\u043A\u0430"
+  - _speaker: 2
+    _name: "\u0414\u043E\u0447\u044C"
   _secondsPerCharacter: 0.065
   _minLineDuration: 1.6
   _pauseBetweenLines: 0.25

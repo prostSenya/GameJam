@@ -20,6 +20,7 @@ namespace Game.Scripts.HideAndSeek
         private Transform[] _exitPoints = new Transform[0];
 
         private bool _isSearchActive;
+        private bool _isThinkingAllowed;
         private bool _isChecked;
 
         public event Action<HidingSpot> Checked;
@@ -29,12 +30,20 @@ namespace Game.Scripts.HideAndSeek
         public Transform DaughterPoint => _daughterPoint;
         public Vector3 FoundPosition => _foundPoint != null ? _foundPoint.position : _daughterPoint.position;
         public bool CanInteract => _isChecked ? _reveal.CanToggle : _isSearchActive;
-        public bool CanThink => _isSearchActive && !_isChecked;
+        public bool CanThink => _isSearchActive && _isThinkingAllowed && !_isChecked;
         public string Prompt => _isChecked ? _reveal.TogglePrompt : _prompt;
 
-        public void StartSearch()
+        /// <param name="isThinkingAllowed">Доступно ли «Задуматься».</param>
+        public void StartSearch(bool isThinkingAllowed = true)
         {
             _isSearchActive = true;
+            _isThinkingAllowed = isThinkingAllowed;
+        }
+
+        /// <summary>Убирает подсказки. Укрытие остаётся непроверенным, если в него не заглянули.</summary>
+        public void StopSearch()
+        {
+            _isSearchActive = false;
         }
 
         public void EndSearch()

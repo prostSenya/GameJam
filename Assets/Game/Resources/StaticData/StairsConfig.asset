@@ -35,3 +35,11 @@ MonoBehaviour:
   _bagDrop: 0.2
   _bagHitSound: {fileID: 0}
   _slipDialogue: {fileID: 11400000, guid: c5306fc87bf730540971269d68230e78, type: 2}
+  _fallRoll: 55
+  _fallDrop: 0.95
+  _fallDuration: 0.45
+  _fallHitSound: {fileID: 0}
+  _fallSilenceDuration: 2.5
+  _wakeUpDuration: 1.5
+  _riseDuration: 2.5
+  _fallDialogue: {fileID: 11400000, guid: 1cd7d2ca8c76cf0478bf9b1cf7fcd239, type: 2}

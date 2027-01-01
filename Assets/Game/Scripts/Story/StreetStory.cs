@@ -1,6 +1,7 @@
 using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
+using Game.Scripts.Chocolate;
 using Game.Scripts.Daughters;
 using Game.Scripts.Evening;
 using Game.Scripts.Infrastructure.StaticData;
@@ -20,6 +21,7 @@ namespace Game.Scripts.Story
         private readonly ShopEntranceEpisode _shopEntrance;
         private readonly SlipEpisode _slip;
         private readonly TrashEpisode _trash;
+        private readonly ChocolateRoadEpisode _chocolateRoad;
         private readonly StoryProgress _progress;
         private readonly IStaticDataService _staticData;
         private readonly IPlayerProvider _playerProvider;
@@ -27,14 +29,15 @@ namespace Game.Scripts.Story
         private readonly IScreenFade _screenFade;
 
         public StreetStory(DaughterFactory daughterFactory, StairsEpisode stairs, ShopEntranceEpisode shopEntrance,
-            SlipEpisode slip, TrashEpisode trash, StoryProgress progress, IStaticDataService staticData,
-            IPlayerProvider playerProvider, IGameHud hud, IScreenFade screenFade)
+            SlipEpisode slip, TrashEpisode trash, ChocolateRoadEpisode chocolateRoad, StoryProgress progress,
+            IStaticDataService staticData, IPlayerProvider playerProvider, IGameHud hud, IScreenFade screenFade)
         {
             _daughterFactory = daughterFactory ?? throw new ArgumentNullException(nameof(daughterFactory));
             _stairs = stairs ?? throw new ArgumentNullException(nameof(stairs));
             _shopEntrance = shopEntrance ?? throw new ArgumentNullException(nameof(shopEntrance));
             _slip = slip ?? throw new ArgumentNullException(nameof(slip));
             _trash = trash ?? throw new ArgumentNullException(nameof(trash));
+            _chocolateRoad = chocolateRoad ?? throw new ArgumentNullException(nameof(chocolateRoad));
             _progress = progress ?? throw new ArgumentNullException(nameof(progress));
             _staticData = staticData ?? throw new ArgumentNullException(nameof(staticData));
             _playerProvider = playerProvider ?? throw new ArgumentNullException(nameof(playerProvider));
@@ -46,7 +49,15 @@ namespace Game.Scripts.Story
         {
             try
             {
-                if (_progress.IsRabbitWon)
+                if (_progress.IsChocolateBought)
+                {
+                    await _chocolateRoad.ReturnHomeAsync(cancellation);
+                }
+                else if (_progress.IsLeftForChocolate)
+                {
+                    await _chocolateRoad.GoToShopAsync(cancellation);
+                }
+                else if (_progress.IsRabbitWon)
                 {
                     await PlayDuskAsync(cancellation);
                 }

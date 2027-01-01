@@ -1,9 +1,11 @@
 using Game.Scripts.AppleCutting;
 using Game.Scripts.Audio;
+using Game.Scripts.Chocolate;
 using Game.Scripts.ClawGame;
 using Game.Scripts.Daughters;
 using Game.Scripts.Dialogues;
 using Game.Scripts.Evening;
+using Game.Scripts.Finale;
 using Game.Scripts.HideAndSeek;
 using Game.Scripts.Pancakes;
 using Game.Scripts.RabbitPaw;
@@ -28,6 +30,8 @@ namespace Game.Scripts.Infrastructure.StaticData
         ClawGameConfig ClawGame { get; }
         EveningConfig Evening { get; }
         RabbitPawConfig RabbitPaw { get; }
+        ChocolateConfig Chocolate { get; }
+        FinaleConfig Finale { get; }
         ObjectiveSoundConfig ObjectiveSounds { get; }
 
         void Load();

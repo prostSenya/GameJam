@@ -22,6 +22,18 @@ namespace Game.Scripts.RabbitPaw
             }
         }
 
+        /// <summary>Лапка давно пришита: стоит вплотную, все стежки на месте.</summary>
+        public void ShowSewn(Material thread)
+        {
+            _paw.localPosition = Vector3.zero;
+            SetThread(thread);
+
+            foreach (PawStitch stitch in _stitches)
+            {
+                stitch.Fasten();
+            }
+        }
+
         /// <summary>Затягивает нить: лапка придвигается к телу вместе с готовыми стежками.</summary>
         /// <param name="gap">Какая часть нынешнего разрыва останется.</param>
         /// <param name="fastenedStitches">Сколько стежков уже готово.</param>

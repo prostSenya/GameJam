@@ -14,5 +14,8 @@ namespace Game.Scripts.Audio
 
         /// <summary>Настраивает источник, который стоит в сцене, и дальше меняет его громкость вместе с настройками.</summary>
         void Attach(AudioSource source, AudioAsset asset);
+
+        /// <summary>Обрывает все звуки разом, даже музыку и ветер. Настройки громкости не меняются.</summary>
+        void SetMuted(bool isMuted);
     }
 }

@@ -11,6 +11,8 @@ namespace Game.Scripts.Infrastructure.SaveLoad
         public bool IsTrickAnswered;
         public bool IsRabbitWon;
         public bool IsTrashTakenOut;
+        public bool IsLeftForChocolate;
+        public bool IsChocolateBought;
         public ThreadColor PawThread;
     }
 }

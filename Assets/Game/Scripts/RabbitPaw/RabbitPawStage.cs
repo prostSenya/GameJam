@@ -16,7 +16,7 @@ namespace Game.Scripts.RabbitPaw
         [SerializeField] private ThinkPoint _thinkPoint;
         [SerializeField] private TornRabbit _rabbit;
         [SerializeField] private PawSewing _sewing;
-        [SerializeField, Tooltip("Здесь висит звёздочка задачи «Подойти к дочке».")] private Transform _markerPoint;
+        [SerializeField, Tooltip("Здесь, над дочкой, висит звёздочка задачи «Подойти к дочке».")] private Transform _markerPoint;
 
         [Header("Дочка")]
         [SerializeField, Tooltip("Здесь дочка стоит коленями на стуле.")] private Transform _daughterSeat;

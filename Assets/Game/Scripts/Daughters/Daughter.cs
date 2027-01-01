@@ -13,6 +13,8 @@ namespace Game.Scripts.Daughters
     public class Daughter : MonoBehaviour
     {
         private const float NavMeshSearchRadius = 1f;
+        private const float WaveCount = 3f;
+        private const float WaveAngle = 22f;
 
         private static readonly int SpeedParameter = Animator.StringToHash("Speed");
         private static readonly int PoseParameter = Animator.StringToHash("Pose");
@@ -162,6 +164,19 @@ namespace Game.Scripts.Daughters
 
             return SmoothTransition.RunAsync(_turnDuration,
                 progress => transform.rotation = Quaternion.Slerp(start, target, progress), cancellationToken);
+        }
+
+        /// <summary>Покачивает предметом в руках, будто он сам машет на прощание.</summary>
+        public UniTask WaveCarriedAsync(float duration, CancellationToken cancellationToken)
+        {
+            Quaternion startRotation = _handPoint.localRotation;
+
+            return SmoothTransition.RunAsync(duration, progress =>
+            {
+                float swing = Mathf.Sin(progress * Mathf.PI) * Mathf.Sin(progress * WaveCount * 2f * Mathf.PI);
+
+                _handPoint.localRotation = startRotation * Quaternion.Euler(0f, 0f, swing * WaveAngle);
+            }, cancellationToken);
         }
 
         private void EnterNavMesh()

@@ -41,6 +41,16 @@ namespace Game.Scripts.Stairs
         [Header("После обоих вариантов")]
         [SerializeField] private DialogueAsset _slipDialogue;
 
+        [Header("Вечер: мама падает")]
+        [SerializeField, Tooltip("Наклон камеры вбок при падении, градусы.")] private float _fallRoll = 55f;
+        [SerializeField, Min(0f), Tooltip("На сколько падает камера, метры.")] private float _fallDrop = 0.95f;
+        [SerializeField, Min(0.01f), Tooltip("От срыва ноги до удара, секунды.")] private float _fallDuration = 0.45f;
+        [SerializeField, Tooltip("Удар. Пока не указан, звуки просто обрываются.")] private AudioAsset _fallHitSound;
+        [SerializeField, Min(0f), Tooltip("Темнота и тишина после удара, секунды.")] private float _fallSilenceDuration = 2.5f;
+        [SerializeField, Min(0.01f), Tooltip("Возвращение изображения, секунды.")] private float _wakeUpDuration = 1.5f;
+        [SerializeField, Min(0.01f), Tooltip("За сколько секунд мама встаёт.")] private float _riseDuration = 2.5f;
+        [SerializeField] private DialogueAsset _fallDialogue;
+
         public float FreezeDelay => _freezeDelay;
         public float StandUpDelay => _standUpDelay;
         public float StandUpDuration => _standUpDuration;
@@ -61,5 +71,13 @@ namespace Game.Scripts.Stairs
         public float BagDrop => _bagDrop;
         public AudioAsset BagHitSound => _bagHitSound;
         public DialogueAsset SlipDialogue => _slipDialogue;
+        public float FallRoll => _fallRoll;
+        public float FallDrop => _fallDrop;
+        public float FallDuration => _fallDuration;
+        public AudioAsset FallHitSound => _fallHitSound;
+        public float FallSilenceDuration => _fallSilenceDuration;
+        public float WakeUpDuration => _wakeUpDuration;
+        public float RiseDuration => _riseDuration;
+        public DialogueAsset FallDialogue => _fallDialogue;
     }
 }

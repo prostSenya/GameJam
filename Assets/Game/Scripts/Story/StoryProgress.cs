@@ -20,6 +20,12 @@ namespace Game.Scripts.Story
         /// <summary>Мама вынесла мусор и вернулась домой. Блины и мусор уже позади.</summary>
         public bool IsTrashTakenOut { get; set; }
 
+        /// <summary>Мама попрощалась с дочкой и ушла за шоколадом.</summary>
+        public bool IsLeftForChocolate { get; set; }
+
+        /// <summary>Шоколад у мамы. На обратном пути она падает, а дома начинается финал.</summary>
+        public bool IsChocolateBought { get; set; }
+
         /// <summary>Нитки, которыми пришита лапка зайца. По ним мама узнаёт его в финале.</summary>
         public ThreadColor PawThread { get; set; }
 

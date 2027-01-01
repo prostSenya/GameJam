@@ -1,7 +1,9 @@
 using Game.Scripts.AppleCutting;
+using Game.Scripts.Chocolate;
 using Game.Scripts.Daughters;
 using Game.Scripts.Doors;
 using Game.Scripts.Evening;
+using Game.Scripts.Finale;
 using Game.Scripts.HideAndSeek;
 using Game.Scripts.Pancakes;
 using Game.Scripts.RabbitPaw;
@@ -22,6 +24,8 @@ namespace Game.Scripts.Infrastructure.DI
         [SerializeField] private PancakeStage _pancakeStage;
         [SerializeField] private EveningStage _eveningStage;
         [SerializeField] private RabbitPawStage _rabbitPawStage;
+        [SerializeField] private FarewellStage _farewellStage;
+        [SerializeField] private FinaleStage _finaleStage;
         [SerializeField, Tooltip("Входная дверь. Через неё мама с дочкой выходят на улицу.")] private Door _entranceDoor;
 
         protected override void Configure(IContainerBuilder builder)
@@ -36,6 +40,8 @@ namespace Game.Scripts.Infrastructure.DI
             builder.RegisterComponent(_pancakeStage);
             builder.RegisterComponent(_eveningStage);
             builder.RegisterComponent(_rabbitPawStage);
+            builder.RegisterComponent(_farewellStage);
+            builder.RegisterComponent(_finaleStage);
             builder.Register<TutorialEpisode>(Lifetime.Singleton);
             builder.Register<HideAndSeekEpisode>(Lifetime.Singleton);
             builder.Register<AppleEpisode>(Lifetime.Singleton);
@@ -43,7 +49,11 @@ namespace Game.Scripts.Infrastructure.DI
             builder.Register<PancakeEpisode>(Lifetime.Singleton);
             builder.Register<EveningEpisode>(Lifetime.Singleton);
             builder.Register<RabbitPawEpisode>(Lifetime.Singleton);
-            builder.Register<HomeExitEpisode>(Lifetime.Singleton).WithParameter(_entranceDoor);
+            builder.Register<FarewellEpisode>(Lifetime.Singleton);
+            builder.Register<EmptySpotEpisode>(Lifetime.Singleton);
+            builder.Register<FinaleEpisode>(Lifetime.Singleton);
+            builder.Register<CreditsEpisode>(Lifetime.Singleton);
+            builder.Register<StreetExitEpisode>(Lifetime.Singleton).WithParameter(_entranceDoor);
             builder.RegisterEntryPoint<HomeStory>();
         }
     }
