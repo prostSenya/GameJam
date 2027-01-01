@@ -19,6 +19,25 @@ namespace Game.Scripts.Audio
         public float Volume => _volume;
         public float Pitch => _pitch;
 
+        /// <summary>Все записи на месте. Файлов Mixkit нет в git, поэтому на другом компьютере они могут отсутствовать.</summary>
+        public bool HasClips => _audioClips != null && _audioClips.Length > 0 && Array.TrueForAll(_audioClips, clip => clip != null);
+
+        /// <summary>Длина самого длинного клипа с учётом Pitch, в секундах.</summary>
+        public float MaxDuration
+        {
+            get
+            {
+                float duration = 0f;
+
+                foreach (AudioClip clip in _audioClips)
+                {
+                    duration = Mathf.Max(duration, clip.length);
+                }
+
+                return duration / _pitch;
+            }
+        }
+
         public AudioClip GetRandomClip()
         {
             if (_audioClips == null || _audioClips.Length == 0)

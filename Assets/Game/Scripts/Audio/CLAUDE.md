@@ -5,6 +5,7 @@
 ## API
 
 - `PlayOneShot(AudioAsset asset)` — разовый звук. Только категория `SFX`.
+- `PlayOneShotAt(AudioAsset asset, Vector3 position, float maxDistance)` — разовый звук в точке сцены. Громкость линейно падает до нуля на `maxDistance`. Только категория `SFX`.
 - `PlayMusic(AudioAsset asset)` — зацикленная музыка, заменяет текущую. Только категория `Music`. Повторный вызов с уже играющим ассетом ничего не делает.
 
 Неверная категория или пустой список клипов — `InvalidOperationException`.
@@ -48,12 +49,12 @@ private void Play() => _audioService.PlayOneShot(_asset);
 builder.Register<IAudioService, AudioService>(Lifetime.Singleton);
 ```
 
-Сейчас в проекте нет ни одного `LifetimeScope`, и сервис нигде не зарегистрирован. Когда регистрация появится, замени этот абзац ссылкой на неё.
+Он уже зарегистрирован в [ProjectLifetimeScope](../Infrastructure/DI/ProjectLifetimeScope.cs). В `LifetimeScope` сцен повторно его не регистрируй.
 
 ## Чего сервис не умеет
 
 - Останавливать музыку извне: `StopMusic` приватный.
 - Менять громкость на лету, ставить на паузу, делать плавные переходы.
-- Играть 3D-звук: источники создаются без позиции, звук всегда 2D.
+- Двигать звук за объектом: `PlayOneShotAt` остаётся в заданной точке, остальные звуки 2D.
 
 Если это понадобится, сначала согласуй расширение `IAudioService` с пользователем.
